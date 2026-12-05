@@ -252,7 +252,7 @@
 
   <section id="lado-a-lado">
     <div class="sec-h"><span class="n">01</span><h2>Veja o cliente usando</h2></div>
-    <p class="sec-sub">O mesmo caminho nos dois cardápios, em 9 momentos. Momentos 1 a 3: mesmo CEP e loja Botafogo (fechada no horário). Momentos 4 a 9: loja Lapa, aberta. Quando o atual não tem o recurso, a tela dele diz isso. Atual gravado em 25/11; protótipo regravado em 27/11. Tudo em tempo real, sem cortes e sem acelerar. O círculo laranja é o toque do cliente.</p>
+    <p class="sec-sub">O mesmo caminho nos dois cardápios, em 10 momentos. Momentos 1 a 3: mesmo CEP e loja Botafogo (fechada no horário). Momentos 4 a 9: loja Lapa, aberta. Quando o atual não tem o recurso, a tela dele diz isso. Atual gravado em 25/11; protótipo regravado em 27/11. Momento 10 gravado nos dois em 05/12. Tudo em tempo real, sem cortes e sem acelerar. O círculo laranja é o toque do cliente.</p>
 
     <div class="cmp" id="cmp">
       <div class="cmp-ctrl">
@@ -270,6 +270,7 @@
           <button type="button" role="tab" data-cap="link" aria-selected="false"><b>7</b> Link do WhatsApp</button>
           <button type="button" role="tab" data-cap="depois" aria-selected="false"><b>8</b> Depois de pedir</button>
           <button type="button" role="tab" data-cap="pontos" aria-selected="false"><b>9</b> Pontos e cashback</button>
+          <button type="button" role="tab" data-cap="ajuda" aria-selected="false"><b>10</b> Pedir ajuda</button>
         </div>
         <div class="cmp-acoes">
           <button type="button" class="btn-v" id="cmp-play" aria-label="Pausar">❚❚ Pausar</button>
@@ -2412,10 +2413,15 @@
         semVideo: 'O Cardápio atual não tem programa de pontos nem cashback: não há o que gravar. Verificado no código do site em 27/11.',
         prototipo: ['Na entrega, os pontos entram contando: "+X pontos na conta"', 'O painel mostra o nível (5%, 6%, 7,5% de volta) e quanto falta pro próximo', '11 trocas por produto, da água ao Combo McManis', 'Com saldo, um toque usa os pontos e o total cai na hora (240 pontos = − R$ 12,00)'],
       },
+      ajuda: {
+        atual: ['Loja Lapa, sem pedido: o cliente procura ajuda do topo ao fim da página e não acha canal nenhum (sem chat, WhatsApp ou telefone)', 'O código tem botões de WhatsApp e telefone no cabeçalho da loja, mas só aparecem se a loja cadastrar o contato: nenhuma das 14 mostrava em 05/12', 'A conversa com a loja existe só dentro de um pedido em andamento, depois que a loja aceita; quando o pedido termina, "Esta conversa foi encerrada." Só texto, sem foto'],
+        prototipo: ['Pedido já entregue: "Falar com a loja" abre o chat com o pedido na tela', '"Veio faltando item": marca o item, e a foto é opcional', 'A Loja Lapa entra já sabendo o que faltou (resumo e protocolo): ninguém repete nada', 'Reenvio sem custo ou estorno em um toque; no fim, nota de 1 a 5', 'Respostas da loja simuladas no protótipo'],
+      },
     };
     const SITES = ['atual', 'prototipo'];
     // data da gravação no endereço: vídeo regravado = endereço novo, e o navegador nunca mostra a cópia antiga guardada
     const VERSAO_VIDEO = { atual: '2026-11-25', prototipo: '2026-11-27b' };
+    const VERSAO_MOMENTO = { ajuda: '2026-12-05' }; // momento gravado depois: data própria, sem invalidar os outros vídeos
     const sec = document.getElementById('cmp');
     if (!sec) return;
     const palco = document.getElementById('palco');
@@ -2452,7 +2458,7 @@
         el.parentElement.querySelector('.fim').hidden = true;
         document.getElementById('b-' + s).style.width = '0';
         document.getElementById('r-' + s).innerHTML = tem ? RES[cap][s].map(t => `<li>${t}</li>`).join('') : '';
-        if (tem) { const base = `vid/${s}-${dev}-${cap}`, v = VERSAO_VIDEO[s]; el.poster = `${base}.jpg?v=${v}`; el.src = `${base}.mp4?v=${v}`; }
+        if (tem) { const base = `vid/${s}-${dev}-${cap}`, v = VERSAO_MOMENTO[cap] || VERSAO_VIDEO[s]; el.poster = `${base}.jpg?v=${v}`; el.src = `${base}.mp4?v=${v}`; }
         else { el.pause(); el.removeAttribute('src'); el.load(); }
       });
       aviso.hidden = RES[cap].atual !== null;

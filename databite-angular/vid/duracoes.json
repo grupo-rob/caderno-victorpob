@@ -94,5 +94,21 @@
  "prototipo-mobile-pontos": {
   "segundos": 33.0,
   "kb": 627
+ },
+ "atual-desktop-ajuda": {
+  "segundos": 22.8,
+  "kb": 909
+ },
+ "atual-mobile-ajuda": {
+  "segundos": 30.9,
+  "kb": 2067
+ },
+ "prototipo-desktop-ajuda": {
+  "segundos": 40.5,
+  "kb": 574
+ },
+ "prototipo-mobile-ajuda": {
+  "segundos": 39.1,
+  "kb": 564
  }
 }
