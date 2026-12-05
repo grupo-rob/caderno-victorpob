@@ -116,7 +116,11 @@
   pre{margin:0;padding:.9rem 1rem;overflow:auto;font-size:.76rem;line-height:1.55;color:#d6d6d6;border-top:1px solid var(--line);max-height:560px;tab-size:2}
   .arq-nome{display:block;padding:.45rem 1rem;font-size:.7rem;color:var(--txt3);border-top:1px solid var(--line);background:#121212}
   .k{color:#ff8a4c}.s{color:#9ee37d}.c{color:#6b7280;font-style:italic}.n{color:#ffcf5c}.d{color:#c4a3ff}
-  @media(min-width:900px){.difs{grid-template-columns:1fr 1fr}}
+  @media(min-width:900px){.difs{grid-template-columns:1fr 1fr}.dif--largo{grid-column:1/-1}}
+  .dif-prints{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.6rem;margin:.7rem 0 .3rem}
+  .dif-prints a{display:block;text-decoration:none;color:var(--txt3);font-size:.72rem;line-height:1.35}
+  .dif-prints img{display:block;width:100%;height:auto;border-radius:.6rem;border:1px solid #2a2a2a;margin-bottom:.35rem;background:#111}
+  @media(min-width:900px){.dif-prints{grid-template-columns:repeat(3,minmax(0,200px))}}
 
   /* arquitetura */
   .arq{display:grid;gap:.7rem}
@@ -216,18 +220,18 @@
   <div class="wrap">
     <span class="kicker">Piloto 1 · Databite Angular Migration Engine</span>
     <h1 class="display">Cardápio Digital: atual × <em>protótipo</em> × Angular</h1>
-    <p class="lead">O que o protótipo do Ogro faz a mais que o Cardápio Digital de hoje, e cada diferencial já escrito em TypeScript/Angular para o time da Databite revisar e integrar. Comparação com a versão do protótipo que está no ar: cardápio de dezembro, Pontos Ogro e Ogro Bells (27/11). Produtos, busca e descrições medidos lado a lado em 02/12.</p>
+    <p class="lead">O que o protótipo do Ogro faz a mais que o Cardápio Digital de hoje, e cada diferencial já escrito em TypeScript/Angular para o time da Databite revisar e integrar. Comparação com a versão do protótipo que está no ar: cardápio de dezembro, Pontos Ogro e Ogro Bells (27/11). Produtos, busca e descrições medidos lado a lado em 02/12. Chat de ajuda com o pedido comparado com o chat do atual em 05/12.</p>
     <div class="chips">
       <span class="chip st-info">Prototype only</span>
-      <span class="chip st-ok">Regras: 49/49 testes</span>
+      <span class="chip st-ok">Regras: 59/59 testes</span>
       <span class="chip st-warn">Angular: build não rodado</span>
       <span class="chip st-bad">Cardápio atual é React 18.2</span>
     </div>
     <div class="kpis">
-      <div class="kpi"><b>19</b><small>diferenciais do protótipo</small></div>
-      <div class="kpi"><b>14<span>/19</span></b><small>já em código</small></div>
-      <div class="kpi"><b>49<span>/49</span></b><small>testes das regras passando</small></div>
-      <div class="kpi"><b>51</b><small>eventos de medição, iguais no protótipo e no código</small></div>
+      <div class="kpi"><b>20</b><small>diferenciais do protótipo</small></div>
+      <div class="kpi"><b>15<span>/20</span></b><small>já em código</small></div>
+      <div class="kpi"><b>59<span>/59</span></b><small>testes das regras passando</small></div>
+      <div class="kpi"><b>61</b><small>eventos de medição, iguais no protótipo e no código</small></div>
     </div>
   </div>
 </header>
@@ -235,7 +239,7 @@
 <nav aria-label="Seções">
   <div class="wrap">
     <a href="#lado-a-lado">Veja em vídeo</a>
-    <a href="#diferenciais">19 diferenciais</a>
+    <a href="#diferenciais">20 diferenciais</a>
     <a href="#busca-seo">Busca e descrições</a>
     <a href="#atual-melhor">O que veio do atual</a>
     <a href="#arquitetura">Arquitetura</a>
@@ -292,11 +296,11 @@
   </section>
 
   <section id="diferenciais">
-    <div class="sec-h"><span class="n">02</span><h2>Os 19 diferenciais, com o código</h2></div>
+    <div class="sec-h"><span class="n">02</span><h2>Os 20 diferenciais, com o código</h2></div>
     <p class="sec-sub">Cada card compara o Cardápio atual com o protótipo e abre o código que implementa o diferencial. Sacola, cupom e checkout do atual não foram testados: a loja estava fechada e não fazemos pedido real.</p>
     <div class="filtros" role="group" aria-label="Filtrar diferenciais">
-      <button class="f-btn" data-f="todos" aria-pressed="true">Todos (19)</button>
-      <button class="f-btn" data-f="ok" aria-pressed="false">Testado (11)</button>
+      <button class="f-btn" data-f="todos" aria-pressed="true">Todos (20)</button>
+      <button class="f-btn" data-f="ok" aria-pressed="false">Testado (12)</button>
       <button class="f-btn" data-f="parcial" aria-pressed="false">Em código, sem teste (4)</button>
       <button class="f-btn" data-f="bloq" aria-pressed="false">Sem código ainda (4)</button>
     </div>
@@ -1538,6 +1542,16 @@
   { ga4: <span class="s">'pontos_usar'</span>, quando: <span class="s">'Ligou ou desligou o desconto em pontos (pontos e R$)'</span> },
   { ga4: <span class="s">'pontos_troca'</span>, quando: <span class="s">'Trocou pontos por um produto (item e pontos)'</span> },
   { ga4: <span class="s">'pontos_creditados'</span>, quando: <span class="s">'Pontos entraram na entrega (saldo e nível). O purchase leva pontos_ganhos, pontos_usados, desconto_pontos e nivel_pontos'</span> },
+  { ga4: <span class="s">'sac_abrir'</span>, quando: <span class="s">'Abriu o chat de ajuda (de onde: botão, pedido, checkout, rodapé, link #/ajuda; tinha pedido ativo?)'</span> },
+  { ga4: <span class="s">'sac_assunto'</span>, quando: <span class="s">'Escolheu o assunto no chat (botão ou texto livre)'</span> },
+  { ga4: <span class="s">'sac_atendente'</span>, quando: <span class="s">'O assistente passou para a loja (motivo, etapa do pedido)'</span> },
+  { ga4: <span class="s">'sac_mensagem'</span>, quando: <span class="s">'Mandou mensagem no chat: só a contagem e a fase, nunca o texto'</span> },
+  { ga4: <span class="s">'sac_foto'</span>, quando: <span class="s">'Mandou foto no chat (item errado, comprovante do Pix)'</span> },
+  { ga4: <span class="s">'sac_acao'</span>, quando: <span class="s">'Tocou num botão dentro da resposta (copiar Pix, ver pontos, ver cardápio, abrir sacola)'</span> },
+  { ga4: <span class="s">'sac_nota'</span>, quando: <span class="s">'Nota de 1 a 5 no fim do atendimento'</span> },
+  { ga4: <span class="s">'sac_whatsapp'</span>, quando: <span class="s">'Preferiu seguir pelo WhatsApp da loja (leva o protocolo)'</span> },
+  { ga4: <span class="s">'pedido_cancelado'</span>, quando: <span class="s">'Cancelou pelo chat antes da chapa (etapa, quem cancelou)'</span> },
+  { ga4: <span class="s">'refund'</span>, quando: <span class="s">'Refund do GA4 com o mesmo transaction_id do purchase, pra receita não ficar inflada'</span> },
   { ga4: <span class="s">'erro_tecnico'</span>, quando: <span class="s">'Script quebrado ou foto/vídeo que não carregou (até 10 por sessão)'</span> },
 ];</code></pre></details>
       </article>
@@ -1973,8 +1987,158 @@
 }</code></pre></details>
       </article>
 
+      <article class="dif dif--largo" data-st="ok">
+        <div class="dif-top"><span class="dif-n">20</span><div><h3>Chat de ajuda que já sabe o pedido</h3><div class="meta"><span class="chip st-ok">10 testes ok</span><span class="chip st-info">Conversa com a loja pela API de chat que o atual já tem (B19)</span></div></div></div>
+        <div class="vs"><div><b>Atual</b>Tem conversa com a loja, mas só dentro de um pedido em andamento, só depois que a loja aceita ("Você poderá enviar mensagens assim que a loja aceitar o pedido") e fechada quando o pedido termina. Só texto: sem foto, sem assistente, sem protocolo e sem nota. Quem ainda não pediu, ou teve problema depois da entrega, sai para o WhatsApp ou para o telefone da loja e explica tudo de novo (lido no código do Cardápio atual em 05/12).</div><div class="novo"><b>Protótipo</b>Botão "Ajuda" em todas as telas, e "Falar com a loja" no pedido abre o chat já com ele. O assistente lê o contexto e mostra só o que faz sentido agora: pedido em andamento, entregue ou nenhum. Resolve na hora onde tá o pedido (cartão ao vivo), horário das 14 lojas, taxa e tempo pelo CEP, pagamento, cupom (explica, nunca passa código), pontos e ingredientes, com botões ou texto livre ("tem glúten no mcmanis?"). Cancela sozinho antes da chapa quando nada foi cobrado: a tela do pedido muda junto, os pontos usados voltam e o GA4 recebe o refund. O resto vai para a loja com <b class="in">resumo e protocolo</b>, sem o cliente repetir nada. Também tem: foto pela câmera para item errado e comprovante do Pix; aviso quando a loja responde com o chat fechado; recado com protocolo quando a loja está fechada; nota de 1 a 5 no fim.</div></div>
+        <div class="dif-prints">
+          <a href="img/ajuda-1-cancela.webp" target="_blank" rel="noopener"><img src="img/ajuda-1-cancela.webp" alt="Chat do protótipo cancelando um pedido com Pix ainda não pago: nada foi cobrado" width="360" height="779" loading="lazy">Cancela antes da chapa, sem cobrar</a>
+          <a href="img/ajuda-2-loja.webp" target="_blank" rel="noopener"><img src="img/ajuda-2-loja.webp" alt="Loja Lapa entra na conversa já sabendo o item que faltou e oferece reenvio ou estorno; no fim, nota de 1 a 5" width="360" height="779" loading="lazy">A loja entra já sabendo o que faltou</a>
+          <a href="img/ajuda-3-cep.webp" target="_blank" rel="noopener"><img src="img/ajuda-3-cep.webp" alt="Assistente responde o CEP com a loja mais rápida, a taxa e o tempo de entrega, com botão para o cardápio" width="360" height="779" loading="lazy">CEP vira loja, taxa e tempo</a>
+        </div>
+        <p class="arqs">As regras de decisão estão em <code>domain/ajuda.ts</code>: qual menu aparecer, quem pode cancelar, quando vira recado, o que o texto livre quer dizer (a ordem resolve "onde fica a loja aberta?" × "cadê meu pedido?"), o resumo que a loja recebe e o evento sem texto. A conversa humana usa a API de chat por pedido que a Databite já tem; o que falta é abrir essa API para antes do aceite, depois da entrega e sem pedido, aceitar foto e receber o resumo (B19).</p>
+        <details class="cod"><summary>Ver código · ajuda.ts</summary><span class="arq-nome">src/app/features/cardapio/domain/ajuda.ts</span><pre><code><span class="c">/**
+ * DIFERENCIAL 20 · Chat de ajuda que já sabe o pedido (SAC).
+ *
+ * O assistente lê o contexto (pedido ativo e etapa, pedido entregue, loja aberta ou fechada)
+ * e resolve sozinho o que é dado. O resto vai para a loja com um RESUMO e um protocolo: o cliente
+ * nunca repete o que já disse. Estas são as regras de decisão; a tela (painel, balões, botões)
+ * fica em ui/ e a conversa com a loja usa a API de chat por pedido que o Cardápio atual já tem.
+ *
+ * Regras de negócio fixas aqui:
+ * - Cancelar sozinho só antes da chapa e sem dinheiro recebido (Pix não pago, ou pagamento na entrega).
+ *   Pix já pago vai para a loja (precisa de estorno); pedido na chapa também.
+ * - Loja fechada e sem pedido em andamento: não finge atendimento, guarda recado com protocolo.
+ * - Cupom: o chat ajuda a fazer o cupom do cliente funcionar, mas nunca entrega código.
+ * - O texto das mensagens nunca vai para a medição; só o assunto e a contagem.
+ *
+ * Funções puras: recebem o pedido e a hora, não leem relógio nem armazenamento.
+ */</span>
+
+<span class="c">/** Etapas do acompanhamento: 0 esperando o Pix · 1 confirmado · 2 na chapa · 3 saiu · 4 entregue. */</span>
+<span class="k">export</span> <span class="k">type</span> EtapaPedido = <span class="n">0</span> | <span class="n">1</span> | <span class="n">2</span> | <span class="n">3</span> | <span class="n">4</span>;
+<span class="k">export</span> <span class="k">type</span> FormaPagamento = <span class="s">'pix'</span> | <span class="s">'cartao'</span> | <span class="s">'dinheiro'</span>;
+
+<span class="k">export</span> <span class="k">interface</span> PedidoAjuda {
+  <span class="k">readonly</span> numero: string;
+  <span class="k">readonly</span> etapa: EtapaPedido;
+  <span class="k">readonly</span> pagamento: FormaPagamento;
+  <span class="k">readonly</span> pixPago: boolean;
+  <span class="k">readonly</span> cancelado: boolean;
+  <span class="c">/** Epoch ms de quando o pedido foi feito. */</span>
+  <span class="k">readonly</span> criadoEm: number;
+}
+
+<span class="k">export</span> <span class="k">type</span> Assunto =
+  | <span class="s">'onde'</span> | <span class="s">'pix'</span> | <span class="s">'mudar'</span> | <span class="s">'cancelar'</span> | <span class="s">'humano'</span>
+  | <span class="s">'faltou'</span> | <span class="s">'errado'</span> | <span class="s">'frio'</span> | <span class="s">'elogio'</span>
+  | <span class="s">'horario'</span> | <span class="s">'entrega'</span> | <span class="s">'pagamento'</span> | <span class="s">'cupom'</span> | <span class="s">'pontos'</span> | <span class="s">'ingred'</span>
+  | <span class="s">'ok'</span> | <span class="s">'geral'</span>;
+
+<span class="c">/** Depois de 24 h o pedido sai do contexto do chat. */</span>
+<span class="k">export</span> <span class="k">const</span> JANELA_PEDIDO_MS = <span class="n">24</span> * <span class="n">3600_000</span>;
+
+<span class="k">export</span> <span class="k">type</span> MomentoPedido = <span class="s">'ativo'</span> | <span class="s">'entregue'</span> | <span class="s">'nenhum'</span>;
+
+<span class="k">export</span> <span class="k">function</span> momentoDoPedido(p: PedidoAjuda | <span class="k">null</span>, agora: number): MomentoPedido {
+  <span class="k">if</span> (!p || p.cancelado || agora - p.criadoEm &gt;= JANELA_PEDIDO_MS) <span class="k">return</span> <span class="s">'nenhum'</span>;
+  <span class="k">return</span> p.etapa === <span class="n">4</span> ? <span class="s">'entregue'</span> : <span class="s">'ativo'</span>;
+}
+
+<span class="c">/** Botões que aparecem quando o chat abre: o que faz sentido AGORA para este cliente. */</span>
+<span class="k">export</span> <span class="k">function</span> menuDeAjuda(p: PedidoAjuda | <span class="k">null</span>, agora: number): <span class="k">readonly</span> Assunto[] {
+  <span class="k">const</span> m = momentoDoPedido(p, agora);
+  <span class="k">if</span> (m === <span class="s">'entregue'</span>) <span class="k">return</span> [<span class="s">'faltou'</span>, <span class="s">'errado'</span>, <span class="s">'frio'</span>, <span class="s">'elogio'</span>, <span class="s">'geral'</span>];
+  <span class="k">if</span> (m === <span class="s">'ativo'</span> &amp;&amp; p) {
+    <span class="k">const</span> out: Assunto[] = [<span class="s">'onde'</span>];
+    <span class="k">if</span> (p.etapa === <span class="n">0</span>) out.push(<span class="s">'pix'</span>);
+    <span class="k">if</span> (p.etapa &lt; <span class="n">3</span>) out.push(<span class="s">'mudar'</span>, <span class="s">'cancelar'</span>);
+    <span class="k">else</span> out.push(<span class="s">'humano'</span>); <span class="c">// já saiu: mudar ou cancelar passa pelo entregador, quem decide é a loja</span>
+    out.push(<span class="s">'geral'</span>);
+    <span class="k">return</span> out;
+  }
+  <span class="k">return</span> [<span class="s">'horario'</span>, <span class="s">'entrega'</span>, <span class="s">'pagamento'</span>, <span class="s">'cupom'</span>, <span class="s">'pontos'</span>, <span class="s">'ingred'</span>, <span class="s">'humano'</span>];
+}
+
+<span class="k">export</span> <span class="k">type</span> DecisaoCancelar =
+  | { <span class="k">readonly</span> quem: <span class="s">'assistente'</span>; <span class="k">readonly</span> cobrado: <span class="k">false</span> }
+  | { <span class="k">readonly</span> quem: <span class="s">'loja'</span>; <span class="k">readonly</span> motivo: <span class="s">'estorno_pix'</span> | <span class="s">'ja_na_chapa'</span> }
+  | { <span class="k">readonly</span> quem: <span class="s">'ninguem'</span>; <span class="k">readonly</span> motivo: <span class="s">'sem_pedido'</span> | <span class="s">'ja_saiu'</span> };
+
+<span class="k">export</span> <span class="k">function</span> decidirCancelamento(p: PedidoAjuda | <span class="k">null</span>, agora: number): DecisaoCancelar {
+  <span class="k">if</span> (momentoDoPedido(p, agora) !== <span class="s">'ativo'</span> || !p) <span class="k">return</span> { quem: <span class="s">'ninguem'</span>, motivo: <span class="s">'sem_pedido'</span> };
+  <span class="k">if</span> (p.etapa &gt;= <span class="n">3</span>) <span class="k">return</span> { quem: <span class="s">'ninguem'</span>, motivo: <span class="s">'ja_saiu'</span> };
+  <span class="k">if</span> (p.etapa === <span class="n">2</span>) <span class="k">return</span> { quem: <span class="s">'loja'</span>, motivo: <span class="s">'ja_na_chapa'</span> };
+  <span class="k">if</span> (p.pagamento === <span class="s">'pix'</span> &amp;&amp; p.pixPago) <span class="k">return</span> { quem: <span class="s">'loja'</span>, motivo: <span class="s">'estorno_pix'</span> };
+  <span class="k">return</span> { quem: <span class="s">'assistente'</span>, cobrado: <span class="k">false</span> };
+}
+
+<span class="c">/** Para onde vai o "falar com atendente". */</span>
+<span class="k">export</span> <span class="k">function</span> destinoAtendimento(p: PedidoAjuda | <span class="k">null</span>, lojaAberta: boolean, agora: number): <span class="s">'loja'</span> | <span class="s">'recado'</span> {
+  <span class="k">return</span> momentoDoPedido(p, agora) === <span class="s">'ativo'</span> || lojaAberta ? <span class="s">'loja'</span> : <span class="s">'recado'</span>;
+}
+
+<span class="k">const</span> sem = (s: string) =&gt; s.normalize(<span class="s">'NFD'</span>).replace(/[̀-ͯ]/g, <span class="s">''</span>).toLowerCase();
+
+<span class="c">/**
+ * Texto livre → assunto. A ordem importa: "onde fica a loja aberta?" é horário, não rastreio;
+ * "valeu, mas cadê meu pedido?" é rastreio, não despedida (por isso "ok" é o último).
+ */</span>
+<span class="k">const</span> INTENCOES: ReadonlyArray&lt;<span class="k">readonly</span> [RegExp, Assunto]&gt; = [
+  [/\b(atendente|humano|pessoa|gerente|reclama)/, <span class="s">'humano'</span>],
+  [/\bcancel/, <span class="s">'cancelar'</span>],
+  [/\b(horario|abre|fecha|aberto|aberta|funciona)/, <span class="s">'horario'</span>],
+  [/\b(cade|demor|atras|andamento|status|nao chegou|meu pedido|onde (esta|ta) (o )?(meu )?(pedido|lanche|burger|entregador))/, <span class="s">'onde'</span>],
+  [/\b(faltou|faltando|veio sem|nao veio)/, <span class="s">'faltou'</span>],
+  [/\b(errad|trocad|diferente|veio outro)/, <span class="s">'errado'</span>],
+  [/\b(frio|fria|gelad)/, <span class="s">'frio'</span>],
+  [/\b(pix|qr|copia e cola|comprovante)/, <span class="s">'pix'</span>],
+  [/\b(mudar|alterar|trocar endereco|endereco errado)/, <span class="s">'mudar'</span>],
+  [/\b(taxa|frete|entrega(m)? (no|na|em)|cep|bairro|atende(m)?)/, <span class="s">'entrega'</span>],
+  [/\b(pagar|pagamento|cartao|dinheiro|troco|debito|credito)/, <span class="s">'pagamento'</span>],
+  [/\b(cupom|desconto|promo)/, <span class="s">'cupom'</span>],
+  [/\b(ponto|cashback)/, <span class="s">'pontos'</span>],
+  [/\b(alergi|gluten|lactose|ingrediente|vegan|vegetarian|leva o que|tem o que)/, <span class="s">'ingred'</span>],
+  [/\b(elogi|parabens|amei|perfeito|delicia|top demais)/, <span class="s">'elogio'</span>],
+  [/\b(obrigad|valeu|resolvid|era so isso|tudo certo)/, <span class="s">'ok'</span>],
+];
+
+<span class="k">export</span> <span class="k">function</span> entenderTexto(texto: string): Assunto | <span class="k">null</span> {
+  <span class="k">const</span> t = sem(texto);
+  <span class="k">const</span> achou = INTENCOES.find(([re]) =&gt; re.test(t));
+  <span class="k">return</span> achou ? achou[<span class="n">1</span>] : <span class="k">null</span>;
+}
+
+<span class="c">/** Protocolo mostrado no 1º balão e levado para a loja e para o WhatsApp. No ar, quem gera é o servidor. */</span>
+<span class="k">export</span> <span class="k">function</span> protocoloDe(agora: number): string {
+  <span class="k">return</span> <span class="s">'SAC-'</span> + String(agora).slice(-<span class="n">6</span>);
+}
+
+<span class="k">const</span> MOTIVOS: Readonly&lt;Record&lt;string, string&gt;&gt; = {
+  mudar_end: <span class="s">'Mudar o endereço'</span>, mudar_item: <span class="s">'Mudar item'</span>, mudar_pag: <span class="s">'Mudar o pagamento'</span>, mudar_obs: <span class="s">'Observação'</span>,
+  cancelar_estorno: <span class="s">'Cancelar com estorno do Pix'</span>, cancelar_chapa: <span class="s">'Cancelar (já na chapa)'</span>,
+  faltou: <span class="s">'Faltou item'</span>, errado: <span class="s">'Item errado'</span>, frio: <span class="s">'Problema na entrega'</span>, atraso: <span class="s">'Atraso'</span>,
+  naochegou: <span class="s">'Pedido não chegou'</span>, pix: <span class="s">'Pix sem confirmar'</span>, alergia: <span class="s">'Alergia ou restrição'</span>,
+};
+
+<span class="c">/** A linha que a loja recebe junto com a conversa: pedido · motivo · o que o cliente disse. */</span>
+<span class="k">export</span> <span class="k">function</span> resumoParaLoja(motivo: string, numeroPedido?: string, oQueDisse?: string): string {
+  <span class="k">return</span> [numeroPedido ? <span class="s">`Pedido ${numeroPedido}`</span> : <span class="s">''</span>, MOTIVOS[motivo] ?? <span class="s">'Atendimento'</span>, oQueDisse ? <span class="s">`“${oQueDisse.trim()}”`</span> : <span class="s">''</span>]
+    .filter(Boolean).join(<span class="s">' · '</span>);
+}
+
+<span class="c">/** Valor do estorno sugerido: só os itens que o cliente marcou (faltou ou veio errado). */</span>
+<span class="k">export</span> <span class="k">function</span> valorDosItens(itens: ReadonlyArray&lt;{ <span class="k">readonly</span> chave: string; <span class="k">readonly</span> unitario: number; <span class="k">readonly</span> qtd: number }&gt;, marcados: <span class="k">readonly</span> string[]): number {
+  <span class="k">return</span> itens.filter((i) =&gt; marcados.includes(i.chave)).reduce((a, i) =&gt; a + i.unitario * i.qtd, <span class="n">0</span>);
+}
+
+<span class="c">/** Medição do chat: nunca leva o texto que a pessoa escreveu. */</span>
+<span class="k">export</span> <span class="k">function</span> eventoMensagem(fase: <span class="s">'bot'</span> | <span class="s">'fila'</span> | <span class="s">'humano'</span> | <span class="s">'recado'</span>, n: number): { <span class="k">readonly</span> event: <span class="s">'sac_mensagem'</span>; <span class="k">readonly</span> fase: string; <span class="k">readonly</span> n: number } {
+  <span class="k">return</span> { event: <span class="s">'sac_mensagem'</span>, fase, n };
+}</code></pre></details>
+      </article>
+
     </div>
-    <p class="arqs" style="margin-top:1rem">O protótipo também tem, ainda sem código Angular: lembrete de sacola guardada (fatia F6) e carrossel de banners (depende do contrato B13). O acompanhamento do pedido (status ao vivo, chegada em hora de relógio, etapas com hora, aviso ao sair e falar com a loja) e o Pix seguem bloqueados até os contratos B8–B10: no ar, cada etapa precisa vir do PDV da loja.</p>
+    <p class="arqs" style="margin-top:1rem">O protótipo também tem, ainda sem código Angular: lembrete de sacola guardada (fatia F6) e carrossel de banners (depende do contrato B13). O acompanhamento do pedido (status ao vivo, chegada em hora de relógio, etapas com hora e aviso ao sair) e o Pix seguem bloqueados até os contratos B8–B10: no ar, cada etapa precisa vir do PDV da loja.</p>
   </section>
 
 <!-- BUSCA-SEO:INICIO · gerado por pagina/gerar-secao-busca-seo.py, não editar à mão -->
@@ -2062,7 +2226,7 @@
 
   <section id="atual-melhor">
     <div class="sec-h"><span class="n">04</span><h2>O que veio do Cardápio atual</h2></div>
-    <p class="sec-sub">Sete coisas que o Cardápio atual já faz bem. O protótipo faz as sete, com alguma melhora.</p>
+    <p class="sec-sub">Oito coisas que o Cardápio atual já faz bem. O protótipo faz as oito, com alguma melhora.</p>
     <div class="tabela"><table>
       <thead><tr><th>O atual faz</th><th>O protótipo faz</th><th>Código</th></tr></thead>
       <tbody>
@@ -2073,6 +2237,7 @@
         <tr><td>Mais bebidas</td><td>Pepsi (lata, Black, 1,5 l, 2 l), Antarctica Soda, tamanhos de Guaraná, água com e sem gás, H2OH Limoneto</td><td>Dados do cardápio (B3)</td></tr>
         <tr><td>Ampliar imagem</td><td>Foto grande só quando o cliente pede; toque aproxima</td><td>zoom-foto.component.ts</td></tr>
         <tr><td>Preço real de cada item na ficha</td><td>O card mostra o mesmo preço da ficha real (ex.: Combo McManis R$ 71,70, Ogro GPT R$ 57,90), e a troca por pontos cobre exatamente esse valor</td><td>pontos.ts (precoMinimo)</td></tr>
+        <tr><td>Conversa com a loja dentro do pedido, com aviso de mensagem nova</td><td>A mesma conversa, aberta também antes do aceite, depois da entrega e sem pedido; com assistente na frente, resumo e protocolo para a loja, foto e nota</td><td>ajuda.ts</td></tr>
       </tbody>
     </table></div>
   </section>
@@ -2081,9 +2246,9 @@
     <div class="sec-h"><span class="n">05</span><h2>Como o código está organizado</h2></div>
     <p class="sec-sub">Quatro camadas. As regras não conhecem Angular: por isso passam nos testes sem framework e servem mesmo que a Databite decida fazer o Cardápio novo em React.</p>
     <div class="arq">
-      <div class="camada pura"><h3>domain/</h3><p>Regras de negócio: horários, seleção e "Já vem com", Monte seu hambúrguer, cupom, Pontos Ogro, agendamento, busca, link de campanha. Dinheiro em centavos inteiros.</p><ul><li>12 arquivos + 6 de testes</li><li>Funções puras: recebem a hora, não leem o relógio</li></ul></div>
+      <div class="camada pura"><h3>domain/</h3><p>Regras de negócio: horários, seleção e "Já vem com", Monte seu hambúrguer, cupom, Pontos Ogro, agendamento, busca, link de campanha, chat de ajuda. Dinheiro em centavos inteiros.</p><ul><li>13 arquivos + 7 de testes</li><li>Funções puras: recebem a hora, não leem o relógio</li></ul></div>
       <div class="camada"><h3>state/</h3><p>Sacola com signals, com persistência, "Desfazer" e editar. Link de campanha pendente.</p><ul><li>Armazenamento trocável por token de injeção</li></ul></div>
-      <div class="camada"><h3>data-access/</h3><p>Medição única: dataLayer e Meta, só com consentimento e com o mesmo event_id. Mapa dos 51 eventos, igual ao do protótipo.</p><ul><li>Nunca envia nome, telefone ou endereço</li></ul></div>
+      <div class="camada"><h3>data-access/</h3><p>Medição única: dataLayer e Meta, só com consentimento e com o mesmo event_id. Mapa dos 61 eventos, igual ao do protótipo.</p><ul><li>Nunca envia nome, telefone ou endereço</li></ul></div>
       <div class="camada"><h3>ui/</h3><p>Diretivas de vídeo e de impressão, animação da sacola, "Completa teu pedido?", burger montado com as camadas reais (SVG) e foto ampliada (OnPush).</p><ul><li>Respeita "menos movimento" e economia de dados</li></ul></div>
     </div>
   </section>
@@ -2094,15 +2259,25 @@
     <div class="tabela"><table>
       <thead><tr><th>Gate</th><th>Status</th><th>Evidência</th></tr></thead>
       <tbody>
-        <tr><td>Testes das regras (domain)</td><td><span class="chip st-ok">PASS</span></td><td>49 de 49, exit 0, Node 26.12, 02/12/2026. Os testes usam a sintaxe Jasmine/Jest e rodam no CI do Angular sem mudança.</td></tr>
-        <tr><td>Eventos do código × protótipo</td><td><span class="chip st-ok">PASS</span></td><td>51 de 51 nomes iguais ao mapa do protótipo, conferidos por script em 27/11.</td></tr>
+        <tr><td>Testes das regras (domain)</td><td><span class="chip st-ok">PASS</span></td><td>59 de 59, exit 0, Node 26.12, 05/12/2026. Os testes usam a sintaxe Jasmine/Jest e rodam no CI do Angular sem mudança.</td></tr>
+        <tr><td>Eventos do código × protótipo</td><td><span class="chip st-ok">PASS</span></td><td>61 de 61 nomes iguais ao mapa do protótipo, conferidos por script em 05/12.</td></tr>
         <tr><td>Build, lint e typecheck do Angular</td><td><span class="chip st-warn">Não rodado</span></td><td>O Angular não está instalado aqui. O código assume Angular 17+ (standalone, signals, @if/@for) até a Databite confirmar a versão.</td></tr>
         <tr><td>Testes de componente</td><td><span class="chip st-warn">Não rodado</span></td><td>Dependem do TestBed do Angular.</td></tr>
         <tr><td>Paridade visual</td><td><span class="chip st-warn">Não rodado</span></td><td>Falta montar as telas (fatia F2).</td></tr>
         <tr><td>Segurança</td><td><span class="chip st-info">Parcial</span></td><td>Sem innerHTML, sem bypassSecurityTrust, sem dado pessoal na medição; cupom e total são só estimativa de tela.</td></tr>
       </tbody>
     </table></div>
-    <details class="testes"><summary>Ver a saída dos testes</summary><pre><code>ok   busca e filtros › busca sem acento
+    <details class="testes"><summary>Ver a saída dos testes</summary><pre><code>ok   ajuda · contexto › pedido em andamento, entregue, cancelado ou velho
+  ok   ajuda · contexto › o menu muda com o momento do pedido
+  ok   ajuda · cancelar › antes da chapa e sem dinheiro recebido: o assistente cancela
+  ok   ajuda · cancelar › Pix pago ou já na chapa: vai pra loja; já saiu: não cancela
+  ok   ajuda · cancelar › loja fechada sem pedido vira recado, não atendimento de mentira
+  ok   ajuda · texto livre › entende como o cliente escreve, com ou sem acento
+  ok   ajuda · texto livre › a ordem resolve as frases ambíguas
+  ok   ajuda · loja e medição › a loja recebe o resumo: ninguém repete nada
+  ok   ajuda · loja e medição › estorno sugerido só dos itens marcados, em centavos
+  ok   ajuda · loja e medição › a medição nunca leva o texto da mensagem
+  ok   busca e filtros › busca sem acento
   ok   busca e filtros › filtros rápidos combinam com a busca
   ok   busca e filtros › busca sem resultado devolve lista vazia (vira evento de medição)
   ok   busca que entende o cliente (medido no atual em 02/12: estes termos acham 0 ou o produto errado) › hamburguer sem acento acha o mesmo que com acento
@@ -2152,12 +2327,12 @@
   ok   selecao › respeita o máximo do grupo
   ok   selecao › a mesma escolha gera a mesma chave, em qualquer ordem
 
-6 arquivos · 49 testes · 49 passaram · 0 falharam</code></pre></details>
+7 arquivos · 59 testes · 59 passaram · 0 falharam</code></pre></details>
   </section>
 
   <section id="databite">
     <div class="sec-h"><span class="n">07</span><h2>O que falta da Databite</h2></div>
-    <p class="sec-sub">Com estas 12 respostas o código sai do protótipo e entra no repositório deles.</p>
+    <p class="sec-sub">Com estas 13 respostas o código sai do protótipo e entra no repositório deles.</p>
     <div class="aviso" style="margin-bottom:1rem">Verificado em 25/11: o Cardápio Digital atual é <b>React 18.2</b>, não Angular. A primeira decisão é deles: o Cardápio novo sai em Angular, como CRM e PDV, ou em React, como o atual?</div>
     <ol class="p0">
       <li data-id="A1"><b>Angular ou React</b> para o Cardápio novo.</li>
@@ -2171,6 +2346,7 @@
       <li data-id="C1"><b>Como a API representa dinheiro</b> e arredonda desconto.</li>
       <li data-id="B17"><b>Carteira de pontos:</b> saldo, extrato, validade e crédito na entrega, presos ao WhatsApp do cliente.</li>
       <li data-id="B18"><b>Busca e descrições:</b> trocar a busca de texto exato pela busca por palavra com sinônimos (card 4) e colar as 53 descrições novas, com os ajustes num campo separado da descrição.</li>
+      <li data-id="B19"><b>Chat de ajuda:</b> abrir a API de chat por pedido que o Cardápio atual já usa para antes do aceite, depois da entrega e sem pedido; aceitar foto; receber o resumo e o protocolo do assistente; e dizer quem atende quando o cliente ainda não escolheu loja.</li>
       <li data-id="G1"><b>Ponto focal técnico</b> do lado deles.</li>
     </ol>
   </section>
@@ -2180,7 +2356,7 @@
 
 <footer>
   <div class="wrap">
-    Caderno do Victor · Ogro Steaks · 02/12/2026 · Issue <a href="https://github.com/dev-seven7/cs-ogro-steaks/issues/54">cs-ogro-steaks#54</a> · Protótipo: <a href="../cardapio-digital/">cardapio-digital</a> · <a href="../">voltar ao caderno</a>
+    Caderno do Victor · Ogro Steaks · 05/12/2026 · Issue <a href="https://github.com/dev-seven7/cs-ogro-steaks/issues/54">cs-ogro-steaks#54</a> · Protótipo: <a href="../cardapio-digital/">cardapio-digital</a> · <a href="../">voltar ao caderno</a>
   </div>
 </footer>
 

@@ -717,7 +717,7 @@ picture{display:contents} /* <picture> AVIF/WebP: a <img> de dentro segue com o 
 .sac-tit h2{font-size:24px;line-height:1}
 .sac-tit p{font-size:12px;color:var(--concreto);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-top:3px}
 .sac-fim{font-size:13px;font-weight:700;color:var(--concreto);text-decoration:underline;text-underline-offset:3px;padding:10px 6px;flex:none}
-.sac-rolo{flex:1;overflow-y:auto;overscroll-behavior:contain;padding:12px 14px 6px;position:relative;scroll-behavior:smooth}
+.sac-rolo{flex:1;overflow-y:auto;overscroll-behavior:contain;padding:12px 14px 6px;position:relative} /* sem rolagem suave: a medida de "tá no fim?" não pode cair no meio da animação */
 .sac-log{display:flex;flex-direction:column;gap:4px}
 .sac-sis{align-self:center;text-align:center;font-size:12px;color:var(--grafite-700);background:var(--concreto-100);border-radius:12px;padding:6px 12px;margin:8px 0;max-width:92%;line-height:1.4;animation:balIn .22s ease both}
 .bal-autor{font-size:11px;font-weight:800;color:var(--grafite-700);margin:10px 0 2px 4px;display:flex;gap:6px;align-items:center;letter-spacing:.02em}
@@ -735,7 +735,7 @@ picture{display:contents} /* <picture> AVIF/WebP: a <img> de dentro segue com o 
 /* cartões dentro da conversa (pedido ao vivo, lojas, produto) */
 .sac-ped{margin-top:8px;background:var(--concreto-50);border-radius:12px;padding:10px;display:grid;gap:6px;font-size:13px}
 .sac-ped__l{display:flex;gap:10px;align-items:center}
-.sac-ped__ic{width:36px;height:36px;border-radius:50%;background:var(--preto);display:grid;place-items:center;font-size:18px;flex:none}
+.sac-ped__ic{width:36px;height:36px;border-radius:50%;background:var(--preto);color:#fff;display:grid;place-items:center;font-size:18px;flex:none}
 .sac-ped__l b{display:block;font-size:14px;line-height:1.2}
 .sac-ped__l small{margin:0;font-size:12px}
 .sac-ped p{color:var(--grafite-700);font-size:12px}
@@ -1214,7 +1214,7 @@ const MAPA_EVENTOS = [
   ["completa_pedido", "Passo “Completa teu pedido?” antes do pagamento: mostrou (o que faltava) e seguiu (quantos itens entraram)", "", ""],
   ["pedido_status · pedido_avisar · pedido_falar_loja", "Acompanhamento: mudou de etapa (confirmado, na chapa, saiu, entregue, com minutos desde o pedido) · pediu aviso quando sair (permitiu ou não) · tocou em Falar com a loja", "", ""],
   ["pontos_painel · pontos_usar · pontos_troca · pontos_creditados", "Pontos Ogro: abriu o painel (de onde) · ligou ou desligou o desconto (pontos e R$) · trocou pontos por produto · pontos entraram na entrega (saldo e nível). O purchase leva pontos_ganhos, pontos_usados, desconto_pontos e nivel_pontos", "", ""],
-  ["sac_abrir · sac_assunto · sac_atendente · sac_mensagem · sac_foto · sac_nota · sac_whatsapp", "Chat de ajuda: abriu (de onde, com pedido ativo?) · assunto (botão ou texto) · chamou a loja (motivo) · mandou mensagem (só a contagem, nunca o texto) · mandou foto · nota de 1 a 5 no fim · pediu WhatsApp", "", ""],
+  ["sac_abrir · sac_assunto · sac_atendente · sac_mensagem · sac_foto · sac_acao · sac_nota · sac_whatsapp", "Chat de ajuda: abriu (de onde, com pedido ativo?) · assunto (botão ou texto) · chamou a loja (motivo) · mandou mensagem (só a contagem, nunca o texto) · mandou foto · tocou num botão da resposta (copiar Pix, ver pontos, cardápio) · nota de 1 a 5 no fim · pediu WhatsApp", "", ""],
   ["pedido_cancelado · refund", "Cancelou pelo chat (etapa e motivo) · refund do GA4 com o mesmo transaction_id, pra receita do purchase não ficar inflada", "", ""]
 ];
 function metaParams(ev) {
@@ -3080,7 +3080,7 @@ const Sac = (() => {
     $s("sac-novas").hidden = !novas;
   }
   rolo.addEventListener("scroll", () => { if (novas && rolo.scrollHeight - rolo.scrollTop - rolo.clientHeight < 40) { novas = false; $s("sac-novas").hidden = true; } }, { passive: true });
-  $s("sac-novas").onclick = () => rolarFim(true);
+  $s("sac-novas").onclick = () => { rolo.scrollTo({ top: rolo.scrollHeight, behavior: semAnimacao ? "auto" : "smooth" }); novas = false; $s("sac-novas").hidden = true; };
 
   /* ----- cartões ----- */
   function cardPedido() {
