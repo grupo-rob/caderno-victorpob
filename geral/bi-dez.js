@@ -43,13 +43,31 @@ window.BIDEZ = (() => {
     el.innerHTML = `<svg viewBox="0 0 ${W} ${H}" role="group" aria-label="${nome}">${s}</svg>`;
     liga(el, ".bd-h", i => [[DS[i] + ", " + DZ[i]], [n(series.dez[i]), nome + " em dezembro"], ...(series.sem ? [[n(series.sem[i]), DS[i] + " " + DIAS.sem[i] + "/11"]] : []), ...(series.mes ? [[n(series.mes[i]), DS[i] + " " + DIAS.mes[i] + "/11"]] : [])]);
   }
+  // semana a semana, seg a dom: cinza = sem anuncio, dourado = 23 a 29/11 (anuncios desde 26/11 e Black), vermelho = 30/11 a 06/12
+  function semanas(id, k) {
+    const Q = A.semanas, al = k === "alcance", nd = r => Q.dias[r][k], f = r => Q.redes[r][k];
+    const v = (S.rede === "ambas" ? f("ig").map((x, i) => x + f("fb")[i]) : f(S.rede)).map((x, i) => al ? x / 7 : x);
+    const parc = (S.rede === "ambas" ? nd("ig").map((x, i) => Math.min(x, nd("fb")[i])) : nd(S.rede));
+    const dm = d => d.slice(8) + "/" + d.slice(5, 7), fim = d => { const t = new Date(d + "T12:00:00"); t.setDate(t.getDate() + 6); return t.toISOString().slice(0, 10); };
+    const el = root.querySelector(id), W = larg(id), H = 280, L = 50, B = 40, T = 22, N = v.length, mx = teto(Math.max(...v)), ps = (W - L) / N, bw = Math.min(30, ps - 6), Y = x => T + (1 - x / mx) * (H - T - B); let o = "";
+    [0, .25, .5, .75, 1].forEach(q => o += `<line x1="${L}" x2="${W}" y1="${Y(mx * q)}" y2="${Y(mx * q)}" class="bi-g"/><text x="${L - 7}" y="${Y(mx * q) + 4}" text-anchor="end" class="bi-t">${c(mx * q)}</text>`);
+    v.forEach((x, i) => { const X = L + i * ps + (ps - bw) / 2, ult = i === N - 1, cor = ult ? COR.dez : i === N - 2 ? COR.sem : COR.mes, d = Q.ini[i];
+      o += barra(X, Y(x), bw, Y(0) - Y(x), cor, ult ? 1 : .8) + (i >= N - 3 || x === Math.max(...v) ? `<text x="${ult && W < 560 ? X + bw : X + bw / 2}" y="${Y(x) - 6}" text-anchor="${ult && W < 560 ? "end" : "middle"}" class="bi-t f">${c(x)}${parc[i] < 7 ? "*" : ""}</text>` : "");
+      if (W >= 560 || (N - 1 - i) % 3 === 0) o += `<text x="${ult && W < 560 ? X + bw : X + bw / 2}" y="${H - 22}" text-anchor="${ult && W < 560 ? "end" : "middle"}" class="bi-t${ult ? " f" : ""}">${dm(d)}</text>`;
+      o += `<rect class="bd-w" data-i="${i}" tabindex="0" x="${L + i * ps}" y="${T}" width="${ps}" height="${H - T}" fill="transparent" aria-label="semana de ${dm(d)}: ${c(x)}"/>`; });
+    o += `<text x="${L}" y="${H - 4}" class="bi-t">início da semana (segunda)</text>`;
+    el.innerHTML = `<svg viewBox="0 0 ${W} ${H}" role="group" aria-label="${MET[k]} semana a semana">${o}</svg>`;
+    liga(el, ".bd-w", i => [["Semana de " + dm(Q.ini[i]) + " a " + dm(fim(Q.ini[i]))], [n(v[i]), MET[k] + (al ? "" : " na semana")], ...(parc[i] < 7 ? [["só " + parc[i] + " dias", "a Meta ainda não liberou o último"]] : []), ...(i && parc[i] === 7 ? [[pc((v[i] / v[i - 1] - 1) * 100), "contra a semana anterior"]] : [])]);
+    const u = N - 1, p = v[u - 1] && parc[u] === 7 ? (v[u] / v[u - 1] - 1) * 100 : null;
+    root.querySelector("#bd-wo").textContent = `Semana de 30/11 a 06/12: ${c(v[u])}${parc[u] < 7 ? " (só " + parc[u] + " dias)" : ""}${p == null ? " — a comparação com a semana anterior sai quando a Meta liberar o último dia" : ", " + pc(p) + " contra a semana da Black (23 a 29/11)"}. Antes dos anúncios, a média das semanas era de ${c(v.slice(0, N - 2).reduce((a, b) => a + b, 0) / (N - 2))}.`;
+  }
   function redes() {
     const R = S.rede === "ambas" ? "Instagram + Facebook" : S.rede === "ig" ? "Instagram" : "Facebook", [cn, cd] = CMP[S.cmp];
     root.querySelector("#bd-per").innerHTML = `<b>${R} · 01 a 06/12 × ${cn}</b> (${cd}). O número grande é o total de dezembro; a seta compara com os mesmos dias da semana.`;
     root.querySelector(".bd-kpis").innerHTML = Object.keys(MET).map(k => { const { a, b, u, base } = par(k, S.cmp), al = k === "alcance"; return `<button type="button" class="bi-kpi${k === S.met ? " on" : ""}" data-k="met" data-v="${k}" aria-pressed="${k === S.met}"><span class="bi-l">${MET[k]}${u < 6 ? ` · até ${DZ[u - 1]}` : ""}</span><span class="bi-v">${c(a)}</span>${pill(a, b, base)}<span class="bi-s">${S.cmp === "nov" ? (al ? "média de novembro: " : "ritmo de novembro: ") : cn + ": "}${c(b)}</span></button>`; }).join("");
-    const k = S.met, s = { mes: ser(k, "mes"), sem: ser(k, "sem"), dez: ser(k, "dez") };
-    root.querySelector("#bd-t1").textContent = MET[k].replace(" médio por dia", "") + " dia a dia";
-    grupos("#bd-col", s, MET[k]);
+    const k = S.met;
+    root.querySelector("#bd-t1").textContent = MET[k] + " · semana a semana";
+    semanas("#bd-col", k);
     root.querySelector("#bd-mat").innerHTML = `<thead><tr><th>Período</th>${Object.values(MET).map(x => `<th class="n">${x}</th>`).join("")}</tr></thead><tbody>` +
       [["01 a 06/12", "dez"], ["24 a 29/11", "sem"], ["3 a 8/11", "mes"]].map(([t, j]) => `<tr${j === "dez" ? ' class="ba-sel"' : ""}><td>${t}</td>${Object.keys(MET).map(z => { const v = ser(z, j).filter(x => x != null); return `<td class="n">${n(z === "alcance" ? som(v) / v.length : som(v))}</td>`; }).join("")}</tr>`).join("") +
       `<tr><td>Novembro completo<div class="sub">30 dias</div></td>${Object.keys(MET).map(z => `<td class="n">${n(z === "alcance" ? nov(z, "novmed") : nov(z, "nov"))}</td>`).join("")}</tr></tbody>`;
@@ -82,7 +100,7 @@ window.BIDEZ = (() => {
   }
   function pinta() {
     root.querySelectorAll("[data-k]").forEach(b => { const on = String(S[b.dataset.k]) === b.dataset.v; b.classList.toggle("on", on); b.setAttribute("aria-pressed", on); });
-    root.querySelector("#bd-leg").innerHTML = [["mes", "3 a 8/11"], ["sem", "24 a 29/11"], ["dez", "01 a 06/12"]].map(([k, t]) => `<span><i style="background:${COR[k]}"></i>${t}</span>`).join("");
+    root.querySelector("#bd-leg").innerHTML = [["mes", "sem anúncios"], ["sem", "23 a 29/11 · Black"], ["dez", "30/11 a 06/12"]].map(([k, t]) => `<span><i style="background:${COR[k]}"></i>${t}</span>`).join("");
     if (!root.clientWidth) return; resumo(); redes(); vendas(); site();
   }
   function inicia(el, dados) {
@@ -90,7 +108,7 @@ window.BIDEZ = (() => {
     root.innerHTML = `<div class="card"><div class="card-h"><h3>1ª semana de dezembro · 01 a 06/12 (ter a dom)</h3><span class="k-sub">lido em ${A.lido_em.split("-").reverse().join("/")}</span></div><ul class="bd-res" id="bd-res"></ul></div>
     <div class="bi-slicer"><div class="chips"><span class="lbl2">Rede</span>${sl("rede", "ig", "Instagram")}${sl("rede", "fb", "Facebook")}${sl("rede", "ambas", "Instagram + Facebook")}</div><div class="chips"><span class="lbl2">Comparar com</span>${sl("cmp", "sem", "24 a 29/11 · semana anterior")}${sl("cmp", "mes", "3 a 8/11 · sem anúncios")}${sl("cmp", "nov", "média de novembro")}</div></div>
     <p class="note" id="bd-per"></p><div class="bi-kpis bd-kpis"></div>
-    <div class="card"><div class="card-h"><h3 id="bd-t1"></h3><div class="legend" id="bd-leg"></div></div><div class="bi-c" id="bd-col"></div></div>
+    <div class="card"><div class="card-h"><h3 id="bd-t1"></h3><div class="legend" id="bd-leg"></div></div><div class="bi-c" id="bd-col"></div><p class="note" id="bd-wo"></p><p class="note">Semanas cheias, de segunda a domingo, desde 31/08: todas têm os mesmos sete dias, então a comparação é justa. Alcance é a média por dia da semana. * = semana com dia ainda sem leitura.</p></div>
     <div class="card"><h3>Redes · a semana contra as anteriores</h3><div class="tw"><table id="bd-mat"></table></div></div>
     <div class="card"><div class="card-h"><h3>Vendas · total das 10 unidades medidas</h3><span class="k-sub">variação em %, sem valores em reais</span></div><div class="bi-ven" id="bd-ven"></div><div class="tw"><table id="bd-heat"></table></div><p class="note">Faturamento por unidade, pela média por dia. A lista por loja do ERP é outra base que o total: leia como tendência.</p></div>
     <div class="card"><div class="card-h"><h3>Cliques no site · ogrosteaks.com.br</h3><span class="k-sub">Google Analytics · contra 24 a 29/11</span></div><div class="bi-ven" id="bd-site-k"></div><div class="bi-c" id="bd-site-d"></div><p class="note" id="bd-site-o"></p></div>
