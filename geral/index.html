@@ -170,8 +170,9 @@ td a { color: var(--kraft); font-weight: 900; text-decoration: none; } td a:hove
 footer { font-size: 12px; color: var(--muted); border-top: 1px solid var(--line); padding-top: 14px; display: grid; gap: 4px; }
 footer a { color: var(--kraft); }
 .err { color: var(--bad); }
-#bi, #bi-ano { display: grid; gap: 14px; }
-#bi-ano > * { min-width: 0; }
+#bi, #bi-ano, #bi-dez { display: grid; gap: 14px; }
+#bi-ano > *, #bi-dez > * { min-width: 0; }
+.bd-res { margin: 6px 0 0; padding-left: 18px; display: grid; gap: 6px; line-height: 1.45; }
 .bi-h[data-mes] { cursor: pointer; } .ba-sel td { background: var(--panel-2); } .ba-mes { font: 800 13px var(--sans); color: var(--kraft); background: none; border: 0; padding: 4px 0; cursor: pointer; } #ba-heat td, #ba-heat th { padding: 8px 7px; }
 #bi > *, .bi-row > * { min-width: 0; }
 .bi-slicer { display: flex; gap: 10px 26px; flex-wrap: wrap; padding: 12px 14px; border: 1px solid var(--line); border-radius: 12px; background: var(--panel-2); }
@@ -321,8 +322,9 @@ footer a { color: var(--kraft); }
   <!-- ============ COMPARATIVO ============ -->
   <section class="sec" id="comparativo" hidden>
     <h2>Comparativo mês a mês</h2>
-    <div class="chips" id="f-visao"><span class="lbl2">Visão</span><button type="button" class="chip on" data-visao="bi-ano" aria-pressed="true">Ano de 2026, mês a mês</button><button type="button" class="chip" data-visao="bi" aria-pressed="false">Setembro a novembro, dia a dia</button></div>
-    <div id="bi-ano"></div>
+    <div class="chips" id="f-visao"><span class="lbl2">Visão</span><button type="button" class="chip on" data-visao="bi-dez" aria-pressed="true">1ª semana de dezembro</button><button type="button" class="chip" data-visao="bi-ano" aria-pressed="false">Ano de 2026 e novembro completo</button><button type="button" class="chip" data-visao="bi" aria-pressed="false">Setembro a novembro, dia a dia</button></div>
+    <div id="bi-dez"></div>
+    <div id="bi-ano" hidden></div>
     <div id="bi" hidden></div>
   </section>
 
@@ -619,7 +621,7 @@ footer a { color: var(--kraft); }
   </footer>
 </div>
 
-<script src="bi.js?v=8"></script><script src="bi-ano.js?v=5"></script><script src="ga.js?v=4"></script>
+<script src="bi.js?v=9"></script><script src="bi-ano.js?v=6"></script><script src="bi-dez.js?v=1"></script><script src="ga.js?v=4"></script>
 <script>
 "use strict";
 const HOJE = new Date(); HOJE.setHours(0, 0, 0, 0);
@@ -924,7 +926,7 @@ const node = x => `<div class="node ${x.s === "ok" ? "medido" : x.s}"><b>${esc(x
 const nomes = arr => (arr || []).map(l => PESSOAS[l] || l).join(", ") || "—";
 
 let COMP = null;
-function renderComp() { if (COMP) { BI.inicia($("#bi"), COMP); BIANO.inicia($("#bi-ano"), COMP.ano); $("#f-visao").onclick = e => { const b = e.target.closest("[data-visao]"); if (!b) return; ["bi", "bi-ano"].forEach(i => $("#" + i).hidden = i !== b.dataset.visao); document.querySelectorAll("[data-visao]").forEach(x => { x.classList.toggle("on", x === b); x.setAttribute("aria-pressed", x === b); }); }; } else $("#bi").innerHTML = '<p class="err">O comparativo.json não carregou.</p>'; }
+function renderComp() { if (COMP) { BI.inicia($("#bi"), COMP); BIANO.inicia($("#bi-ano"), COMP.ano); if (COMP.dez) BIDEZ.inicia($("#bi-dez"), COMP.dez); $("#f-visao").onclick = e => { const b = e.target.closest("[data-visao]"); if (!b) return; ["bi", "bi-ano", "bi-dez"].forEach(i => $("#" + i).hidden = i !== b.dataset.visao); document.querySelectorAll("[data-visao]").forEach(x => { x.classList.toggle("on", x === b); x.setAttribute("aria-pressed", x === b); }); }; } else $("#bi").innerHTML = '<p class="err">O comparativo.json não carregou.</p>'; }
 
 let DADOS = { demandas: [], gerado_em: null };
 
