@@ -322,10 +322,9 @@ footer a { color: var(--kraft); }
   <!-- ============ COMPARATIVO ============ -->
   <section class="sec" id="comparativo" hidden>
     <h2>Comparativo mês a mês</h2>
-    <div class="chips" id="f-visao"><span class="lbl2">Visão</span><button type="button" class="chip on" data-visao="bi-dez" aria-pressed="true">1ª semana de dezembro</button><button type="button" class="chip" data-visao="bi-ano" aria-pressed="false">Ano de 2026 e novembro completo</button><button type="button" class="chip" data-visao="bi" aria-pressed="false">Setembro a novembro, dia a dia</button></div>
+    <div class="chips" id="f-visao"><span class="lbl2">Visão</span><button type="button" class="chip on" data-visao="bi-dez" aria-pressed="true">Semanal · 1ª semana de dezembro</button><button type="button" class="chip" data-visao="bi-ano" aria-pressed="false">Mensal · ano de 2026 e novembro completo</button></div>
     <div id="bi-dez"></div>
     <div id="bi-ano" hidden></div>
-    <div id="bi" hidden></div>
   </section>
 
   <section class="sec" id="site-ga" hidden>
@@ -621,7 +620,7 @@ footer a { color: var(--kraft); }
   </footer>
 </div>
 
-<script src="bi.js?v=9"></script><script src="bi-ano.js?v=6"></script><script src="bi-dez.js?v=1"></script><script src="ga.js?v=4"></script>
+<script src="bi-ano.js?v=6"></script><script src="bi-dez.js?v=1"></script><script src="ga.js?v=4"></script>
 <script>
 "use strict";
 const HOJE = new Date(); HOJE.setHours(0, 0, 0, 0);
@@ -926,7 +925,7 @@ const node = x => `<div class="node ${x.s === "ok" ? "medido" : x.s}"><b>${esc(x
 const nomes = arr => (arr || []).map(l => PESSOAS[l] || l).join(", ") || "—";
 
 let COMP = null;
-function renderComp() { if (COMP) { BI.inicia($("#bi"), COMP); BIANO.inicia($("#bi-ano"), COMP.ano); if (COMP.dez) BIDEZ.inicia($("#bi-dez"), COMP.dez); $("#f-visao").onclick = e => { const b = e.target.closest("[data-visao]"); if (!b) return; ["bi", "bi-ano", "bi-dez"].forEach(i => $("#" + i).hidden = i !== b.dataset.visao); document.querySelectorAll("[data-visao]").forEach(x => { x.classList.toggle("on", x === b); x.setAttribute("aria-pressed", x === b); }); }; } else $("#bi").innerHTML = '<p class="err">O comparativo.json não carregou.</p>'; }
+function renderComp() { if (COMP) { BIANO.inicia($("#bi-ano"), COMP.ano); if (COMP.dez) BIDEZ.inicia($("#bi-dez"), COMP.dez); $("#f-visao").onclick = e => { const b = e.target.closest("[data-visao]"); if (!b) return; ["bi-ano", "bi-dez"].forEach(i => $("#" + i).hidden = i !== b.dataset.visao); document.querySelectorAll("[data-visao]").forEach(x => { x.classList.toggle("on", x === b); x.setAttribute("aria-pressed", x === b); }); }; } else $("#bi-dez").innerHTML = '<p class="err">O comparativo.json não carregou.</p>'; }
 
 let DADOS = { demandas: [], gerado_em: null };
 
