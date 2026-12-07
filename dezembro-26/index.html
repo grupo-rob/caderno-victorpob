@@ -174,6 +174,7 @@ footer{border-top:1px solid var(--line)}
 .tk.v .qr div{aspect-ratio:1;background:repeating-conic-gradient(var(--ink) 0 25%,var(--bg) 0 50%) 0 0/3.4cqw 3.4cqw;border:1.4cqw solid var(--ink);margin-bottom:1.4cqw;display:grid;place-items:center}
 .tk.v .qr div span{background:var(--ink);color:var(--bg);font-weight:800;font-size:1.8cqw;padding:.6cqw}
 .dl{display:flex;flex-wrap:wrap;align-items:center;gap:10px 12px;margin:18px 0 0}.dl .k{flex-basis:100%}.dl a{display:inline-flex;align-items:center;min-height:44px;padding:8px 16px;background:var(--red2);color:#fff;font-weight:800;text-decoration:none;font-size:15px}.dl a:hover,.dl a:focus-visible{background:var(--kraft);color:#1a1a1a}
+.tt{width:100%;border-collapse:collapse;font-size:15px;margin-top:6px}.tt th,.tt td{text-align:right;padding:8px 10px;border-bottom:1px solid var(--line);font-variant-numeric:tabular-nums}.tt th:first-child,.tt td:first-child{text-align:left}.tt th{font-size:13px;color:var(--mute);font-weight:700}.tt td small{display:block;font-size:12px;color:var(--mute)}.tt tfoot td{border-top:2px solid var(--kraft);border-bottom:0;font-weight:800}.tt b{color:var(--kraft)}
 .tkfacts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin:22px 0}
 .tkfacts div{border-top:3px solid var(--kraft);padding-top:8px}
 .tkfacts b{display:block;font-family:Anton,sans-serif;font-weight:400;font-size:clamp(24px,2.6vw,32px);line-height:1.05}
@@ -288,15 +289,27 @@ footer{border-top:1px solid var(--line)}
  </div>
  <div class="dl"><span class="k">Arquivo para a gráfica · 10 × 18 cm com 3 mm de sangria, frente e verso · só com a marca do Ogro até a Farm Frites aprovar e mandar a logo</span><a href="christmas-ticket-ogro-10x18-R30.pdf" download>Baixar PDF · cupom de R$ 30</a><a href="christmas-ticket-ogro-10x18-R50.pdf" download>Baixar PDF · cupom de R$ 50</a></div>
  <div class="tkfacts">
-  <div><b>500 cartões</b><span>impressão inicial, para as 14 lojas</span></div>
-  <div><b>R$ 290</b><span>10 × 18 cm · R$ 0,58 por cartão (recomendado: cabe em qualquer sacola)</span></div>
-  <div><b>R$ 435</b><span>15 × 18 cm · R$ 0,87 por cartão</span></div>
-  <div><b id="tkMax">R$ 25 mil</b><span id="tkMaxS">desconto máximo se os 500 voltarem (o custo só existe com pedido novo)</span></div>
+  <div><b>R$ 290</b><span>500 no 10 × 18 cm · R$ 0,58 por cartão (recomendado: cabe em qualquer sacola)</span></div>
+  <div><b>R$ 435</b><span>500 no 15 × 18 cm · R$ 0,87 por cartão</span></div>
  </div>
+ <h3 style="margin-top:30px">Quantos imprimir: 10 dias de pedidos</h3>
+ <p class="mute" style="margin-top:6px">Média de pedidos por dia de cada loja no Databite, de 23/11 a 06/12 (duas semanas inteiras). Em 10 dias são cerca de 3.524 pedidos. Cada loja recebe 10% a mais de folga, arredondado para cima.</p>
+ <div class="tkfacts">
+  <div><b>3.960 tickets</b><span>para 10 dias nas 14 lojas · pedir orçamento de 4.000</span></div>
+  <div><b>352 pedidos/dia</b><span>na rede, com São Gonçalo · últimos 7 dias: 345/dia</span></div>
+  <div><b>~R$ 2.320</b><span>4.000 no 10 × 18 cm, mantendo os R$ 0,58 da tiragem de 500 (tiragem maior costuma sair mais barata por cartão)</span></div>
+  <div><b id="tkMax">R$ 198 mil</b><span id="tkMaxS">teto do desconto se todos voltarem: o custo só existe com pedido novo</span></div>
+ </div>
+ <div class="scroll"><table class="tt">
+  <thead><tr><th>Loja</th><th>Pedidos por dia</th><th>Pedidos em 10 dias</th><th>Tickets</th></tr></thead>
+  <tbody><tr><td>Lapa</td><td>81,4</td><td>814</td><td><b>900</b></td></tr><tr><td>Recreio</td><td>48,9</td><td>489</td><td><b>540</b></td></tr><tr><td>Botafogo</td><td>33,7</td><td>337</td><td><b>380</b></td></tr><tr><td>São Gonçalo<small>média de 04 a 06/12, abertura</small></td><td>33,0</td><td>330</td><td><b>370</b></td></tr><tr><td>Copacabana</td><td>31,1</td><td>311</td><td><b>350</b></td></tr><tr><td>Niterói II</td><td>25,6</td><td>256</td><td><b>290</b></td></tr><tr><td>Barra da Tijuca</td><td>24,1</td><td>241</td><td><b>270</b></td></tr><tr><td>Tijuca / Grajaú</td><td>17,5</td><td>175</td><td><b>200</b></td></tr><tr><td>Região Oceânica</td><td>14,0</td><td>140</td><td><b>160</b></td></tr><tr><td>Barra Olímpica</td><td>11,0</td><td>110</td><td><b>130</b></td></tr><tr><td>Macaé</td><td>10,6</td><td>106</td><td><b>120</b></td></tr><tr><td>Araruama</td><td>9,5</td><td>95</td><td><b>110</b></td></tr><tr><td>Vista Alegre</td><td>7,1</td><td>71</td><td><b>80</b></td></tr><tr><td>Ilha do Governador</td><td>4,9</td><td>49</td><td><b>60</b></td></tr></tbody>
+  <tfoot><tr><td>Total · 14 lojas</td><td>352,4</td><td>3.524</td><td><b>3.960</b></td></tr></tfoot>
+ </table></div>
+ <p class="small" style="margin-top:10px">500 cartões cobrem só um dia e meio de pedidos da rede. A impressão de 4.000 não cabe na linha de co-marca das propostas (5% a 6%, de R$ 500 a R$ 900): o resto sai de outra verba ou a Farm Frites cobre.</p>
  <div class="tkplans">
-  <article><span class="lt">A</span><h3>Presente em dobro</h3><p>O ticket vai dentro do lacre, junto com a batata grátis, de 10 a 20/12. O cliente ganha a batata agora e o cupom para a próxima vez.</p><small>Impressão sai da linha "Lacre + ticket" (6%).</small></article>
-  <article><span class="lt">B</span><h3>Todo pedido leva</h3><p>O ticket vai em todo pedido de dezembro, com ou sem combo, até acabar. Quem provou o combo Bells + batata tem motivo para voltar em janeiro.</p><small>Impressão sai da linha "Embalagem co-marca + ticket" (5%).</small></article>
-  <article><span class="lt">C</span><h3>Onde faltou venda</h3><p>Os 500 cartões são divididos na mesma proporção dos anúncios: Macaé e Copacabana 70 cada, Araruama 60, São Gonçalo 50, Ilha 40, Botafogo e Região Oceânica 30, Recreio e Barra da Tijuca 25, as outras 5 lojas 20 cada.</p><small>Impressão sai da linha "Co-marca nas peças + ticket" (5%).</small></article>
+  <article><span class="lt">A</span><h3>Presente em dobro</h3><p>O ticket vai dentro do lacre, junto com a batata grátis, de 10 a 20/12. O cliente ganha a batata agora e o cupom para a próxima vez.</p><small>Parte da impressão sai da linha "Lacre + ticket" (6%).</small></article>
+  <article><span class="lt">B</span><h3>Todo pedido leva</h3><p>O ticket vai em todo pedido de dezembro, com ou sem combo, até acabar. Quem provou o combo Bells + batata tem motivo para voltar em janeiro.</p><small>Parte da impressão sai da linha "Embalagem co-marca + ticket" (5%).</small></article>
+  <article><span class="lt">C</span><h3>Onde faltou venda</h3><p>O ticket acompanha o pedido, então cada loja recebe a quantidade da tabela. O que muda na C é o anúncio, que leva pedido novo às lojas do reforço: se o ticket acabar antes em Macaé, Copacabana, Araruama ou Ilha, elas recebem a reposição primeiro.</p><small>Parte da impressão sai da linha "Co-marca nas peças + ticket" (5%).</small></article>
  </div>
  <p class="small" style="margin-top:14px">O cupom de valor fixo é uma exceção ao teto de 10%, como o OGROSG. Valor (R$ 30 ou R$ 50) e pedido mínimo dependem da Alline.</p>
 </div></section>
@@ -431,7 +444,7 @@ show('C');
 const tk=v=>{
  document.getElementById('tkOff').textContent='R$ '+v+' OFF';
  document.getElementById('tkFine').textContent='Pedido mínimo de R$ '+(v===30?120:180)+' · válido até 31/01/2027';
- document.getElementById('tkMax').textContent='R$ '+(v*500/1000)+' mil';
+ document.getElementById('tkMax').textContent='R$ '+(v*3960/1000).toLocaleString('pt-BR',{maximumFractionDigits:1})+' mil';
  ['30','50'].forEach(x=>document.getElementById('t'+x).setAttribute('aria-pressed',+x===v));
 };
 [30,50].forEach(v=>document.getElementById('t'+v).addEventListener('click',()=>tk(v)));
