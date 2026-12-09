@@ -258,6 +258,7 @@ footer{border-top:1px solid var(--line)}
   <button type="button" id="t30" aria-pressed="false">Cupom de R$ 30</button>
   <button type="button" id="t50" aria-pressed="true">Cupom de R$ 50</button>
  </div>
+ <h3 style="margin-top:18px">Opção A · foto do Jimmy, textura suja</h3>
  <div class="tkgrid">
   <figure>
    <img class="tkimg" src="ticket-v2-frente.jpg?v=5" width="1063" height="591" alt="Frente do ticket: foto do Jimmy com a tábua de burgers, Ogro Ticket, 2026 riscado com já deu, fogos dourados, carimbo Feliz 2027 e canhoto vermelho Vale presente, Natal 26, Ano Novo 27 e use até 31/01/2027">
@@ -269,6 +270,18 @@ footer{border-top:1px solid var(--line)}
   </figure>
  </div>
  <div class="dl"><span class="k">Arquivo para a gráfica · 18 × 10 cm com 3 mm de sangria (página de 186 × 106 mm), frente e verso · texto e QR a 5 mm do corte · fontes embutidas · só com a marca do Ogro até a Farm Frites aprovar e mandar a logo</span><a href="ogro-ticket-natal-ano-novo-10x18-R30.pdf?v=5" download>Baixar PDF · cupom de R$ 30</a><a href="ogro-ticket-natal-ano-novo-10x18-R50.pdf?v=5" download>Baixar PDF · cupom de R$ 50</a><a href="https://drive.google.com/drive/folders/15su5YVpVAxl23mEZHI3jzIfsjDbUr1Vp" target="_blank" rel="noopener">Pasta no Drive · #A2 › Dezembro 2026 › 4 · Impressos</a></div>
+ <h3 style="margin-top:30px">Opção B · Jimmy desenhado (pedido da Manu)</h3>
+ <div class="tkgrid">
+  <figure>
+   <img class="tkimg" src="ticket-b-frente.jpg?v=1" width="1063" height="591" alt="Frente da opção B: Jimmy desenhado com gorro de Papai Noel e a tábua de burgers, Especial de Natal + Ano Novo, Ogro Ticket em letra rabiscada, fogos e neve, use até 31/01/2027">
+   <figcaption>Frente · traço desenhado da referência da Manu, com fogos de Ano Novo junto da neve de Natal. Mesmo nome, mesmo tamanho e mesma validade da opção A.</figcaption>
+  </figure>
+  <figure>
+   <img class="tkimg" id="tkVersoB" src="ticket-b-verso-R50.jpg?v=1" width="1063" height="591" alt="Verso da opção B: O Jimmy, com a assinatura dele, preparou um presente pro seu Natal e pro seu Ano Novo, cupom OGRO2027, R$ 50 OFF, QR e o Rio desenhado com Pão de Açúcar e fogos do Réveillon">
+   <figcaption>Verso · assinatura do Jimmy no título, cupom OGRO2027 e, no pé, o Rio desenhado: a orla, o Pão de Açúcar com o bondinho e os fogos do Réveillon.</figcaption>
+  </figure>
+ </div>
+ <div class="dl"><span class="k">Opção B para a gráfica · mesmas medidas da A (18 × 10 cm + 3 mm de sangria, texto e QR a 5 mm do corte, fontes embutidas)</span><a href="ogro-ticket-opcao-b-desenhado-10x18-R30.pdf?v=1" download>Baixar PDF B · cupom de R$ 30</a><a href="ogro-ticket-opcao-b-desenhado-10x18-R50.pdf?v=1" download>Baixar PDF B · cupom de R$ 50</a></div>
  <div class="tkfacts">
   <div><b>R$ 290</b><span>500 no 10 × 18 cm · R$ 0,58 por cartão · mesmo custo dos tickets da Øliver's (recomendado: cabe em qualquer sacola)</span></div>
   <div><b>R$ 435</b><span>500 no 15 × 18 cm · R$ 0,87 por cartão · mesmo custo da Øliver's</span></div>
@@ -426,7 +439,7 @@ const show=k=>{
 ['A','B','C'].forEach(k=>document.getElementById('b'+k).addEventListener('click',()=>show(k)));
 show('C');
 const tk=v=>{
- const tv=document.getElementById('tkVerso');tv.src='ticket-v2-verso-R'+v+'.jpg?v=5';tv.alt=tv.alt.replace(/R\$ \d+ OFF/,'R$ '+v+' OFF');
+ const tv=document.getElementById('tkVerso');tv.src='ticket-v2-verso-R'+v+'.jpg?v=5';const tb=document.getElementById('tkVersoB');tb.src='ticket-b-verso-R'+v+'.jpg?v=1';tb.alt=tb.alt.replace(/R\$ \d+ OFF/,'R$ '+v+' OFF');tv.alt=tv.alt.replace(/R\$ \d+ OFF/,'R$ '+v+' OFF');
  document.getElementById('tkFine').textContent='pedido mínimo de R$ '+(v===30?120:180)+', válido até 31/01/2027';
  document.getElementById('tkMax').textContent='R$ '+(v*3960/1000).toLocaleString('pt-BR',{maximumFractionDigits:1})+' mil';
  ['30','50'].forEach(x=>document.getElementById('t'+x).setAttribute('aria-pressed',+x===v));
