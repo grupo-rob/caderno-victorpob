@@ -138,6 +138,7 @@ footer{border-top:1px solid var(--line)}
 .ticket{background:var(--bg2)}
 .tkgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px;margin:10px 0 8px}
 .tkgrid figure{margin:0}
+.tkimg{display:block;width:100%;height:auto;aspect-ratio:18/10;box-shadow:0 10px 30px #0008}
 .tkgrid figcaption{font-size:13px;color:var(--mute);margin-top:20px}
 .tk{aspect-ratio:18/10;position:relative;overflow:hidden;container-type:inline-size;box-shadow:0 10px 30px #0008}
 .tk.f{background:var(--bg);display:grid;grid-template-columns:minmax(0,1fr) 22%;overflow:visible}
@@ -252,43 +253,22 @@ footer{border-top:1px solid var(--line)}
 <section class="band ticket" id="ticket"><div class="wrap">
  <span class="k">Entra junto com A, B ou C · enquanto durar o estoque</span>
  <h2 style="margin-top:6px">Christmas Ticket do Ogro</h2>
- <p class="mute" style="margin-top:-8px">Um cartão de Natal dentro de cada pedido, com cupom em reais para o próximo pedido. O presente de agora puxa a volta do cliente em janeiro, e a Farm Frites assina o cartão junto com o Ogro.</p>
+ <p class="mute" style="margin-top:-8px">Um cartão de Natal e Ano Novo dentro de cada pedido, com cupom em reais para o próximo pedido. O presente de agora puxa a volta do cliente em janeiro, e a Farm Frites assina o cartão junto com o Ogro.</p>
  <div class="sw" role="group" aria-label="Valor do cupom do ticket" style="margin-top:16px">
   <button type="button" id="t30" aria-pressed="false">Cupom de R$ 30</button>
   <button type="button" id="t50" aria-pressed="true">Cupom de R$ 50</button>
  </div>
  <div class="tkgrid">
   <figure>
-   <div class="tk f" role="img" aria-label="Frente do ticket: ingresso com o Jimmy segurando o burger, Christmas Ticket, Ogro Steaks e Farm Frites">
-    <div class="main">
-     <div class="ph"><img src="ref-jimmy-tabua.jpg" alt=""></div>
-     <div class="tx">
-      <span class="ed">Edição de Natal · 2026</span>
-      <div class="ct"><i>CHRISTMAS</i><b>TICKET</b></div>
-      <p class="say">Um presente do Jimmy <b>pra quem sabe o que é bom.</b></p>
-      <div class="lg"><img src="logo.svg" alt="Ogro Steaks"><s></s><span>FARM FRITES</span></div>
-     </div>
-     <div class="frame"></div>
-    </div>
-    <div class="stub"><small>VALE</small><span class="vt">1 PRESENTE</span><small>NATAL 26</small></div>
-   </div>
-   <figcaption>Frente · ingresso com canhoto "Vale 1 presente", todos iguais. O Jimmy aparece em toda peça. A logo da Farm Frites entra se a parceria fechar.</figcaption>
+   <img class="tkimg" src="ticket-v2-frente.jpg" width="1063" height="591" alt="Frente do ticket: foto do Jimmy com a tábua de burgers, Christmas Ticket, 2026 riscado com já deu, fogos dourados, carimbo Feliz 2027 e canhoto vermelho Vale 1 presente, Natal 26 e Ano Novo 27">
+   <figcaption>Frente · Natal e Ano Novo no mesmo ticket. Textura gasta, fogos em spray dourado e carimbo "Feliz 2027". O canhoto continua "Vale 1 presente", e todos os cartões são iguais. A logo da Farm Frites entra se a parceria fechar.</figcaption>
   </figure>
   <figure>
-   <div class="tk v" role="img" aria-label="Verso do ticket com o cupom NATALOGRO">
-    <div class="fine" id="tkFine">Pedido mínimo de R$ 180 · válido até 31/01/2027</div>
-    <div>
-     <h4>O Jimmy preparou um presente de Natal <em>pra você…</em></h4>
-     <p>O Ogro e a Farm Frites fecharam 2026 com um presente pra quem sabe o que é bom. Ele vale no seu próximo pedido.</p>
-     <span class="cp">NATALOGRO</span>
-     <span class="off">no próximo pedido: <b id="tkOff">R$ 50 OFF</b></span>
-    </div>
-    <div class="qr"><div><span>QR</span></div>Peça no Cardápio Digital</div>
-   </div>
-   <figcaption>Verso · frase da Manu, cupom em destaque e QR para o Cardápio Digital. Nome do cupom e validade são sugestões.</figcaption>
+   <img class="tkimg" id="tkVerso" src="ticket-v2-verso-R50.jpg" width="1063" height="591" alt="Verso do ticket: O Jimmy preparou um presente pro seu Natal e pro seu Ano Novo, cupom NATALOGRO sobre pincelada vermelha, R$ 50 OFF e QR do Cardápio Digital">
+   <figcaption>Verso · <span id="tkFine">pedido mínimo de R$ 180, válido até 31/01/2027</span>. Cupom em destaque e QR para o Cardápio Digital. O nome do cupom e a validade ainda são sugestões.</figcaption>
   </figure>
  </div>
- <div class="dl"><span class="k">Arquivo para a gráfica · 10 × 18 cm com 3 mm de sangria, frente e verso · só com a marca do Ogro até a Farm Frites aprovar e mandar a logo</span><a href="christmas-ticket-ogro-10x18-R30.pdf" download>Baixar PDF · cupom de R$ 30</a><a href="christmas-ticket-ogro-10x18-R50.pdf" download>Baixar PDF · cupom de R$ 50</a></div>
+ <div class="dl"><span class="k">Arquivo para a gráfica · 18 × 10 cm com 3 mm de sangria (página de 186 × 106 mm), frente e verso · texto e QR a 5 mm do corte · fontes embutidas · só com a marca do Ogro até a Farm Frites aprovar e mandar a logo</span><a href="christmas-ticket-ogro-natal-ano-novo-10x18-R30.pdf" download>Baixar PDF · cupom de R$ 30</a><a href="christmas-ticket-ogro-natal-ano-novo-10x18-R50.pdf" download>Baixar PDF · cupom de R$ 50</a></div>
  <div class="tkfacts">
   <div><b>R$ 290</b><span>500 no 10 × 18 cm · R$ 0,58 por cartão · mesmo custo dos tickets da Øliver's (recomendado: cabe em qualquer sacola)</span></div>
   <div><b>R$ 435</b><span>500 no 15 × 18 cm · R$ 0,87 por cartão · mesmo custo da Øliver's</span></div>
@@ -446,8 +426,8 @@ const show=k=>{
 ['A','B','C'].forEach(k=>document.getElementById('b'+k).addEventListener('click',()=>show(k)));
 show('C');
 const tk=v=>{
- document.getElementById('tkOff').textContent='R$ '+v+' OFF';
- document.getElementById('tkFine').textContent='Pedido mínimo de R$ '+(v===30?120:180)+' · válido até 31/01/2027';
+ const tv=document.getElementById('tkVerso');tv.src='ticket-v2-verso-R'+v+'.jpg';tv.alt=tv.alt.replace(/R\$ \d+ OFF/,'R$ '+v+' OFF');
+ document.getElementById('tkFine').textContent='pedido mínimo de R$ '+(v===30?120:180)+', válido até 31/01/2027';
  document.getElementById('tkMax').textContent='R$ '+(v*3960/1000).toLocaleString('pt-BR',{maximumFractionDigits:1})+' mil';
  ['30','50'].forEach(x=>document.getElementById('t'+x).setAttribute('aria-pressed',+x===v));
 };
