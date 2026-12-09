@@ -260,15 +260,15 @@ footer{border-top:1px solid var(--line)}
  </div>
  <div class="tkgrid">
   <figure>
-   <img class="tkimg" src="ticket-v2-frente.jpg?v=4" width="1063" height="591" alt="Frente do ticket: foto do Jimmy com a tábua de burgers, Ogro Ticket, 2026 riscado com já deu, fogos dourados, carimbo Feliz 2027 e canhoto vermelho Vale presente, Natal 26, Ano Novo 27 e use até 31/01/2027">
+   <img class="tkimg" src="ticket-v2-frente.jpg?v=5" width="1063" height="591" alt="Frente do ticket: foto do Jimmy com a tábua de burgers, Ogro Ticket, 2026 riscado com já deu, fogos dourados, carimbo Feliz 2027 e canhoto vermelho Vale presente, Natal 26, Ano Novo 27 e use até 31/01/2027">
    <figcaption>Frente · Natal e Ano Novo no mesmo ticket. Textura gasta, fogos em spray dourado e carimbo "Feliz 2027". O canhoto diz "Vale presente" e "use até 31/01/2027", e todos os cartões são iguais. A logo da Farm Frites entra se a parceria fechar.</figcaption>
   </figure>
   <figure>
-   <img class="tkimg" id="tkVerso" src="ticket-v2-verso-R50.jpg?v=4" width="1063" height="591" alt="Verso do ticket: O Jimmy preparou um presente pro seu Natal e pro seu Ano Novo, cupom OGRO2027 sobre pincelada vermelha, R$ 50 OFF e QR do Cardápio Digital">
-   <figcaption>Verso · validade em destaque: <span id="tkFine">pedido mínimo de R$ 180, válido até 31/01/2027</span>. Cupom em destaque e QR para o Cardápio Digital. O nome do cupom e a validade ainda são sugestões.</figcaption>
+   <img class="tkimg" id="tkVerso" src="ticket-v2-verso-R50.jpg?v=5" width="1063" height="591" alt="Verso do ticket: O Jimmy preparou um presente pro seu Natal e pro seu Ano Novo, cupom OGRO2027 sobre pincelada vermelha, assinatura do Jimmy, R$ 50 OFF e QR do Cardápio Digital">
+   <figcaption>Verso · validade em destaque: <span id="tkFine">pedido mínimo de R$ 180, válido até 31/01/2027</span>. Cupom em destaque, assinatura do Jimmy e QR para o Cardápio Digital. O nome do cupom e a validade ainda são sugestões.</figcaption>
   </figure>
  </div>
- <div class="dl"><span class="k">Arquivo para a gráfica · 18 × 10 cm com 3 mm de sangria (página de 186 × 106 mm), frente e verso · texto e QR a 5 mm do corte · fontes embutidas · só com a marca do Ogro até a Farm Frites aprovar e mandar a logo</span><a href="ogro-ticket-natal-ano-novo-10x18-R30.pdf?v=4" download>Baixar PDF · cupom de R$ 30</a><a href="ogro-ticket-natal-ano-novo-10x18-R50.pdf?v=4" download>Baixar PDF · cupom de R$ 50</a><a href="https://drive.google.com/drive/folders/15su5YVpVAxl23mEZHI3jzIfsjDbUr1Vp" target="_blank" rel="noopener">Pasta no Drive · #A2 › Dezembro 2026 › 4 · Impressos</a></div>
+ <div class="dl"><span class="k">Arquivo para a gráfica · 18 × 10 cm com 3 mm de sangria (página de 186 × 106 mm), frente e verso · texto e QR a 5 mm do corte · fontes embutidas · só com a marca do Ogro até a Farm Frites aprovar e mandar a logo</span><a href="ogro-ticket-natal-ano-novo-10x18-R30.pdf?v=5" download>Baixar PDF · cupom de R$ 30</a><a href="ogro-ticket-natal-ano-novo-10x18-R50.pdf?v=5" download>Baixar PDF · cupom de R$ 50</a><a href="https://drive.google.com/drive/folders/15su5YVpVAxl23mEZHI3jzIfsjDbUr1Vp" target="_blank" rel="noopener">Pasta no Drive · #A2 › Dezembro 2026 › 4 · Impressos</a></div>
  <div class="tkfacts">
   <div><b>R$ 290</b><span>500 no 10 × 18 cm · R$ 0,58 por cartão · mesmo custo dos tickets da Øliver's (recomendado: cabe em qualquer sacola)</span></div>
   <div><b>R$ 435</b><span>500 no 15 × 18 cm · R$ 0,87 por cartão · mesmo custo da Øliver's</span></div>
@@ -426,7 +426,7 @@ const show=k=>{
 ['A','B','C'].forEach(k=>document.getElementById('b'+k).addEventListener('click',()=>show(k)));
 show('C');
 const tk=v=>{
- const tv=document.getElementById('tkVerso');tv.src='ticket-v2-verso-R'+v+'.jpg?v=4';tv.alt=tv.alt.replace(/R\$ \d+ OFF/,'R$ '+v+' OFF');
+ const tv=document.getElementById('tkVerso');tv.src='ticket-v2-verso-R'+v+'.jpg?v=5';tv.alt=tv.alt.replace(/R\$ \d+ OFF/,'R$ '+v+' OFF');
  document.getElementById('tkFine').textContent='pedido mínimo de R$ '+(v===30?120:180)+', válido até 31/01/2027';
  document.getElementById('tkMax').textContent='R$ '+(v*3960/1000).toLocaleString('pt-BR',{maximumFractionDigits:1})+' mil';
  ['30','50'].forEach(x=>document.getElementById('t'+x).setAttribute('aria-pressed',+x===v));
