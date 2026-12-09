@@ -6,111 +6,121 @@
 <title>Ogro Steaks · Dezembro · pro Jimmy checar</title>
 <meta name="description" content="Estratégia de dezembro de 2026 do Ogro Steaks, Ogro Ticket revisado e calendário de peças para aprovação.">
 <meta name="robots" content="noindex">
-<meta name="theme-color" content="#0A0A0A">
+<meta name="theme-color" content="#161413">
 <link rel="icon" href="../dezembro-26/logo.svg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Archivo:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<script>/* tema antes de pintar: escolha salva > sistema > escuro */
+(function(){var t;try{t=localStorage.getItem('ogro-tema')}catch(e){}if(!t)t=matchMedia('(prefers-color-scheme: light)').matches?'claro':'escuro';document.documentElement.setAttribute('data-tema',t)})();</script>
 <style>
-:root{--flame:#FF5500;--cheddar:#FFB300;--ok:#4ADE80;--prod:#F5A524;--bg:#0A0A0A;--s1:#121212;--bd:#262626;--tx:#E9E9E9;--mu:#9a9a9a}
+/* 09/12 (Manu): cores do manual da Bárbara · Vermelho Ogro #8B1A1A, Vermelho Barra #B22222, Grafite #1A1A1A, Concreto #C8C0B8, Kraft #C4A46C */
+:root,[data-tema=escuro]{color-scheme:dark;--bgc:#161413;--s0:#1b1817;--s1:#211e1c;--s2:#2b2725;--bd:#363130;--bd2:#4d4642;--t1:#F4EFE9;--t2:#DCD4CB;--t3:#A79E95;
+  --red:#B22222;--redtx:#E2655A;--kraft:#C4A46C;--on:#FFFFFF;--okc:#5BCB86;--okbg:#14241a;--okbd:#2a5a3b;--prodc:#D9A54A;--kbg:#2a2217;--kbd:#5a4826;--ktx:#efdcb6;
+  --rbg:#2a1513;--rbd:#6b2620;--glow:rgba(178,34,34,.30);--glass:rgba(22,20,19,.92);--sombra:0 12px 30px rgba(0,0,0,.45)}
+[data-tema=claro]{color-scheme:light;--bgc:#EFEAE4;--s0:#F6F2ED;--s1:#FFFDFA;--s2:#E7E0D8;--bd:#D9D0C6;--bd2:#C8C0B8;--t1:#1A1A1A;--t2:#3B3531;--t3:#6F665E;
+  --red:#B22222;--redtx:#8B1A1A;--kraft:#8A6A32;--on:#FFFFFF;--okc:#1E7A45;--okbg:#E4F3E9;--okbd:#A8D5B8;--prodc:#9A6412;--kbg:#F7ECD7;--kbd:#E2CC9E;--ktx:#5B4412;
+  --rbg:#F7E5E2;--rbd:#E6B8B2;--glow:rgba(178,34,34,.14);--glass:rgba(239,234,228,.93);--sombra:0 10px 26px rgba(60,40,30,.14)}
+
+:root{--flame:var(--red);--cheddar:var(--kraft);--ok:var(--okc);--prod:var(--prodc);--bg:var(--bgc);--tx:var(--t2);--mu:var(--t3)}
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
-body{margin:0;background:var(--bg);color:var(--tx);font:15px/1.5 Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+body{margin:0;background:var(--bg);color:var(--tx);font:15px/1.55 Archivo,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
 a{color:inherit}
 button{font:inherit;color:inherit;cursor:pointer}
 .wrap{max-width:1200px;margin:0 auto;padding:0 20px}
-.bb{font-family:"Bebas Neue",sans-serif;font-weight:400;letter-spacing:.02em}
+.bb{font-family:Anton,sans-serif;font-weight:400;letter-spacing:.02em}
 
-.hero{padding:30px 0 20px;background:radial-gradient(900px 300px at 15% -40%,rgba(255,85,0,.22),transparent 70%)}
+.hero{padding:30px 0 20px;background:radial-gradient(900px 300px at 15% -40%,var(--glow),transparent 70%)}
 .hero img{height:30px;display:block;margin-bottom:16px}
-.hero h1{font-size:clamp(2.4rem,7vw,4.2rem);line-height:.95;margin:0;color:#fff}
-.hero h1 span{color:var(--flame)}
+.hero h1{font-size:clamp(2.4rem,7vw,4.2rem);line-height:.95;margin:0;color:var(--t1)}
+.hero h1 span{color:var(--redtx)}
 .hero p{color:var(--mu);margin:10px 0 0;max-width:640px}
 .prog{display:flex;align-items:center;gap:14px;margin-top:18px;flex-wrap:wrap}
-.barra{flex:1;min-width:200px;max-width:420px;height:10px;border-radius:99px;background:#222;overflow:hidden}
+.barra{flex:1;min-width:200px;max-width:420px;height:10px;border-radius:99px;background:var(--s2);overflow:hidden}
 .barra i{display:block;height:100%;background:linear-gradient(90deg,var(--flame),var(--cheddar));border-radius:99px}
-.prog b{font-size:1.6rem;color:#fff}.prog small{color:var(--mu)}
+.prog b{font-size:1.6rem;color:var(--t1)}.prog small{color:var(--mu)}
 
-.abas{position:sticky;top:0;z-index:20;background:rgba(10,10,10,.92);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid var(--bd)}
+.abas{position:sticky;top:0;z-index:20;background:var(--glass);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid var(--bd)}
 .abas .wrap{display:flex;gap:8px;overflow-x:auto;padding-top:10px;padding-bottom:10px;scrollbar-width:none}
 .abas .wrap::-webkit-scrollbar{display:none}
 .aba{flex:1 0 auto;min-width:150px;text-align:left;background:var(--s1);border:1px solid var(--bd);border-radius:12px;padding:9px 12px;transition:.15s}
-.aba:hover{border-color:#3a3a3a}
-.aba .nm{display:block;font-family:"Bebas Neue";font-size:1.35rem;line-height:1;color:#fff}
+.aba:hover{border-color:var(--bd2)}
+.aba .nm{display:block;font-family:Anton;font-size:1.35rem;line-height:1;color:var(--t1)}
 .aba .dt{display:block;font-size:.74rem;color:var(--mu);margin-top:2px;white-space:nowrap}
-.aba .mini{display:block;height:4px;border-radius:9px;background:#262626;margin-top:7px;overflow:hidden}
+.aba .mini{display:block;height:4px;border-radius:9px;background:var(--bd);margin-top:7px;overflow:hidden}
 .aba .mini i{display:block;height:100%;background:var(--ok)}
-.aba[aria-selected=true]{background:#1d120b;border-color:var(--flame)}
-.aba[aria-selected=true] .nm{color:var(--flame)}
+.aba[aria-selected=true]{background:var(--rbg);border-color:var(--redtx)}
+.aba[aria-selected=true] .nm{color:var(--redtx)}
 
 .blocal{margin:26px 0 4px}
 .blocal summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:10px}
 .blocal summary::-webkit-details-marker{display:none}
-.blocal summary h2{margin:0;font-size:1.9rem;color:#fff}
+.blocal summary h2{margin:0;font-size:1.9rem;color:var(--t1)}
 .blocal summary .seta{margin-left:auto;font-size:.78rem;color:var(--mu);border:1px solid var(--bd);border-radius:99px;padding:4px 12px}
 .blocal[open] summary .seta .a{display:none}.blocal:not([open]) summary .seta .f{display:none}
 .leg{display:flex;flex-wrap:wrap;gap:14px;font-size:.78rem;color:var(--mu);margin:10px 0}
 .leg i{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:6px}
 .grade{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:5px}
-.dh{text-align:center;font-size:.64rem;font-weight:800;text-transform:uppercase;letter-spacing:.14em;color:#6b6b6b;padding:2px 0 4px}
+.dh{text-align:center;font-size:.64rem;font-weight:800;text-transform:uppercase;letter-spacing:.14em;color:var(--t3);padding:2px 0 4px}
 .cel{position:relative;background:var(--s1);border:1px solid var(--bd);border-radius:10px;min-height:92px;padding:6px;display:flex;flex-direction:column;gap:3px;transition:.15s;cursor:pointer;min-width:0}
-.cel.semana-on{border-color:#6a3010;background:#170f0a}
+.cel.semana-on{border-color:var(--rbd);background:var(--rbg)}
 .cel.mes-fora{opacity:.3}
-.cel.hoje .n{background:var(--flame);color:#0a0a0a;border-radius:6px;padding:0 5px}
-.cel .n{align-self:flex-start;font-size:.74rem;font-weight:800;color:#8a8a8a}
-.chip{all:unset;cursor:pointer;display:flex;align-items:center;gap:5px;font-size:.68rem;font-weight:700;border-radius:6px;padding:3px 6px;background:#1e1e1e;white-space:nowrap;overflow:hidden;color:#ddd;min-width:0}
-.chip:hover{background:#2a2a2a}
+.cel.hoje .n{background:var(--flame);color:var(--on);border-radius:6px;padding:0 5px}
+.cel .n{align-self:flex-start;font-size:.74rem;font-weight:800;color:var(--t3)}
+.chip{all:unset;cursor:pointer;display:flex;align-items:center;gap:5px;font-size:.68rem;font-weight:700;border-radius:6px;padding:3px 6px;background:var(--s2);white-space:nowrap;overflow:hidden;color:var(--t2);min-width:0}
+.chip:hover{background:var(--bd)}
 .chip .p{flex:0 0 7px;height:7px;border-radius:50%}
-.chip.ok .p{background:var(--ok)}.chip.prod .p{background:var(--prod)}.chip.fora{opacity:.45}.chip.fora .p{background:#555}
-.chip .t{font-weight:500;color:#9a9a9a;overflow:hidden;text-overflow:ellipsis}
+.chip.ok .p{background:var(--ok)}.chip.prod .p{background:var(--prod)}.chip.fora{opacity:.45}.chip.fora .p{background:var(--bd2)}
+.chip .t{font-weight:500;color:var(--t3);overflow:hidden;text-overflow:ellipsis}
 
 .semana{display:none;padding:26px 0 40px;scroll-margin-top:112px}
 .semana.on{display:block;animation:entra .25s ease}
 @keyframes entra{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
 .shead{display:flex;align-items:flex-end;gap:14px;flex-wrap:wrap;margin-bottom:8px}
-.shead h2{margin:0;font-size:2.6rem;line-height:.9;color:#fff}
+.shead h2{margin:0;font-size:2.6rem;line-height:.9;color:var(--t1)}
 .shead .sub{color:var(--mu);font-weight:600}
 .filtros{margin-left:auto;display:flex;gap:4px;background:var(--s1);border:1px solid var(--bd);border-radius:99px;padding:4px}
 .filtros button{all:unset;cursor:pointer;font-size:.8rem;font-weight:700;padding:6px 14px;border-radius:99px;color:var(--mu)}
-.filtros button.on{background:#fff;color:#0a0a0a}
+.filtros button.on{background:var(--t1);color:var(--on)}
 .resumo{display:flex;gap:18px;color:var(--mu);font-size:.85rem;margin-bottom:6px}
-.resumo b{color:#fff}
-.dia{display:grid;grid-template-columns:92px minmax(0,1fr);gap:16px;padding:18px 0;border-top:1px solid #1c1c1c}
+.resumo b{color:var(--t1)}
+.dia{display:grid;grid-template-columns:92px minmax(0,1fr);gap:16px;padding:18px 0;border-top:1px solid var(--s2)}
 .dlab{position:sticky;top:96px;align-self:start}
 .dlab .wd{font-size:.72rem;font-weight:800;letter-spacing:.16em;text-transform:uppercase;color:var(--mu)}
-.dlab .nn{font-family:"Bebas Neue";font-size:3.2rem;line-height:.9;color:#fff}
+.dlab .nn{font-family:Anton;font-size:3.2rem;line-height:.9;color:var(--t1)}
 .dlab .mm{font-size:.78rem;color:var(--mu)}
-.dlab .venda{display:inline-block;margin-top:6px;font-size:.62rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--ok);background:#0f2219;border-radius:6px;padding:2px 6px}
-.fila{display:flex;gap:14px;overflow-x:auto;padding:4px 2px 8px;scroll-snap-type:x proximity;scrollbar-width:thin;scrollbar-color:#333 transparent}
+.dlab .venda{display:inline-block;margin-top:6px;font-size:.62rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--ok);background:var(--okbg);border-radius:6px;padding:2px 6px}
+.fila{display:flex;gap:14px;overflow-x:auto;padding:4px 2px 8px;scroll-snap-type:x proximity;scrollbar-width:thin;scrollbar-color:var(--bd2) transparent}
 .peca{all:unset;cursor:pointer;flex:0 0 190px;scroll-snap-align:start;display:flex;flex-direction:column;gap:9px}
-.peca .mid{position:relative;aspect-ratio:9/16;border-radius:14px;overflow:hidden;background:#151515;border:1px solid var(--bd);transition:transform .2s,border-color .2s,box-shadow .2s}
-.peca:hover .mid,.peca:focus-visible .mid{transform:translateY(-3px);border-color:#555;box-shadow:0 12px 30px rgba(0,0,0,.45)}
+.peca .mid{position:relative;aspect-ratio:9/16;border-radius:14px;overflow:hidden;background:var(--s1);border:1px solid var(--bd);transition:transform .2s,border-color .2s,box-shadow .2s}
+.peca:hover .mid,.peca:focus-visible .mid{transform:translateY(-3px);border-color:var(--bd2);box-shadow:0 12px 30px rgba(0,0,0,.45)}
 .peca:focus-visible{outline:none}
 .peca .mid img{width:100%;height:100%;object-fit:cover;display:block}
-.peca .fmt{position:absolute;top:9px;left:9px;font-size:.62rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;padding:4px 7px;border-radius:7px;background:rgba(0,0,0,.72);backdrop-filter:blur(4px);color:#fff}
-.peca .fmt.tiktok{color:#c4b5fd}.peca .fmt.feed{color:#ffb38a}
-.peca .pub{position:absolute;bottom:9px;left:9px;font-size:.62rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;padding:4px 7px;border-radius:7px;background:#0f2219;color:var(--ok);border:1px solid var(--ok)}
-.peca .qtd{position:absolute;top:9px;right:9px;font-size:.62rem;font-weight:800;padding:4px 7px;border-radius:7px;background:rgba(0,0,0,.72);color:#fff}
-.peca .play{position:absolute;left:50%;top:50%;width:52px;height:52px;margin:-26px 0 0 -26px;border-radius:50%;background:rgba(255,85,0,.92);display:flex;align-items:center;justify-content:center;opacity:.0;transform:scale(.85);transition:.2s;box-shadow:0 8px 30px rgba(0,0,0,.5)}
+.peca .fmt{position:absolute;top:9px;left:9px;font-size:.62rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;padding:4px 7px;border-radius:7px;background:rgba(0,0,0,.72);backdrop-filter:blur(4px);color:var(--t1)}
+.peca .fmt.tiktok{color:#c4b5fd}.peca .fmt.feed{color:var(--kraft)}
+.peca .pub{position:absolute;bottom:9px;left:9px;font-size:.62rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;padding:4px 7px;border-radius:7px;background:var(--okbg);color:var(--ok);border:1px solid var(--ok)}
+.peca .qtd{position:absolute;top:9px;right:9px;font-size:.62rem;font-weight:800;padding:4px 7px;border-radius:7px;background:rgba(0,0,0,.72);color:var(--t1)}
+.peca .play{position:absolute;left:50%;top:50%;width:52px;height:52px;margin:-26px 0 0 -26px;border-radius:50%;background:var(--red);display:flex;align-items:center;justify-content:center;opacity:.0;transform:scale(.85);transition:.2s;box-shadow:0 8px 30px rgba(0,0,0,.5)}
 .peca .play svg{width:20px;height:20px;margin-left:3px}
 .peca:hover .play,.peca:focus-visible .play{opacity:1;transform:scale(1)}
 @media (hover:none){.peca .play{opacity:.9;transform:scale(.8)}}
 .peca .id{font-size:.7rem;font-weight:800;color:var(--cheddar);letter-spacing:.04em}
-.peca .tt{font-size:.86rem;font-weight:600;line-height:1.3;color:#fff;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
-.peca.prod .mid{border-style:dashed;border-color:#3a3220;background:repeating-linear-gradient(135deg,#131313 0 10px,#161616 10px 20px);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;text-align:center;padding:14px}
-.peca.prod .mid .ic{width:40px;height:40px;border-radius:50%;background:#2a2112;color:var(--prod);display:flex;align-items:center;justify-content:center}
+.peca .tt{font-size:.86rem;font-weight:600;line-height:1.3;color:var(--t1);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.peca.prod .mid{border-style:dashed;border-color:var(--kbd);background:repeating-linear-gradient(135deg,var(--s0) 0 10px,var(--s0) 10px 20px);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;text-align:center;padding:14px}
+.peca.prod .mid .ic{width:40px;height:40px;border-radius:50%;background:var(--kbg);color:var(--prod);display:flex;align-items:center;justify-content:center}
 .peca.prod .mid .ic svg{width:19px;height:19px}
 .peca.prod .mid .tx{font-size:.75rem;font-weight:700;color:var(--prod)}
-.peca.prod .tt{color:#bdbdbd}
-.peca .need{display:block;font-size:.7rem;line-height:1.3;color:#f3e2bf;background:#2a2112;border:1px solid #4a3a18;border-radius:8px;padding:6px 8px;margin-top:2px;max-width:100%}
+.peca.prod .tt{color:var(--t2)}
+.peca .need{display:block;font-size:.7rem;line-height:1.3;color:var(--ktx);background:var(--kbg);border:1px solid var(--kbd);border-radius:8px;padding:6px 8px;margin-top:2px;max-width:100%}
 .peca .need b{display:block;font-size:.58rem;letter-spacing:.12em;text-transform:uppercase;color:var(--prod);margin-bottom:1px}
 .peca.prod .mid{aspect-ratio:auto;min-height:220px}
 .peca.hide{display:none}
 @media (min-width:900px){
   .dias{display:grid;grid-template-columns:repeat(var(--n),minmax(0,1fr));gap:12px;margin-top:14px}
-  .dia{display:flex;flex-direction:column;gap:12px;padding:12px;border:1px solid #1f1f1f;border-radius:16px;background:#0f0f0f}
-  .dia.fds{border-color:#173323;background:#0c120e}
-  .dlab{position:static;display:flex;align-items:baseline;gap:8px;flex-wrap:wrap;align-content:flex-start;min-height:66px;padding-bottom:8px;border-bottom:1px solid #1f1f1f}
+  .dia{display:flex;flex-direction:column;gap:12px;padding:12px;border:1px solid var(--bd);border-radius:16px;background:var(--s0)}
+  .dia.fds{border-color:var(--okbd);background:var(--okbg)}
+  .dlab{position:static;display:flex;align-items:baseline;gap:8px;flex-wrap:wrap;align-content:flex-start;min-height:66px;padding-bottom:8px;border-bottom:1px solid var(--bd)}
   .dlab .nn{font-size:2.2rem;order:-1}
   .dlab .mm{display:none}
   .dlab .venda{margin:0 0 0 auto}
@@ -130,141 +140,141 @@ button{font:inherit;color:inherit;cursor:pointer}
 .poster .play{position:absolute;left:50%;top:50%;width:74px;height:74px;margin:-37px 0 0 -37px;border-radius:50%;background:var(--flame);display:flex;align-items:center;justify-content:center;box-shadow:0 10px 40px rgba(0,0,0,.6);transition:transform .2s}
 .poster .play svg{width:28px;height:28px;margin-left:4px}
 .poster:hover .play{transform:scale(1.08)}
-.midia .semarq{color:#6b6b6b;text-align:center;padding:40px}
-.gnav{position:absolute;top:50%;transform:translateY(-50%);width:40px;height:40px;border-radius:50%;border:0;background:rgba(0,0,0,.65);color:#fff;font-size:1.3rem;line-height:1}
+.midia .semarq{color:var(--t3);text-align:center;padding:40px}
+.gnav{position:absolute;top:50%;transform:translateY(-50%);width:40px;height:40px;border-radius:50%;border:0;background:rgba(0,0,0,.65);color:var(--t1);font-size:1.3rem;line-height:1}
 .gnav.l{left:10px}.gnav.r{right:10px}
 .dots{position:absolute;bottom:12px;left:0;right:0;display:flex;justify-content:center;gap:6px}
 .dots i{width:7px;height:7px;border-radius:50%;background:rgba(255,255,255,.35)}
-.dots i.on{background:#fff}
+.dots i.on{background:var(--t1)}
 .det{padding:24px 24px 76px;overflow-y:auto;display:flex;flex-direction:column;gap:14px;min-height:0}
 .det .tags{display:flex;gap:6px;flex-wrap:wrap;padding-right:40px}
-.det .tags span{font-size:.66rem;font-weight:800;text-transform:uppercase;letter-spacing:.08em;padding:4px 8px;border-radius:7px;background:#232323}
-.det .tags .ok{background:#0f2219;color:var(--ok)}.det .tags .prod{background:#2a2112;color:var(--prod)}
-.det h3{margin:0;font-size:1.35rem;line-height:1.25;color:#fff}
+.det .tags span{font-size:.66rem;font-weight:800;text-transform:uppercase;letter-spacing:.08em;padding:4px 8px;border-radius:7px;background:var(--s2)}
+.det .tags .ok{background:var(--okbg);color:var(--ok)}.det .tags .prod{background:var(--kbg);color:var(--prod)}
+.det h3{margin:0;font-size:1.35rem;line-height:1.25;color:var(--t1)}
 .det h3 b{color:var(--cheddar)}
 .det .lab{font-size:.68rem;font-weight:800;text-transform:uppercase;letter-spacing:.12em;color:var(--mu);margin-bottom:6px;display:flex;align-items:center}
-.det .lab button{all:unset;cursor:pointer;margin-left:auto;font-size:.76rem;text-transform:none;letter-spacing:0;color:var(--flame);font-weight:700}
-.det .lg{white-space:pre-wrap;font-size:.9rem;color:#d6d6d6;background:#0e0e0e;border:1px solid #222;border-radius:12px;padding:12px 14px;margin:0}
-.det .motivo{font-size:.92rem;color:#d6d6d6;margin:0}
+.det .lab button{all:unset;cursor:pointer;margin-left:auto;font-size:.76rem;text-transform:none;letter-spacing:0;color:var(--redtx);font-weight:700}
+.det .lg{white-space:pre-wrap;font-size:.9rem;color:var(--t2);background:var(--s0);border:1px solid var(--bd);border-radius:12px;padding:12px 14px;margin:0}
+.det .motivo{font-size:.92rem;color:var(--t2);margin:0}
 .acoes{display:flex;gap:8px;flex-wrap:wrap}
-.bt{display:inline-flex;align-items:center;gap:7px;font-size:.85rem;font-weight:800;text-decoration:none;background:var(--flame);color:#0D0D0D;border-radius:10px;padding:10px 14px}
-.bt.sec{background:transparent;color:#eee;border:1px solid #3a3a3a}
+.bt{display:inline-flex;align-items:center;gap:7px;font-size:.85rem;font-weight:800;text-decoration:none;background:var(--flame);color:var(--on);border-radius:10px;padding:10px 14px}
+.bt.sec{background:transparent;color:var(--t2);border:1px solid var(--bd2)}
 .bt:hover{filter:brightness(1.08)}
-.nota{font-size:.75rem;color:#6b6b6b;margin:0}
-.fechar{position:absolute;top:12px;right:12px;z-index:3;width:38px;height:38px;border-radius:50%;border:1px solid #333;background:rgba(18,18,18,.9);color:#fff;font-size:1.05rem}
+.nota{font-size:.75rem;color:var(--t3);margin:0}
+.fechar{position:absolute;top:12px;right:12px;z-index:3;width:38px;height:38px;border-radius:50%;border:1px solid var(--bd2);background:var(--glass);color:var(--t1);font-size:1.05rem}
 .passo{position:absolute;bottom:16px;right:18px;display:flex;align-items:center;gap:8px;z-index:3;font-size:.75rem;color:var(--mu)}
-.passo button{width:38px;height:38px;border-radius:50%;border:1px solid #3a3a3a;background:#1a1a1a;color:#fff;font-size:1.2rem;line-height:1}
-.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%) translateY(20px);background:#fff;color:#0a0a0a;font-weight:700;font-size:.85rem;border-radius:99px;padding:9px 16px;opacity:0;transition:.25s;z-index:60;pointer-events:none}
+.passo button{width:38px;height:38px;border-radius:50%;border:1px solid var(--bd2);background:var(--s2);color:var(--t1);font-size:1.2rem;line-height:1}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%) translateY(20px);background:var(--t1);color:var(--on);font-weight:700;font-size:.85rem;border-radius:99px;padding:9px 16px;opacity:0;transition:.25s;z-index:60;pointer-events:none}
 .toast.on{opacity:1;transform:translateX(-50%) translateY(0)}
-footer{border-top:1px solid var(--bd);color:#6b6b6b;font-size:.76rem;padding:16px 0 40px}
+footer{border-top:1px solid var(--bd);color:var(--t3);font-size:.76rem;padding:16px 0 40px}
 
 /* 09/12: estratégia + tickets antes do calendário (pro Jimmy checar) */
 :root{--navh:52px}
-.topo{position:sticky;top:0;z-index:30;background:rgba(10,10,10,.94);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid var(--bd)}
+.topo{position:sticky;top:0;z-index:30;background:var(--glass);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid var(--bd)}
 .topo .wrap{display:flex;align-items:center;gap:6px;height:var(--navh);overflow-x:auto;scrollbar-width:none}
 .topo .wrap::-webkit-scrollbar{display:none}
 .topo img{height:20px;margin-right:10px;flex:none}
 .topo a{flex:none;text-decoration:none;font-size:.82rem;font-weight:700;color:var(--mu);padding:7px 13px;border-radius:99px;border:1px solid transparent;white-space:nowrap}
-.topo a b{display:inline-block;width:19px;height:19px;line-height:19px;text-align:center;border-radius:50%;background:#222;color:#fff;font-size:.68rem;margin-right:6px}
-.topo a.on{color:#fff;border-color:var(--flame);background:#1d120b}
-.topo a.on b{background:var(--flame);color:#0a0a0a}
+.topo a b{display:inline-block;width:19px;height:19px;line-height:19px;text-align:center;border-radius:50%;background:var(--s2);color:var(--t1);font-size:.68rem;margin-right:6px}
+.topo a.on{color:var(--t1);border-color:var(--redtx);background:var(--rbg)}
+.topo a.on b{background:var(--flame);color:var(--on)}
 .passos{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:22px}
 .passos a{text-decoration:none;background:var(--s1);border:1px solid var(--bd);border-radius:16px;padding:16px;display:flex;flex-direction:column;gap:4px;transition:.15s}
-.passos a:hover{border-color:var(--flame);transform:translateY(-2px)}
-.passos .k{font-size:.66rem;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--flame)}
-.passos .h{font-family:"Bebas Neue";font-size:1.7rem;line-height:1;color:#fff}
+.passos a:hover{border-color:var(--redtx);transform:translateY(-2px)}
+.passos .k{font-size:.66rem;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--redtx)}
+.passos .h{font-family:Anton;font-size:1.7rem;line-height:1;color:var(--t1)}
 .passos .s{font-size:.82rem;color:var(--mu)}
 .sec{padding:44px 0 10px;scroll-margin-top:var(--navh)}
 .sec>.cab{display:flex;align-items:flex-end;gap:12px;flex-wrap:wrap;margin-bottom:6px}
-.sec>.cab .num{font-family:"Bebas Neue";font-size:1rem;color:#0a0a0a;background:var(--flame);border-radius:8px;padding:2px 8px;align-self:center}
-.sec>.cab h2{margin:0;font-size:clamp(2rem,5vw,2.8rem);line-height:.95;color:#fff}
+.sec>.cab .num{font-family:Anton;font-size:1rem;color:var(--on);background:var(--flame);border-radius:8px;padding:2px 8px;align-self:center}
+.sec>.cab h2{margin:0;font-size:clamp(2rem,5vw,2.8rem);line-height:.95;color:var(--t1)}
 .sec>.lead{color:var(--mu);margin:4px 0 20px;max-width:720px}
-.frase{background:linear-gradient(135deg,#1d120b,#121212 60%);border:1px solid #3a2414;border-radius:18px;padding:22px 24px;margin-bottom:18px}
-.frase q{display:block;font-family:"Bebas Neue";font-size:clamp(1.7rem,4.4vw,2.5rem);line-height:1;color:#fff;quotes:none}
-.frase q span{color:var(--flame)}
-.frase p{margin:8px 0 0;color:#cfcfcf;max-width:760px}
+.frase{background:linear-gradient(135deg,var(--rbg),var(--s1) 60%);border:1px solid var(--rbd);border-radius:18px;padding:22px 24px;margin-bottom:18px}
+.frase q{display:block;font-family:Anton;font-size:clamp(1.7rem,4.4vw,2.5rem);line-height:1;color:var(--t1);quotes:none}
+.frase q span{color:var(--redtx)}
+.frase p{margin:8px 0 0;color:var(--t2);max-width:760px}
 .atos{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-bottom:26px}
 .ato{position:relative;background:var(--s1);border:1px solid var(--bd);border-radius:14px;padding:14px 16px}
 .ato .q{font-size:.72rem;font-weight:800;color:var(--cheddar);letter-spacing:.06em}
-.ato h4{margin:2px 0 4px;font-size:1.05rem;color:#fff}
+.ato h4{margin:2px 0 4px;font-size:1.05rem;color:var(--t1)}
 .ato p{margin:0;font-size:.84rem;color:var(--mu)}
-.ato.agora{border-color:var(--flame);background:#170f0a}
-.ato.agora::after{content:"Estamos aqui";position:absolute;top:-9px;right:12px;font-size:.6rem;font-weight:800;letter-spacing:.1em;text-transform:uppercase;background:var(--flame);color:#0a0a0a;border-radius:6px;padding:2px 7px}
+.ato.agora{border-color:var(--redtx);background:var(--rbg)}
+.ato.agora::after{content:"Estamos aqui";position:absolute;top:-9px;right:12px;font-size:.6rem;font-weight:800;letter-spacing:.1em;text-transform:uppercase;background:var(--flame);color:var(--on);border-radius:6px;padding:2px 7px}
 .sub2{display:flex;align-items:center;gap:10px;margin:30px 0 12px}
-.sub2 h3{margin:0;font-size:1.05rem;color:#fff}
-.sub2 .ct{font-size:.74rem;font-weight:800;color:#0a0a0a;background:var(--cheddar);border-radius:99px;padding:2px 9px}
+.sub2 h3{margin:0;font-size:1.05rem;color:var(--t1)}
+.sub2 .ct{font-size:.74rem;font-weight:800;color:var(--on);background:var(--cheddar);border-radius:99px;padding:2px 9px}
 .sub2 .ct.v{background:var(--ok)}
 .decs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
 .dec{background:var(--s1);border:1px solid var(--bd);border-radius:16px;padding:16px 18px;display:flex;flex-direction:column;gap:8px;transition:.2s}
-.dec.visto{border-color:#1f4a31;background:#0d1611}
+.dec.visto{border-color:var(--okbd);background:var(--okbg)}
 .dec .top{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
 .st{font-size:.62rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;border-radius:6px;padding:3px 7px}
-.st.esc{background:#2a1708;color:var(--flame)}.st.prop{background:#2a2112;color:var(--prod)}.st.ok{background:#0f2219;color:var(--ok)}.st.esp{background:#1e1e2a;color:#b7b7ff}
+.st.esc{background:var(--rbg);color:var(--redtx)}.st.prop{background:var(--kbg);color:var(--prod)}.st.ok{background:var(--okbg);color:var(--ok)}.st.esp{background:#1e1e2a;color:#b7b7ff}
 .dec .qd{font-size:.74rem;color:var(--mu);margin-left:auto}
-.dec h4{margin:0;font-size:1.08rem;line-height:1.3;color:#fff}
-.dec p{margin:0;font-size:.88rem;color:#cfcfcf}
-.dec .rec{font-size:.84rem;color:#f3e2bf;background:#1f190e;border-left:3px solid var(--cheddar);border-radius:0 8px 8px 0;padding:7px 10px}
+.dec h4{margin:0;font-size:1.08rem;line-height:1.3;color:var(--t1)}
+.dec p{margin:0;font-size:.88rem;color:var(--t2)}
+.dec .rec{font-size:.84rem;color:var(--ktx);background:var(--kbg);border-left:3px solid var(--cheddar);border-radius:0 8px 8px 0;padding:7px 10px}
 .dec .rec b{color:var(--cheddar)}
 .dec .ops{display:flex;flex-wrap:wrap;gap:6px}
-.dec .ops span{font-size:.76rem;font-weight:700;background:#1c1c1c;border:1px solid #2c2c2c;border-radius:8px;padding:4px 8px;color:#e6e6e6}
+.dec .ops span{font-size:.76rem;font-weight:700;background:var(--s2);border:1px solid var(--bd);border-radius:8px;padding:4px 8px;color:var(--t2)}
 .dec .ops span em{font-style:normal;color:var(--mu);font-weight:500}
 .dec .rod{display:flex;align-items:center;gap:10px;margin-top:auto;padding-top:4px;flex-wrap:wrap}
-.dec .rod a{font-size:.8rem;font-weight:700;color:var(--flame);text-decoration:none}
-.vi{all:unset;cursor:pointer;margin-left:auto;font-size:.78rem;font-weight:800;border:1px solid #3a3a3a;border-radius:99px;padding:6px 12px;color:#ddd}
+.dec .rod a{font-size:.8rem;font-weight:700;color:var(--redtx);text-decoration:none}
+.vi{all:unset;cursor:pointer;margin-left:auto;font-size:.78rem;font-weight:800;border:1px solid var(--bd2);border-radius:99px;padding:6px 12px;color:var(--t2)}
 .vi:hover{border-color:var(--ok)}
-.dec.visto .vi{background:var(--ok);border-color:var(--ok);color:#0a0a0a}
+.dec.visto .vi{background:var(--ok);border-color:var(--ok);color:var(--on)}
 .rodando{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:10px}
-.rodando div{background:#0d1611;border:1px solid #1b3626;border-radius:12px;padding:11px 13px;font-size:.85rem;color:#d6d6d6}
-.rodando b{display:block;color:#fff;font-size:.92rem}
+.rodando div{background:var(--okbg);border:1px solid var(--okbd);border-radius:12px;padding:11px 13px;font-size:.85rem;color:var(--t2)}
+.rodando b{display:block;color:var(--t1);font-size:.92rem}
 .rodando small{color:var(--ok);font-weight:700;font-size:.72rem}
 .funil{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;border:1px solid var(--bd);border-radius:16px;overflow:hidden}
 .funil div{padding:14px 16px;background:var(--s1);border-right:1px solid var(--bd)}
 .funil div:last-child{border-right:0}
-.funil .e{font-size:.66rem;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--flame)}
-.funil b{display:block;color:#fff;margin:2px 0}
+.funil .e{font-size:.66rem;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--redtx)}
+.funil b{display:block;color:var(--t1);margin:2px 0}
 .funil span{font-size:.82rem;color:var(--mu)}
 .funil+.nota{margin-top:8px}
 .cupons{display:flex;flex-wrap:wrap;gap:8px}
-.cupons span{font-size:.8rem;background:var(--s1);border:1px solid var(--bd);border-radius:10px;padding:7px 11px;color:#cfcfcf}
-.cupons b{color:#fff;letter-spacing:.03em;margin-right:4px}
-.cupons span.ex{border-color:#4a3a18;background:#1f190e}
+.cupons span{font-size:.8rem;background:var(--s1);border:1px solid var(--bd);border-radius:10px;padding:7px 11px;color:var(--t2)}
+.cupons b{color:var(--t1);letter-spacing:.03em;margin-right:4px}
+.cupons span.ex{border-color:var(--kbd);background:var(--kbg)}
 .mais{margin-top:22px;border:1px solid var(--bd);border-radius:14px;background:var(--s1)}
-.mais summary{cursor:pointer;list-style:none;padding:14px 18px;font-weight:700;color:#fff;display:flex;align-items:center}
+.mais summary{cursor:pointer;list-style:none;padding:14px 18px;font-weight:700;color:var(--t1);display:flex;align-items:center}
 .mais summary::-webkit-details-marker{display:none}
-.mais summary::after{content:"+";margin-left:auto;font-size:1.3rem;color:var(--flame)}
+.mais summary::after{content:"+";margin-left:auto;font-size:1.3rem;color:var(--redtx)}
 .mais[open] summary::after{content:"–"}
 .mais .in{padding:0 18px 18px;overflow-x:auto}
 .tab{width:100%;border-collapse:collapse;font-size:.84rem;min-width:560px}
-.tab th,.tab td{text-align:left;padding:9px 10px;border-bottom:1px solid #222;vertical-align:top}
+.tab th,.tab td{text-align:left;padding:9px 10px;border-bottom:1px solid var(--bd);vertical-align:top}
 .tab th{font-size:.7rem;letter-spacing:.1em;text-transform:uppercase;color:var(--mu)}
 .tab td:first-child{color:var(--mu);white-space:nowrap}
-.tab td b{color:#fff}
+.tab td b{color:var(--t1)}
 .tks{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
 .tk{background:var(--s1);border:1px solid var(--bd);border-radius:18px;overflow:hidden;display:flex;flex-direction:column}
 .tk .arte{position:relative;background:#000;cursor:zoom-in}
 .tk .arte img{width:100%;aspect-ratio:1064/592;object-fit:cover;display:block}
 .tk .lado{display:flex;gap:4px;padding:10px 14px 0}
-.tk .lado button{all:unset;cursor:pointer;font-size:.78rem;font-weight:800;padding:6px 12px;border-radius:99px;color:var(--mu);border:1px solid #2c2c2c}
-.tk .lado button.on{background:#fff;color:#0a0a0a;border-color:#fff}
+.tk .lado button{all:unset;cursor:pointer;font-size:.78rem;font-weight:800;padding:6px 12px;border-radius:99px;color:var(--mu);border:1px solid var(--bd)}
+.tk .lado button.on{background:var(--t1);color:var(--on);border-color:var(--t1)}
 .tk .in{padding:12px 16px 16px;display:flex;flex-direction:column;gap:8px;flex:1}
-.tk h4{margin:0;font-size:1.15rem;color:#fff}
+.tk h4{margin:0;font-size:1.15rem;color:var(--t1)}
 .tk h4 small{font-size:.74rem;color:var(--mu);font-weight:600;margin-left:6px}
-.tk p{margin:0;font-size:.86rem;color:#cfcfcf}
+.tk p{margin:0;font-size:.86rem;color:var(--t2)}
 .tk .acoes{margin-top:auto;padding-top:6px}
 .mudou{margin-top:18px;display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:16px}
-.linha{list-style:none;margin:0;padding:0;border-left:2px solid #2a2a2a}
-.linha li{position:relative;padding:0 0 12px 18px;font-size:.86rem;color:#cfcfcf}
-.linha li::before{content:"";position:absolute;left:-6px;top:5px;width:10px;height:10px;border-radius:50%;background:#2a2a2a;border:2px solid var(--bg)}
+.linha{list-style:none;margin:0;padding:0;border-left:2px solid var(--bd)}
+.linha li{position:relative;padding:0 0 12px 18px;font-size:.86rem;color:var(--t2)}
+.linha li::before{content:"";position:absolute;left:-6px;top:5px;width:10px;height:10px;border-radius:50%;background:var(--bd);border:2px solid var(--bg)}
 .linha li:last-child::before{background:var(--flame)}
 .linha li b{color:var(--cheddar);font-size:.76rem;margin-right:6px}
 .caixa2{background:var(--s1);border:1px solid var(--bd);border-radius:16px;padding:16px 18px}
 .caixa2 h4{margin:0 0 10px;font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;color:var(--mu)}
-.caixa2 ul{margin:0;padding-left:18px;font-size:.86rem;color:#cfcfcf}
+.caixa2 ul{margin:0;padding-left:18px;font-size:.86rem;color:var(--t2)}
 .caixa2 li{margin-bottom:6px}
-.caixa2 li b{color:#fff}
+.caixa2 li b{color:var(--t1)}
 .tira{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
-.tira span{flex:1 0 110px;background:#0e0e0e;border:1px solid #222;border-radius:10px;padding:8px 10px;font-size:.76rem;color:var(--mu)}
-.tira b{display:block;font-family:"Bebas Neue";font-size:1.4rem;line-height:1;color:#fff}
+.tira span{flex:1 0 110px;background:var(--s0);border:1px solid var(--bd);border-radius:10px;padding:8px 10px;font-size:.76rem;color:var(--mu)}
+.tira b{display:block;font-family:Anton;font-size:1.4rem;line-height:1;color:var(--t1)}
 .calsec{border-top:1px solid var(--bd);margin-top:40px}
 .calsec .prog{margin:2px 0 6px}
 .abas{top:var(--navh)}
@@ -306,78 +316,168 @@ footer{border-top:1px solid var(--bd);color:#6b6b6b;font-size:.76rem;padding:16p
   .caixa{display:block;width:100%;height:100%;border-radius:0;border:0;overflow-y:auto}
   .midia{height:68vh}
   .det{padding:18px 16px 90px}
-  .passo{position:fixed;left:0;right:0;bottom:0;justify-content:flex-end;padding:10px 14px calc(10px + env(safe-area-inset-bottom));background:rgba(18,18,18,.96);border-top:1px solid #262626}
+  .passo{position:fixed;left:0;right:0;bottom:0;justify-content:flex-end;padding:10px 14px calc(10px + env(safe-area-inset-bottom));background:var(--glass);border-top:1px solid var(--bd)}
   .passo span{margin-right:auto}
 }
 .gal video{display:block;max-width:100%;max-height:100%;margin:auto;background:#000}
 
 /* 09/12: check do Jimmy, quadros fixos e recado */
 @media (min-width:761px){.passos{grid-template-columns:repeat(auto-fit,minmax(170px,1fr))}}
-.aval{background:#0e0e0e;border:1px solid #262626;border-radius:14px;padding:12px 14px;display:flex;flex-direction:column;gap:9px}
-.aval.ok{border-color:#1f4a31;background:#0d1611}.aval.aj{border-color:#4a3a18;background:#16120a}
+.aval{background:var(--s0);border:1px solid var(--bd);border-radius:14px;padding:12px 14px;display:flex;flex-direction:column;gap:9px}
+.aval.ok{border-color:var(--okbd);background:var(--okbg)}.aval.aj{border-color:var(--kbd);background:var(--kbg)}
 .avb{display:flex;gap:8px;flex-wrap:wrap}
-.avb button{all:unset;cursor:pointer;font-size:.84rem;font-weight:800;border:1px solid #3a3a3a;border-radius:99px;padding:8px 14px;color:#ddd}
-.avb button[data-v=ok].on{background:var(--ok);border-color:var(--ok);color:#0a0a0a}
-.avb button[data-v=aj].on,.avb button[data-v=no].on{background:var(--prod);border-color:var(--prod);color:#0a0a0a}
-.aval textarea,.ideias textarea,.qf textarea{width:100%;min-height:64px;resize:vertical;font:inherit;font-size:.88rem;color:#eee;background:#141414;border:1px solid #2c2c2c;border-radius:10px;padding:9px 11px}
-.aval textarea:focus,.ideias textarea:focus,.qf textarea:focus{outline:none;border-color:var(--flame)}
+.avb button{all:unset;cursor:pointer;font-size:.84rem;font-weight:800;border:1px solid var(--bd2);border-radius:99px;padding:8px 14px;color:var(--t2)}
+.avb button[data-v=ok].on{background:var(--ok);border-color:var(--ok);color:var(--on)}
+.avb button[data-v=aj].on,.avb button[data-v=no].on{background:var(--prod);border-color:var(--prod);color:var(--on)}
+.aval textarea,.ideias textarea,.qf textarea{width:100%;min-height:64px;resize:vertical;font:inherit;font-size:.88rem;color:var(--t2);background:var(--s0);border:1px solid var(--bd);border-radius:10px;padding:9px 11px}
+.aval textarea:focus,.ideias textarea:focus,.qf textarea:focus{outline:none;border-color:var(--redtx)}
 .peca .jv{position:absolute;bottom:9px;right:9px;font-size:.62rem;font-weight:800;letter-spacing:.06em;text-transform:uppercase;padding:4px 7px;border-radius:7px}
-.peca .jv.ok{background:var(--ok);color:#0a0a0a}.peca .jv.aj{background:var(--prod);color:#0a0a0a}
+.peca .jv.ok{background:var(--ok);color:var(--on)}.peca .jv.aj{background:var(--prod);color:var(--on)}
 .chip.jok{box-shadow:inset 0 0 0 1px var(--ok)}.chip.jaj{box-shadow:inset 0 0 0 1px var(--prod)}
-.minhas{display:flex;gap:14px;flex-wrap:wrap;color:var(--mu);font-size:.85rem;margin:4px 0 10px}.minhas b{color:#fff}
+.minhas{display:flex;gap:14px;flex-wrap:wrap;color:var(--mu);font-size:.85rem;margin:4px 0 10px}.minhas b{color:var(--t1)}
 .qds{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:12px}
 .qf{background:var(--s1);border:1px solid var(--bd);border-left:4px solid var(--c);border-radius:16px;padding:14px 16px;display:flex;flex-direction:column;gap:8px;transition:.2s}
-.qf.ok{background:#0d1611;border-color:#1f4a31;border-left-color:var(--c)}.qf.no{background:#16120a;border-color:#4a3a18;border-left-color:var(--c)}
+.qf.ok{background:var(--okbg);border-color:var(--okbd);border-left-color:var(--c)}.qf.no{background:var(--kbg);border-color:var(--kbd);border-left-color:var(--c)}
 .qf .qt{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}
-.qf h4{margin:0;font-size:1.08rem;color:#fff}
+.qf h4{margin:0;font-size:1.08rem;color:var(--t1)}
 .qf .qq{font-size:.74rem;font-weight:800;color:var(--c);letter-spacing:.04em}
 .qf .qc{margin-left:auto;font-size:.72rem;color:var(--mu)}
-.qf p{margin:0;font-size:.86rem;color:#cfcfcf}
+.qf p{margin:0;font-size:.86rem;color:var(--t2)}
 .qf .eps{display:flex;flex-wrap:wrap;gap:6px}
-.qf .ep{all:unset;cursor:pointer;font-size:.74rem;font-weight:700;background:#1c1c1c;border:1px solid #2c2c2c;border-radius:8px;padding:4px 8px;color:#e6e6e6;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.qf .ep:hover{border-color:#555}.qf .ep em{font-style:normal;color:var(--mu);font-weight:600;margin-right:4px}
-.qf .ep.st-ok{border-color:#1f4a31}
-.qf .vaz{font-size:.78rem;color:#6b6b6b}
+.qf .ep{all:unset;cursor:pointer;font-size:.74rem;font-weight:700;background:var(--s2);border:1px solid var(--bd);border-radius:8px;padding:4px 8px;color:var(--t2);max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.qf .ep:hover{border-color:var(--bd2)}.qf .ep em{font-style:normal;color:var(--mu);font-weight:600;margin-right:4px}
+.qf .ep.st-ok{border-color:var(--okbd)}
+.qf .vaz{font-size:.78rem;color:var(--t3)}
 .tkqs{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
-.tkqs span{font-size:.8rem;background:var(--s1);border:1px solid var(--bd);border-radius:10px;padding:6px 10px;color:#cfcfcf}
+.tkqs span{font-size:.8rem;background:var(--s1);border:1px solid var(--bd);border-radius:10px;padding:6px 10px;color:var(--t2)}
 .tkqs i{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:6px}
-.tkqs b{color:#fff;margin-left:4px}
-.ideias{background:linear-gradient(135deg,#1d120b,#121212 60%);border:1px solid #3a2414;border-radius:18px;padding:18px 20px;display:flex;flex-direction:column;gap:10px}
+.tkqs b{color:var(--t1);margin-left:4px}
+.ideias{background:linear-gradient(135deg,var(--rbg),var(--s1) 60%);border:1px solid var(--rbd);border-radius:18px;padding:18px 20px;display:flex;flex-direction:column;gap:10px}
 .ideias textarea{min-height:130px}
-.resumoj{white-space:pre-wrap;font-size:.82rem;color:#cfcfcf;background:#0e0e0e;border:1px solid #222;border-radius:12px;padding:12px 14px;margin:0;max-height:260px;overflow:auto}
-.flut{position:fixed;right:16px;bottom:16px;z-index:40;text-decoration:none;font-size:.85rem;font-weight:800;background:var(--flame);color:#0a0a0a;border-radius:99px;padding:11px 16px;box-shadow:0 10px 30px rgba(0,0,0,.5);display:none}
+.resumoj{white-space:pre-wrap;font-size:.82rem;color:var(--t2);background:var(--s0);border:1px solid var(--bd);border-radius:12px;padding:12px 14px;margin:0;max-height:260px;overflow:auto}
+.flut{position:fixed;right:16px;bottom:16px;z-index:40;text-decoration:none;font-size:.85rem;font-weight:800;background:var(--flame);color:var(--on);border-radius:99px;padding:11px 16px;box-shadow:0 10px 30px rgba(0,0,0,.5);display:none}
 .flut.on{display:block}
 @media (max-width:760px){.flut{bottom:calc(14px + env(safe-area-inset-bottom))}}
 body.modal .flut{display:none!important}
+/* 09/12 (Manu): conquistas de novembro pra cá */
+.vits{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.vit{background:var(--s1);border:1px solid var(--bd);border-radius:18px;padding:18px;display:flex;flex-direction:column;gap:6px;box-shadow:var(--sombra-c,none)}
+.vit .big{font-family:Anton,sans-serif;font-size:clamp(2.6rem,6vw,3.4rem);line-height:1;color:var(--redtx)}
+.vit .o{font-weight:800;color:var(--t1);font-size:1rem;line-height:1.3}
+.vit p{margin:0;font-size:.86rem;color:var(--t2)}
+.cmp{display:flex;flex-direction:column;gap:5px;margin-top:auto;padding-top:8px}
+.cmp div{display:grid;grid-template-columns:62px 1fr;align-items:center;gap:8px;font-size:.72rem;color:var(--t3);font-weight:700}
+.cmp i{display:block;height:10px;border-radius:99px;background:var(--bd2)}
+.cmp div:last-child i{background:var(--red)}
+.sgbox{margin-top:16px;display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:0;border:1px solid var(--kbd);border-radius:18px;overflow:hidden;background:var(--s1)}
+.sgbox .esq{padding:18px 20px;border-right:1px solid var(--kbd)}
+.sgbox .dir{padding:18px 20px;background:var(--kbg)}
+.sgbox h3{margin:0 0 2px;font-family:Anton,sans-serif;font-weight:400;font-size:1.7rem;letter-spacing:.01em;color:var(--t1)}
+.sgbox .sub{font-size:.82rem;color:var(--t3);margin:0 0 12px}
+.sgn{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.sgn div{background:var(--s0);border:1px solid var(--bd);border-radius:12px;padding:10px 12px;font-size:.8rem;color:var(--t2);line-height:1.35}
+.sgn b{display:block;font-family:Anton,sans-serif;font-weight:400;font-size:1.6rem;line-height:1.05;color:var(--t1)}
+.sgbox .dir h4{margin:0 0 6px;font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;color:var(--ktx)}
+.sgbox .dir p{margin:0 0 8px;font-size:.88rem;color:var(--t2)}
+.sgbox .dir b{color:var(--t1)}
+.trab{margin-top:16px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.trab div{background:var(--s1);border:1px solid var(--bd);border-radius:16px;padding:14px 16px;font-size:.86rem;color:var(--t2)}
+.trab .e{font-size:1.5rem;display:block;margin-bottom:4px}
+.trab b{display:block;color:var(--t1);font-size:.95rem;margin-bottom:2px}
+@media (max-width:900px){.vits,.trab{grid-template-columns:repeat(2,minmax(0,1fr))}.sgbox{grid-template-columns:1fr}.sgbox .esq{border-right:0;border-bottom:1px solid var(--kbd)}}
+@media (max-width:520px){.vits,.trab{grid-template-columns:1fr}.vit{padding:16px}}
+@media (max-width:760px){.topo img.lg-cla,.topo img.lg-esc{display:none!important}}
+.lg-cla{display:none}[data-tema=claro] .lg-cla{display:block}[data-tema=claro] .lg-esc{display:none}
+.topo img{height:22px}
+.tema{all:unset;cursor:pointer;margin-left:auto;flex:none;display:flex;align-items:center;gap:6px;font-size:.8rem;font-weight:700;color:var(--t2);border:1px solid var(--bd2);border-radius:99px;padding:6px 12px;background:var(--s1)}
+.tema:hover{border-color:var(--red)}
+.tema .ic-sol,.tema .ic-lua{font-size:1rem;line-height:1}
+[data-tema=escuro] .tema .ic-lua,[data-tema=claro] .tema .ic-sol{display:none}
+body{transition:background-color .25s,color .25s}
+.peca .mid,.qf,.dec,.ato,.passos a,.caixa2,.tk{box-shadow:var(--sombra-c,none)}
+[data-tema=claro]{--sombra-c:0 1px 2px rgba(60,40,30,.06)}
+[data-tema=claro] .poster img{filter:none}
+[data-tema=claro] .chip{background:var(--s2)}
 .bt.sec{padding:10px 14px;scroll-margin-top:0}
 </style>
 </head>
 <body>
 <nav class="topo" aria-label="Seções"><div class="wrap">
-  <img src="../dezembro-26/logo.svg" alt="Ogro Steaks">
-  <a href="#estrategia" data-s="estrategia"><b>1</b>Estratégia</a>
-  <a href="#tickets" data-s="tickets"><b>2</b>Tickets de hoje</a>
-  <a href="#quadros" data-s="quadros"><b>3</b>Quadros fixos</a>
-  <a href="#calendario" data-s="calendario"><b>4</b>Calendário</a>
-  <a href="#recado" data-s="recado"><b>5</b>Seu recado</a>
+  <img class="lg-esc" src="marca/ogro-escuro.svg" alt="Ogro Steaks"><img class="lg-cla" src="marca/ogro-claro.svg" alt="Ogro Steaks">
+  <a href="#conquistas" data-s="conquistas"><b>1</b>Conquistas</a>
+  <a href="#estrategia" data-s="estrategia"><b>2</b>Estratégia</a>
+  <a href="#tickets" data-s="tickets"><b>3</b>Ogro Ticket</a>
+  <a href="#quadros" data-s="quadros"><b>4</b>Quadros</a>
+  <a href="#calendario" data-s="calendario"><b>5</b>Calendário</a>
+  <a href="#recado" data-s="recado"><b>6</b>Recado</a>
+  <button class="tema" id="tema" type="button" aria-label="Trocar tema claro/escuro"><span class="ic-sol">☀</span><span class="ic-lua">☾</span><span class="tx"></span></button>
 </div></nav>
 
 <header class="hero"><div class="wrap">
   <h1 class="bb">Dezembro do Ogro · <span>pro Jimmy checar</span></h1>
-  <p>Tudo do mês numa página. Dê o seu check nas peças e nos quadros, escreva o que quiser mudar ou acrescentar e, no fim, envie tudo pro time de uma vez.</p>
+  <p>Primeiro, o que o Ogro já conquistou de novembro pra cá. Depois, os projetos que estão rodando agora: dê o seu check, escreva o que quiser mudar e, no fim, envie tudo pro time de uma vez.</p>
   <div class="passos">
-    <a href="#estrategia"><span class="k">Passo 1 · 2 min</span><span class="h">Estratégia do mês</span><span class="s"><b id="ndec"></b> decisões esperando você</span></a>
-    <a href="#tickets"><span class="k">Passo 2 · revisado hoje</span><span class="h">Ogro Ticket</span><span class="s">Opção A ou B, frente e verso</span></a>
-    <a href="#quadros"><span class="k">Passo 3 · séries</span><span class="h">Quadros fixos</span><span class="s" id="pqd"></span></a>
-    <a href="#calendario"><span class="k">Passo 4 · peças</span><span class="h">Calendário</span><span class="s" id="pcal"></span></a>
-    <a href="#recado"><span class="k">Passo 5 · 1 min</span><span class="h">Seu recado</span><span class="s">Ideias e envio pro time</span></a>
+    <a href="#conquistas"><span class="k">Passo 1 · 1 min</span><span class="h">Conquistas</span><span class="s">De novembro pra cá, em números simples</span></a>
+    <a href="#estrategia"><span class="k">Passo 2 · 2 min</span><span class="h">Estratégia do mês</span><span class="s"><b id="ndec"></b> decisões esperando você</span></a>
+    <a href="#tickets"><span class="k">Passo 3 · revisado hoje</span><span class="h">Ogro Ticket</span><span class="s">Opção A ou B, frente e verso</span></a>
+    <a href="#quadros"><span class="k">Passo 4 · séries</span><span class="h">Quadros fixos</span><span class="s" id="pqd"></span></a>
+    <a href="#calendario"><span class="k">Passo 5 · peças</span><span class="h">Calendário</span><span class="s" id="pcal"></span></a>
+    <a href="#recado"><span class="k">Passo 6 · 1 min</span><span class="h">Seu recado</span><span class="s">Ideias e envio pro time</span></a>
   </div>
 </div></header>
 
 <main class="wrap">
 
+<section class="sec" id="conquistas">
+  <div class="cab"><span class="num">1</span><h2 class="bb">O que já conquistamos</h2></div>
+  <p class="lead">De novembro pra cá, em quatro números. Cada um compara com antes, pra mostrar o quanto cresceu.</p>
+  <div class="vits">
+    <article class="vit"><span class="big">10x</span><span class="o">mais visualizações nas redes</span>
+      <p>O Ogro foi visto <b>427 mil vezes</b> no Instagram e no Facebook em novembro.</p>
+      <div class="cmp"><div>outubro<i style="width:10%"></i></div><div>novembro<i style="width:100%"></i></div></div></article>
+    <article class="vit"><span class="big">1.274</span><span class="o">seguidores novos em novembro</span>
+      <p>Quase 6 vezes os 221 de outubro, somando Instagram e Facebook.</p>
+      <div class="cmp"><div>outubro<i style="width:17%"></i></div><div>novembro<i style="width:100%"></i></div></div></article>
+    <article class="vit"><span class="big">+9%</span><span class="o">de pedidos em novembro</span>
+      <p>Comparado com outubro. Foram 63% a mais que em janeiro, e o faturamento de novembro foi o <b>maior do ano</b>.</p>
+      <div class="cmp"><div>outubro<i style="width:91%"></i></div><div>novembro<i style="width:100%"></i></div></div></article>
+    <article class="vit"><span class="big">+16%</span><span class="o">de pedidos no começo de dezembro</span>
+      <p>Na 1ª semana de dezembro, contra os mesmos dias da semana em novembro.</p>
+      <div class="cmp"><div>novembro<i style="width:86%"></i></div><div>dezembro<i style="width:100%"></i></div></div></article>
+  </div>
+
+  <div class="sgbox">
+    <div class="esq">
+      <h3>São Gonçalo em 1 minuto</h3>
+      <p class="sub">Inaugurou na sexta, 04/12, só delivery.</p>
+      <div class="sgn">
+        <div><b>5x</b>a maior inauguração da história do Ogro, em pedidos</div>
+        <div><b>131 mil</b>visualizações nos 8 posts de SG</div>
+        <div><b>1.217</b>seguidores novos vindos desses posts</div>
+        <div><b>700</b>pessoas se cadastraram na página do presente</div>
+        <div><b>6.451</b>cliques nos anúncios de SG, a R$ 0,60 cada</div>
+        <div><b>67%</b>dos pedidos da sexta vieram pelo Cardápio Digital</div>
+      </div>
+    </div>
+    <div class="dir">
+      <h4>O que aprendemos</h4>
+      <p>A procura passou do que a cozinha dava conta no primeiro fim de semana. <b>36 clientes</b> tiveram problema no pedido e <b>29</b> já foram compensados.</p>
+      <p>O vídeo de desculpas do Igor foi visto <b>17,9 mil vezes</b> e ainda trouxe seguidores. Pra próxima inauguração: cozinha preparada pra esse volume e página do pedido mais rápida no celular.</p>
+    </div>
+  </div>
+
+  <div class="sub2"><h3>Como está o trabalho nas redes</h3></div>
+  <div class="trab">
+    <div><span class="e">📅</span><b>Post quase todo dia</b>42 posts no feed planejados para dezembro, com quadros fixos na semana. Estão no passo 4.</div>
+    <div><span class="e">📣</span><b>Anúncio ligado desde 26/11</b>Leva gente nova pro perfil e pro Cardápio Digital, com mais verba onde faltou venda.</div>
+    <div><span class="e">💬</span><b>Cliente respondido de perto</b>Comentários e direct respondidos um a um. Só no caso de SG foram 83 conversas e 99 respostas.</div>
+    <div><span class="e">🛒</span><b>O site mede quem pede</b>Agora dá pra ver quem clica em “pedir”: na Black, foram 454 cliques num dia só.</div>
+  </div>
+  <p class="nota" style="margin-top:10px">Números da Meta (Instagram + Facebook), do sistema de pedidos e do Google Analytics, lidos até 07/12. Vendas aparecem em %, sem valores, porque esta página é aberta.</p>
+</section>
+
 <section class="sec" id="estrategia">
-  <div class="cab"><span class="num">1</span><h2 class="bb">Estratégia do mês</h2></div>
+  <div class="cab"><span class="num">2</span><h2 class="bb">Estratégia do mês</h2></div>
   <p class="lead">Natal de Ogro, resumido. A versão completa, com números e verba, está na <a href="../dezembro-26/" target="_blank" rel="noopener">página da campanha ↗</a>.</p>
 
   <div class="frase">
@@ -462,7 +562,7 @@ body.modal .flut{display:none!important}
 </section>
 
 <section class="sec" id="tickets">
-  <div class="cab"><span class="num">2</span><h2 class="bb">Ogro Ticket · revisado hoje</h2></div>
+  <div class="cab"><span class="num">3</span><h2 class="bb">Ogro Ticket · revisado hoje</h2></div>
   <p class="lead">As duas artes depois das revisões de 09/12. As duas valem 1 McManis no próximo pedido. Toque na arte pra ampliar e em “Verso” pra virar.</p>
   <div class="tks">
     <article class="tk" data-f="../dezembro-26/ticket-v2-frente.jpg?v=6" data-v="../dezembro-26/ticket-v2-verso-mcmanis.jpg?v=6">
@@ -509,7 +609,7 @@ body.modal .flut{display:none!important}
 </section>
 
 <section class="sec" id="quadros">
-  <div class="cab"><span class="num">3</span><h2 class="bb">Quadros fixos do canal</h2></div>
+  <div class="cab"><span class="num">4</span><h2 class="bb">Quadros fixos do canal</h2></div>
   <p class="lead">As séries que se repetem toda semana no feed, com dia e horário. Diga quais ficam e o que mudaria em cada uma. Toque num episódio pra ver a peça.</p>
   <div class="minhas" id="qres"></div>
   <div class="qds" id="qds"></div>
@@ -518,7 +618,7 @@ body.modal .flut{display:none!important}
 </section>
 
 <section class="sec calsec" id="calendario">
-  <div class="cab"><span class="num">4</span><h2 class="bb">Calendário e peças</h2></div>
+  <div class="cab"><span class="num">5</span><h2 class="bb">Calendário e peças</h2></div>
   <p class="lead">Reels, carrosséis e TikToks de 08 a 31/12, semana a semana. Toque numa peça para ver o vídeo, as lâminas e a legenda, e dar o seu check.</p>
   <div class="prog"><div class="barra"><i id="pbar"></i></div><div><b class="bb" id="pnum"></b> <small>peças prontas pra aprovar</small></div></div>
   <div class="minhas" id="pres"></div>
@@ -534,7 +634,7 @@ body.modal .flut{display:none!important}
 </section>
 
 <section class="sec" id="recado">
-  <div class="cab"><span class="num">5</span><h2 class="bb">Seu recado pro time</h2></div>
+  <div class="cab"><span class="num">6</span><h2 class="bb">Seu recado pro time</h2></div>
   <p class="lead">Escreva aqui o que gostaria de implementar ou colocar: quadro novo, ideia de vídeo, ajuste no que já existe. Tudo fica salvo neste aparelho enquanto você escreve.</p>
   <div class="ideias">
     <div class="lab" style="font-size:.68rem;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--mu)">Ideias e pedidos</div>
@@ -562,7 +662,7 @@ body.modal .flut{display:none!important}
 <div class="zoom" id="zoom" role="dialog" aria-label="Arte ampliada"><img id="zoomimg" alt=""></div>
 
 <script>
-const D = {"itens": [{"id": "D01", "d": "2026-12-01", "canal": "feed", "fmt": "Carrossel", "t": "Os feedbacks mais lindos da Black Friday", "q": "resp", "st": "fora"}, {"id": "SG0", "d": "2026-12-01", "canal": "feed", "fmt": "Reels", "t": "Sexta tem Ogro em São Gonçalo · aviso da inauguração", "q": "data", "st": "fora"}, {"id": "D02", "d": "2026-12-02", "canal": "feed", "fmt": "Reels", "t": "Manifesto “Já deu por 2026”", "q": "data", "st": "fora"}, {"id": "TK01", "d": "2026-12-02", "canal": "tiktok", "fmt": "TikTok", "t": "O primeiro TikTok do Ogro", "q": "chapa", "st": "fora"}, {"id": "D03", "d": "2026-12-03", "canal": "feed", "fmt": "Carrossel", "t": "Sua retrospectiva Ogro 2026", "q": "pop", "st": "fora"}, {"id": "CD1", "d": "2026-12-04", "canal": "feed", "fmt": "Carrossel", "t": "Inauguração do Cardápio Digital · o seu jeito de pedir direto com o Ogro", "q": "data", "st": "fora"}, {"id": "D04", "d": "2026-12-04", "canal": "feed", "fmt": "Reels", "t": "Ep.8 · Eu não vou sair de casa", "q": "jadeu", "st": "fora"}, {"id": "SG1", "d": "2026-12-04", "canal": "feed", "fmt": "Imagem", "t": "É hoje: o Ogro chegou em São Gonçalo (E5)", "q": "data", "st": "fora"}, {"id": "TK02", "d": "2026-12-04", "canal": "tiktok", "fmt": "TikTok", "t": "Abriu hamburgueria delivery em São Gonçalo", "q": "seo", "st": "fora"}, {"id": "D05", "d": "2026-12-05", "canal": "feed", "fmt": "Reels", "t": "Vida de Ogro · Ep.1 · A barra de fome ficou vermelha", "q": "sims", "st": "fora"}, {"id": "TK-VO1", "d": "2026-12-05", "canal": "tiktok", "fmt": "TikTok", "t": "Vida de Ogro · Ep.1 · A barra de fome ficou vermelha", "q": "sims", "st": "fora"}, {"id": "BL1", "d": "2026-12-06", "canal": "feed", "fmt": "Reels", "t": "Mistério do burger novo #2 · O sino tocou de novo", "q": "data", "st": "fora"}, {"id": "TK03", "d": "2026-12-06", "canal": "tiktok", "fmt": "TikTok", "t": "O comentário mais curtido decide #1 · parte 1", "q": "coment", "st": "fora"}, {"id": "D06", "d": "2026-12-07", "canal": "feed", "fmt": "Reels", "t": "Ep.4 · conforme o Notion", "q": "isso", "st": "fora"}, {"id": "TK04", "d": "2026-12-07", "canal": "tiktok", "fmt": "TikTok", "t": "“Isso é hambúrguer de verdade ou só foto?”", "q": "resp", "st": "fora"}, {"id": "TK-BELLS", "d": "2026-12-08", "canal": "tiktok", "fmt": "TikTok", "t": "Jingle Bells na espátula", "q": "chapa", "st": "ok", "pasta": "https://drive.google.com/drive/folders/1eS1FebVr5uWPeDpppVWz0WQhYgAbeShO", "leg": "A chapa ensaiou pro Natal 🔔 O Ogro Bells tá no Cardápio Digital, link na bio. #ogrosteaks #ogrobells #natal #asmr #riodejaneiro", "tipo": "video", "video": "https://drive.google.com/file/d/1p6sWb2Bw2R10NOFih7m_fRlkV-YR4CuI/preview", "link": "https://drive.google.com/file/d/1p6sWb2Bw2R10NOFih7m_fRlkV-YR4CuI/view", "thumb": "img/TK-BELLS.jpg"}, {"id": "D08", "d": "2026-12-09", "canal": "feed", "fmt": "Reels", "t": "Dia do Profissional da Culinária", "q": "data", "st": "ok", "pasta": "https://drive.google.com/drive/folders/1yWDHeFkTZmoyGJcx2FjWkeaIxmEcPKdx", "leg": "Um critica pão colorido sem dó. O outro lembra que gastronomia a gente faz junto. Hoje o obrigado vai pra quem faz o Ogro: Jimmy e Igor 👨‍🍳🔥\nQuem sabe o que é bom reconhece a mão de quem faz.\n\n#ogrosteaks #diadoprofissionaldaculinaria #jimmyogro #hamburguer #riodejaneiro", "tipo": "video", "video": "https://drive.google.com/file/d/1LoW1Lcdjp3DcKj5RRv5XtbfI9IN7kBiY/preview", "link": "https://drive.google.com/file/d/1LoW1Lcdjp3DcKj5RRv5XtbfI9IN7kBiY/view", "thumb": "img/D08_v7.jpg"}, {"id": "SN1", "d": "2026-12-09", "canal": "feed", "fmt": "Reels", "t": "Sonic 4 · Sem pressa na chapa", "q": "pop", "st": "ok", "pub": true, "pasta": "https://drive.google.com/drive/folders/1h6H6b7VYjjK9DpxuYM4mh0smuH9uc7As", "leg": "Saiu o trailer de Sonic 4 e a internet inteira saiu correndo junto 💨\n\nAqui a gente freia. A carne tem o tempo dela na chapa, o queijo derrete no dele e o burger chega aí na tua casa do jeito que tem que ser 🔥\n\nPressa é pra quem corre. Burger de verdade é pra quem sabe 🍔\n\nPede pelo link da bio.\n\n#sonic4 #ogrosteaks #hamburguer #delivery #riodejaneiro", "tipo": "video", "video": "https://drive.google.com/file/d/1uoqLhN3nqABjNulloWADSTxHnpQdpgvI/preview", "link": "https://drive.google.com/file/d/1uoqLhN3nqABjNulloWADSTxHnpQdpgvI/view", "thumb": "img/SN1.jpg"}, {"id": "TK05", "d": "2026-12-09", "canal": "tiktok", "fmt": "TikTok", "t": "Quem faz o seu · Dia do Profissional da Culinária", "q": "chapa", "st": "ok", "pasta": "https://drive.google.com/drive/folders/1HZh2btBC1-mvO7tOPv8BY9cZ-qFfdjS2", "leg": "Um critica pão colorido sem dó. O outro lembra que gastronomia a gente faz junto. Hoje o obrigado vai pra quem faz o Ogro: Jimmy e Igor 👨‍🍳🔥\nQuem sabe o que é bom reconhece a mão de quem faz.\n\n#ogrosteaks #diadoprofissionaldaculinaria #jimmyogro #hamburguer #riodejaneiro", "tipo": "video", "video": "https://drive.google.com/file/d/1dAl9iKk1lSEck3fwMb-EGsAz8-9Z8xkG/preview", "link": "https://drive.google.com/file/d/1dAl9iKk1lSEck3fwMb-EGsAz8-9Z8xkG/view", "thumb": "img/TK05_v7.jpg"}, {"id": "D07", "d": "2026-12-10", "canal": "feed", "fmt": "Carrossel", "t": "Lido na Chapa · comentários de vocês", "q": "resp", "st": "ok", "pasta": "https://drive.google.com/drive/folders/1ZtoxJlMmmfgQ30NRA8DoIqxHRs1v9gTq", "leg": "Lido na Chapa 👀 A gente lê tudo o que vocês escrevem aqui.\nSeparamos 5 comentários de 2026 que fizeram o dia da chapa. Qual é o melhor: 1, 2, 3, 4 ou 5?\n\nO próximo pode ser o seu. Comenta aqui embaixo 🔥\n\n#ogrosteaks #hamburgueria #riodejaneiro #saogoncalo #hamburguer", "tipo": "galeria", "lams": ["img/lg/D07_1.jpg", "img/lg/D07_2.jpg", "img/lg/D07_3.jpg", "img/lg/D07_4.jpg", "img/lg/D07_5.jpg", "img/lg/D07_6.jpg", "img/lg/D07_7.jpg"], "anim": false, "thumb": "img/D07.jpg", "link": "https://drive.google.com/file/d/1JJX3MMxwQtBHJbYIEoGUUNTekN8QnBk5/view"}, {"id": "D09", "d": "2026-12-10", "canal": "feed", "fmt": "Reels", "t": "Ep.5 · A parte mais difícil do delivery", "q": "papo", "st": "prod", "motivo": "Papo de Ogro ep.5 precisa de gravação nova do Jimmy e do Igor falando sobre delivery.", "precisa": "Gravar com Jimmy e Igor"}, {"id": "TGA1", "d": "2026-12-10", "canal": "feed", "fmt": "Carrossel", "t": "Noite de premiação dos games × Os prêmios do sofá", "q": "pop", "st": "ok", "pasta": "https://drive.google.com/drive/folders/11CFBwijOAi-F60zC4_O7mhhDNbbGU2Kp", "leg": "Hoje à noite sai o jogo do ano 🎮 A gente não aguentou esperar e fez a nossa premiação: a do sofá.\nMelhor modo cooperativo, melhor item de cura, melhor chefão. Arrasta e abre os envelopes pra ver quem levou 👉\n\nE o seu jogo do ano, qual foi? Comenta aqui. A gente responde todo mundo 🔓\n\nTeu jogo, teu sofá, teu pedido. De um ogro pra outro.\n\n#ogrosteaks #hamburguer #riodejaneiro", "tipo": "galeria", "lams": ["img/lg/TGA1_1.mp4", "img/lg/TGA1_2.mp4", "img/lg/TGA1_3.mp4", "img/lg/TGA1_4.mp4", "img/lg/TGA1_5.mp4", "img/lg/TGA1_6.mp4", "img/lg/TGA1_7.mp4"], "anim": true, "thumb": "img/TGA1_v4.jpg", "link": "https://drive.google.com/file/d/12WHnGgOjzWxIsq2huwBP7WMWPiTQYAYg/view"}, {"id": "D10", "d": "2026-12-11", "canal": "feed", "fmt": "Reels", "t": "Ep.9 · Grupo do jantar", "q": "jadeu", "st": "ok", "pasta": "https://drive.google.com/drive/folders/1e-tmqGxVdXnuwxRzKUhPuwP7JdfqlrOF", "tipo": "video", "video": "https://drive.google.com/file/d/1Kf8gwXGgGaJ9RyWrP9Tnoc41gk7fS5ON/preview", "link": "https://drive.google.com/file/d/1Kf8gwXGgGaJ9RyWrP9Tnoc41gk7fS5ON/view", "thumb": "img/D10.jpg"}, {"id": "TK06", "d": "2026-12-11", "canal": "tiktok", "fmt": "TikTok", "t": "Jimmy conta #1 · “Isso não vai dar certo”", "q": "jimmy", "st": "prod", "motivo": "Jimmy conta #1 precisa do Jimmy contando a história em câmera frontal.", "precisa": "Gravar com Jimmy (câmera frontal)"}, {"id": "CDD1", "d": "2026-12-12", "canal": "feed", "fmt": "Reels", "t": "Véspera do final de Cidade de Deus × A história do McManis", "q": "pop", "st": "ok", "pasta": "https://drive.google.com/drive/folders/1yXrXveyfLV5vdImvAO2jfv52kknKYAhc", "tipo": "video", "video": "https://drive.google.com/file/d/1hNJRJdI6IB6hAHu3-t7b5T7XAEPSmb5-/preview", "link": "https://drive.google.com/file/d/1hNJRJdI6IB6hAHu3-t7b5T7XAEPSmb5-/view", "thumb": "img/CDD1.jpg"}, {"id": "D11", "d": "2026-12-12", "canal": "feed", "fmt": "Reels", "t": "Vida de Ogro · Ep.2 · Modo construção: o canto do Ogro", "q": "sims", "st": "prod", "motivo": "Refazer em vídeo animado na vibe do Ep.1 que foi ao ar, com personagem novo.", "precisa": "Créditos no Higgsfield · animação com personagem novo (mulher)"}, {"id": "TK-CDD", "d": "2026-12-12", "canal": "tiktok", "fmt": "TikTok", "t": "Cidade de Deus × A história do McManis", "q": "pop", "st": "ok", "pasta": "https://drive.google.com/drive/folders/1HJqBdS8rXjTsKEgawx6k9NLrxV1aZ1AP", "leg": "Amanhã é o final da série mais carioca da TV 🎬 Quem chega com a janta da turma é você. #ogrosteaks #cidadededeus #mcmanis #hamburguer #riodejaneiro", "tipo": "video", "video": "https://drive.google.com/file/d/1GW-owRl8JGQSPSW-d0ShTmmWzVxMX3-f/preview", "link": "https://drive.google.com/file/d/1GW-owRl8JGQSPSW-d0ShTmmWzVxMX3-f/view", "thumb": "img/TK-CDD.jpg"}, {"id": "TK-VO2", "d": "2026-12-12", "canal": "tiktok", "fmt": "TikTok", "t": "Vida de Ogro · Ep.2 · Modo construção", "q": "sims", "st": "prod", "motivo": "Refazer em vídeo animado na vibe do Ep.1 que foi ao ar, com personagem novo.", "precisa": "Créditos no Higgsfield · animação com personagem novo (mulher)"}, {"id": "BL2", "d": "2026-12-13", "canal": "feed", "fmt": "Reels", "t": "A chapa tocou Jingle Bells (com o Ogro Bells no ar)", "q": "data", "st": "ok", "pasta": "https://drive.google.com/drive/folders/1QVJy-7v6WvOTi4HJCnHFoYWzLoS2yoX4", "leg": "A chapa ensaiou pro Natal e tocou Jingle Bells 🔔\nO Ogro Bells tá no Cardápio Digital. Você vai saber se valeu na primeira mordida 🍔\n\n#ogrosteaks #ogrobells #natal #hamburguer #riodejaneiro", "tipo": "video", "video": "https://drive.google.com/file/d/1jExo3q_7wtzVHRYVY4YJEiK3PugMWdJ0/preview", "link": "https://drive.google.com/file/d/1jExo3q_7wtzVHRYVY4YJEiK3PugMWdJ0/view", "thumb": "img/BL2.jpg"}, {"id": "DM2", "d": "2026-12-13", "canal": "feed", "fmt": "Carrossel", "t": "Mural do Ogro #1 · a semana de São Gonçalo", "q": "dom", "st": "prod", "motivo": "Depende das marcações reais da semana de SG e da autorização de cada pessoa no direct (Victor). Se não houver, vira cena de domingo em imagem.", "precisa": "Marcações reais da semana de SG + autorização"}, {"id": "TK07", "d": "2026-12-13", "canal": "tiktok", "fmt": "TikTok", "t": "O comentário mais curtido decide #1 · parte 2", "q": "coment", "st": "prod", "motivo": "Depende do burger vencedor da parte 1 (comentário mais curtido) e da montagem dele gravada sem corte.", "precisa": "Resultado da parte 1 + gravar a montagem"}, {"id": "D12", "d": "2026-12-14", "canal": "feed", "fmt": "Reels", "t": "Ep.12 · Fim da temporada 1", "q": "quem", "st": "ok", "pasta": "https://drive.google.com/drive/folders/1ZUjAxATtP5700cTTOGDBjHfFfm89JPLF", "leg": "Sexta de dezembro, chapa cheia e ninguém parado 🔥\nQuem fez o seu foi essa equipe, enquanto você fechava a semana.\n\nTemporada 2 no fim do mês 🎬\n\n#ogrosteaks #quemfezoseu #bastidores #hamburguer #riodejaneiro", "tipo": "video", "video": "https://drive.google.com/file/d/1Kl_xyr8qFqgxv5BzCf3iRPpKZDRO8cUo/preview", "link": "https://drive.google.com/file/d/1Kl_xyr8qFqgxv5BzCf3iRPpKZDRO8cUo/view", "thumb": "img/D12.jpg"}, {"id": "TK08", "d": "2026-12-14", "canal": "tiktok", "fmt": "TikTok", "t": "Ogro responde · pergunta da semana", "q": "resp", "st": "prod", "motivo": "Depende da pergunta mais curtida da caixinha de segunda e da resposta gravada na chapa.", "precisa": "Pergunta da caixinha + gravar na chapa"}, {"id": "D13", "d": "2026-12-15", "canal": "feed", "fmt": "Reels", "t": "Jimmy responde", "q": "resp", "st": "prod", "motivo": "Jimmy responde precisa de gravação nova do Jimmy lendo e respondendo perguntas reais (Claude busca no Meta, Victor escolhe).", "precisa": "Gravar com Jimmy respondendo perguntas"}, {"id": "D17", "d": "2026-12-16", "canal": "feed", "fmt": "Reels", "t": "Vingadores: Doutor Destino × Seu destino na chapa", "q": "pop", "st": "ok", "pasta": "https://drive.google.com/drive/folders/1lmsmVpodUPOaIuhUxab1rldtGkkJZU0Q", "tipo": "video", "video": "https://drive.google.com/file/d/1LEQ03prBhmkDw1pQLcvQNIxjGFl1JNnY/preview", "link": "https://drive.google.com/file/d/1LEQ03prBhmkDw1pQLcvQNIxjGFl1JNnY/view", "thumb": "img/D17.jpg"}, {"id": "TK09", "d": "2026-12-16", "canal": "tiktok", "fmt": "TikTok", "t": "Deserto ou armadura: qual combo você leva?", "q": "pop", "st": "ok", "pasta": "https://drive.google.com/drive/folders/12WzLCp7YIX4KuaMI1Rdq0JlwjD2kXkwq", "leg": "Amanhã estreiam os dois filmes do ano 🎬 Deserto ou armadura? A tua sessão, do teu jeito. #ogrosteaks #duna #vingadores #hamburguer #riodejaneiro", "tipo": "video", "video": "https://drive.google.com/file/d/1CxSueA-4TWk7EOKDZjjNwK7KuU81s11v/preview", "link": "https://drive.google.com/file/d/1CxSueA-4TWk7EOKDZjjNwK7KuU81s11v/view", "thumb": "img/TK09.jpg"}, {"id": "D15", "d": "2026-12-17", "canal": "feed", "fmt": "Reels", "t": "Ep.1 · Quem mais pediu esse ano", "q": "exag", "st": "prod", "motivo": "Depende do cliente que mais pediu em 2026 (relatório), da autorização de imagem e da gravação da entrega.", "precisa": "Relatório do cliente + autorização + gravar a entrega"}, {"id": "D16", "d": "2026-12-18", "canal": "feed", "fmt": "Reels", "t": "Ep.10 · Só queria comer quieto", "q": "jadeu", "st": "ok", "pasta": "https://drive.google.com/drive/folders/1KA3WjgPdUKcLarfmY6EZk6_O7Ba6EimU", "leg": "Último dia de trabalho do ano: abraço de quem você nem conhece e áudio de 4 min do chefe 😮‍💨\nAgora você só quer comer quieto.\n\nNão precisa explicar pra ninguém. O Ogro entende 🛋️\n\n#ogrosteaks #jadeuporhoje #fimdeano #hamburguer #riodejaneiro", "tipo": "video", "video": "https://drive.google.com/file/d/14EJtEk-nEzmfHaVYHv8Y-11UL4WsoNP_/preview", "link": "https://drive.google.com/file/d/14EJtEk-nEzmfHaVYHv8Y-11UL4WsoNP_/view", "thumb": "img/D16.jpg"}, {"id": "TK10", "d": "2026-12-18", "canal": "tiktok", "fmt": "TikTok", "t": "A sexta antes do Natal em 60 s, sem corte", "q": "chapa", "st": "prod", "motivo": "Precisa de gravação POV no peito do chapeiro no pico de sexta, sem corte, com o contador real.", "precisa": "Gravar POV do chapeiro no pico de sexta"}, {"id": "D14", "d": "2026-12-19", "canal": "feed", "fmt": "Reels", "t": "Quem fez o seu × Duna · a verdadeira especiaria", "q": "pop", "st": "ok", "pasta": "https://drive.google.com/drive/folders/1KngZ7oweLIyqjL-x68G3yBOPVHzQ1YCt", "tipo": "video", "video": "https://drive.google.com/file/d/1wq_r5-IP-cFe8HrD9pPN-MNmU70oHp9J/preview", "link": "https://drive.google.com/file/d/1wq_r5-IP-cFe8HrD9pPN-MNmU70oHp9J/view", "thumb": "img/D14.jpg"}, {"id": "TK-D14", "d": "2026-12-19", "canal": "tiktok", "fmt": "TikTok", "t": "Duna × a verdadeira especiaria · versão TikTok", "q": "feed", "st": "ok", "pasta": "https://drive.google.com/drive/folders/1goJaHi-8dQdPO_6VwZjS9GmI-Hh69RUu", "leg": "Filme de quase 3 horas pede jantar à altura 🏜️ Texano com o tempero caindo feito areia. #ogrosteaks #duna #texano #hamburguer #riodejaneiro", "tipo": "video", "video": "https://drive.google.com/file/d/13r2VOs7VuXtd7w5jFRJi0x13C3vPnGj7/preview", "link": "https://drive.google.com/file/d/13r2VOs7VuXtd7w5jFRJi0x13C3vPnGj7/view", "thumb": "img/TK-D14.jpg"}, {"id": "D18", "d": "2026-12-20", "canal": "feed", "fmt": "Reels", "t": "Vida de Ogro · Ep.3 · Humor de domingo: preguiça boa", "q": "sims", "st": "prod", "motivo": "Refazer em vídeo animado na vibe do Ep.1 que foi ao ar, com personagem novo.", "precisa": "Créditos no Higgsfield · animação com personagem novo (homem, outra etnia)"}, {"id": "TK-VO3", "d": "2026-12-20", "canal": "tiktok", "fmt": "TikTok", "t": "Vida de Ogro · Ep.3 · Preguiça boa de domingo", "q": "sims", "st": "prod", "motivo": "Refazer em vídeo animado na vibe do Ep.1 que foi ao ar, com personagem novo.", "precisa": "Créditos no Higgsfield · animação com personagem novo (homem, outra etnia)"}, {"id": "TK11", "d": "2026-12-20", "canal": "tiktok", "fmt": "TikTok", "t": "Vaga viral TikTok #1", "q": "viral", "st": "prod", "motivo": "Vaga viral: só sobe no dia em que a trend estourar (radar do Victor + Claude). Não tem roteiro fixo.", "precisa": "Trend do dia (vaga viral)"}, {"id": "D19", "d": "2026-12-21", "canal": "feed", "fmt": "Carrossel", "t": "Os comentários que fizeram o nosso 2026", "q": "resp", "st": "prod", "motivo": "Depende dos comentários reais de 2026 que o Claude busca no Meta Business Suite (1 por mês). Não dá pra inventar comentário.", "precisa": "Seleção dos comentários de 2026 no Meta"}, {"id": "TK12", "d": "2026-12-21", "canal": "tiktok", "fmt": "TikTok", "t": "“Dá pra pedir Ogro pra ceia?”", "q": "resp", "st": "prod", "motivo": "Precisa de um comentário real perguntando da ceia (resposta em vídeo), do Igor montando os Combos pra Dividir gravado e do horário de 24 e 25/12, que ainda não foi definido.", "precisa": "Comentário real + gravar Igor + horário de 24 e 25/12"}, {"id": "D20", "d": "2026-12-22", "canal": "feed", "fmt": "Reels", "t": "Ep.5 · conforme o Notion", "q": "isso", "st": "prod", "motivo": "Isso deu Ogro ep.5 (\"O que ninguém vê quando pede um Ogro\"): no Notion só tem a pauta (status Edição) e no Drive só existem gravações dos eps. 1 a 4. Sem a gravação, o vídeo seria fala inventada.", "precisa": "Gravação do Isso deu Ogro ep.5"}, {"id": "D21", "d": "2026-12-23", "canal": "feed", "fmt": "Reels", "t": "Especial de Natal · A ceia que ninguém quer cozinhar", "q": "jadeu", "st": "ok", "pasta": "https://drive.google.com/drive/folders/1xVAKlXw3V7g09MLMfuj5MsHydlMmjEJ-", "tipo": "video", "video": "https://drive.google.com/file/d/1qIDD9NjFWy6F_wC0m5Lw8qoj2HEozy8F/preview", "link": "https://drive.google.com/file/d/1qIDD9NjFWy6F_wC0m5Lw8qoj2HEozy8F/view", "thumb": "img/D21.jpg"}, {"id": "TK13", "d": "2026-12-23", "canal": "tiktok", "fmt": "TikTok", "t": "POV: você é o prato principal e chegou de moto", "q": "pov", "st": "prod", "motivo": "POV de dentro da sacola: precisa de gravação com câmera na sacola, mesa de Natal e família falando.", "precisa": "Gravar POV na sacola + mesa de Natal"}, {"id": "D22", "d": "2026-12-24", "canal": "feed", "fmt": "Imagem", "t": "Natal do Ogro · só obrigado", "q": "data", "st": "ok", "pasta": "https://drive.google.com/drive/folders/1sF49a0IAQZoIvexi2mjht4zOtiytX-Hh", "leg": "Sem gorro e sem discurso. Só obrigado.\nObrigado por fazer o 2026 do Ogro do tamanho que foi ❤️\n\nFeliz Natal. Hoje e amanhã a chapa funciona em horário especial: [horário] 🔥", "tipo": "galeria", "lams": ["img/lg/D22_1.jpg"], "thumb": "img/D22.jpg", "link": "https://drive.google.com/file/d/1KxuAVReIUFHtHwI2nGdY74gqtPom4Pzd/view"}, {"id": "HP1", "d": "2026-12-24", "canal": "feed", "fmt": "Reels", "t": "Série de bruxos × Feitiço sem firula", "q": "pop", "st": "ok", "pasta": "https://drive.google.com/drive/folders/1TFtRLGnUKnqDdNYS7Pk-3qxGkED7-xFy", "tipo": "video", "video": "https://drive.google.com/file/d/1hm84z7ZaQWOHyOM7QSXMizvNRSkcBZxr/preview", "link": "https://drive.google.com/file/d/1hm84z7ZaQWOHyOM7QSXMizvNRSkcBZxr/view", "thumb": "img/HP1.jpg"}, {"id": "TK14", "d": "2026-12-24", "canal": "tiktok", "fmt": "TikTok", "t": "A única varinha da casa", "q": "pop", "st": "ok", "pasta": "https://drive.google.com/drive/folders/1cXMjekJjSG1FLhdeswCkiIMn6hDxd6Q4", "leg": "A única varinha da casa é a espátula 🪄 Pede antes do episódio: a noite de estreia é tua. #ogrosteaks #harrypotter #maratona #hamburguer #riodejaneiro", "tipo": "video", "video": "https://drive.google.com/file/d/1jtWydLSo3hZ7zTcSWNQj78GIiqBwmyPS/preview", "link": "https://drive.google.com/file/d/1jtWydLSo3hZ7zTcSWNQj78GIiqBwmyPS/view", "thumb": "img/TK14.jpg"}, {"id": "D23", "d": "2026-12-25", "canal": "feed", "fmt": "Reels", "t": "Ep.11 · A dieta começa segunda", "q": "jadeu", "st": "ok", "pasta": "https://drive.google.com/drive/folders/1NJMUz87aeGGWS6AVdTf1w5VTu-enJ-XW", "leg": "Pós-ceia: arroz com passas na geladeira e alguém jurando que a dieta começa segunda 😂\nA segunda pode esperar. A tua janta não precisa da aprovação de ninguém.\n\nCardápio Digital, link na bio 🍔\n\n#ogrosteaks #jadeuporhoje #natal #hamburguer #riodejaneiro", "tipo": "video", "video": "https://drive.google.com/file/d/1hBNuxY-brxLso3ukSQtHhNDoBW807BbK/preview", "link": "https://drive.google.com/file/d/1hBNuxY-brxLso3ukSQtHhNDoBW807BbK/view", "thumb": "img/D23.jpg"}, {"id": "TK-D23", "d": "2026-12-25", "canal": "tiktok", "fmt": "TikTok", "t": "Natal · a dieta começa segunda · versão TikTok", "q": "feed", "st": "ok", "pasta": "https://drive.google.com/drive/folders/1ovfN3lgYWGAH9PiV9LirwO5acap-TWNJ", "leg": "Pós-ceia e alguém jurando que a dieta começa segunda 😂 A segunda pode esperar. #ogrosteaks #natal #posceia #hamburguer #riodejaneiro", "tipo": "video", "video": "https://drive.google.com/file/d/1ufRKVBFA2mRkpOX4iBI-3-ODTqk9Y6dP/preview", "link": "https://drive.google.com/file/d/1ufRKVBFA2mRkpOX4iBI-3-ODTqk9Y6dP/view", "thumb": "img/TK-D23.jpg"}, {"id": "D24", "d": "2026-12-26", "canal": "feed", "fmt": "Reels", "t": "Operação Chega de Uva-Passa", "q": "data", "st": "ok", "pasta": "https://drive.google.com/drive/folders/1fa04VN14Cec23d0u_OJCJc6jMQL3e-OU", "tipo": "video", "video": "https://drive.google.com/file/d/17SYB2dBYac0uANS2kVIocXxE70kjCQMo/preview", "link": "https://drive.google.com/file/d/17SYB2dBYac0uANS2kVIocXxE70kjCQMo/view", "thumb": "img/D24.jpg"}, {"id": "TK-D24", "d": "2026-12-26", "canal": "tiktok", "fmt": "TikTok", "t": "Operação Chega de Uva-Passa · versão TikTok", "q": "feed", "st": "ok", "pasta": "https://drive.google.com/drive/folders/1Nx-GmdrdGPiHxxMW1y6r85rrV3HwwtJw", "leg": "Operação Chega de Uva-Passa: aberta 🍔 Ninguém precisa comer passa por educação. #ogrosteaks #mcmanis #posceia #hamburguer #riodejaneiro", "tipo": "video", "video": "https://drive.google.com/file/d/1DW6mx8AVjST1zyKSYRL5Dhgew7QeZxD9/preview", "link": "https://drive.google.com/file/d/1DW6mx8AVjST1zyKSYRL5Dhgew7QeZxD9/view", "thumb": "img/TK-D24.jpg"}, {"id": "HP2", "d": "2026-12-27", "canal": "feed", "fmt": "Carrossel", "t": "A sua carta chegou de moto (Golden Ticket)", "q": "pop", "st": "prod", "motivo": "Unboxing em fotos do cartão Golden Ticket impresso (I4) e regulamento da Alline. Sem o cartão físico, não tem foto real.", "precisa": "Cartão Golden Ticket impresso"}, {"id": "TK15", "d": "2026-12-27", "canal": "tiktok", "fmt": "TikTok", "t": "Notas para a sobra da ceia vs. um Ogro", "q": "pov", "st": "ok", "pasta": "https://drive.google.com/drive/folders/1QL_vQvqSousN6pCPoIlGjGPBgTBUsYkS", "leg": "Dei nota pras sobras da ceia. Depois pro McManis 😂 Você já sabia o resultado. #ogrosteaks #ranking #natal #mcmanis #hamburguer", "tipo": "video", "video": "https://drive.google.com/file/d/1zs7pfKhEQT7iKkHTiaaWpKOiCL-bcfkn/preview", "link": "https://drive.google.com/file/d/1zs7pfKhEQT7iKkHTiaaWpKOiCL-bcfkn/view", "thumb": "img/TK15.jpg"}, {"id": "D25", "d": "2026-12-28", "canal": "feed", "fmt": "Carrossel", "t": "O Natal de vocês teve Ogro", "q": "resp", "st": "prod", "motivo": "Depende das marcações reais de 24 a 27/12 e da autorização de cada pessoa.", "precisa": "Marcações reais de 24 a 27/12 + autorização"}, {"id": "TK16", "d": "2026-12-28", "canal": "tiktok", "fmt": "TikTok", "t": "O comentário que fez o nosso 2026", "q": "resp", "st": "prod", "motivo": "Depende do comentário mais bonito do ano e da equipe lendo em voz alta na cozinha (reação real).", "precisa": "Comentário do ano + gravar a equipe lendo"}, {"id": "D26", "d": "2026-12-29", "canal": "feed", "fmt": "Reels", "t": "Ep.6 · Uma ideia boa que quase deu errado", "q": "papo", "st": "prod", "motivo": "Papo de Ogro ep.6 precisa de gravação nova do Jimmy e do Igor (e do ok da Bárbara pra data).", "precisa": "Gravar com Jimmy e Igor + ok da Bárbara"}, {"id": "D27", "d": "2026-12-30", "canal": "feed", "fmt": "Reels", "t": "Ep.13 · O último pico do ano (estreia da T2)", "q": "quem", "st": "ok", "pasta": "https://drive.google.com/drive/folders/1NGLx61mGploKiKMiS-7kUpYYzyZSw-bO", "tipo": "video", "video": "https://drive.google.com/file/d/1J8xIWudwg67ow57H2Oxvzm5Rv4IcNyJ9/preview", "link": "https://drive.google.com/file/d/1J8xIWudwg67ow57H2Oxvzm5Rv4IcNyJ9/view", "thumb": "img/D27.jpg"}, {"id": "TK17", "d": "2026-12-30", "canal": "tiktok", "fmt": "TikTok", "t": "Jimmy conta #2 · O pior pedido que já saiu da nossa chapa", "q": "jimmy", "st": "prod", "motivo": "Jimmy conta #2 precisa do Jimmy contando a história real em câmera frontal.", "precisa": "Gravar com Jimmy (câmera frontal)"}, {"id": "D28", "d": "2026-12-31", "canal": "feed", "fmt": "Imagem", "t": "Virada · já deu por 2026", "q": "data", "st": "ok", "pasta": "https://drive.google.com/drive/folders/1PC0yK6dNiqTxCwq84X5NkvLJE3Fr5B3v", "leg": "2026 deu o que tinha que dar 😮‍💨\nVocê segurou o ano inteiro. Se o último jantar do ano for sem louça pra lavar, já valeu.\n\nHoje a chapa funciona até [horário]. Pede pelo Cardápio Digital, link na bio.\nFeliz ano novo, de um ogro pra outro 🥂", "tipo": "galeria", "lams": ["img/lg/D28_1.jpg"], "thumb": "img/D28.jpg", "link": "https://drive.google.com/file/d/10ZMAHER3G_E8imztjnOd1RzjyihP38j7/view"}, {"id": "TK18", "d": "2026-12-31", "canal": "tiktok", "fmt": "TikTok", "t": "O 2026 do Ogro em 15 segundos", "q": "pov", "st": "ok", "pasta": "https://drive.google.com/drive/folders/1MiVGQWcGgx-iobUJi95PJh_CTPfXczXp", "leg": "O 2026 do Ogro em 15 segundos 🎬 Esse ano teve a tua cara. #ogrosteaks #retrospectiva #2026 #hamburguer #riodejaneiro", "tipo": "video", "video": "https://drive.google.com/file/d/1jVTBdMEI9-GTsauEfPhRhMwpKFBVTd99/preview", "link": "https://drive.google.com/file/d/1jVTBdMEI9-GTsauEfPhRhMwpKFBVTd99/view", "thumb": "img/TK18.jpg"}, {"id": "J01", "d": "2027-01-01", "canal": "feed", "fmt": "Reels", "t": "Ep.12 · Hoje eu mereci", "q": "jadeu", "st": "fora"}, {"id": "TK19", "d": "2027-01-01", "canal": "tiktok", "fmt": "TikTok", "t": "Vaga viral TikTok #2 · ano novo", "q": "viral", "st": "fora"}, {"id": "J02", "d": "2027-01-02", "canal": "feed", "fmt": "Reels", "t": "Vida de Ogro · Ep.4 · As metas de 2027, versão boneco", "q": "sims", "st": "fora"}, {"id": "TK-VO4", "d": "2027-01-02", "canal": "tiktok", "fmt": "TikTok", "t": "Vida de Ogro · Ep.4 · Metas de 2027, versão boneco", "q": "sims", "st": "fora"}, {"id": "HP3", "d": "2027-01-03", "canal": "feed", "fmt": "Carrossel", "t": "As Casas do Ogro", "q": "pop", "st": "fora"}, {"id": "TK20", "d": "2027-01-03", "canal": "tiktok", "fmt": "TikTok", "t": "Qual Casa do Ogro é você? (teste em 10 s)", "q": "pop", "st": "fora"}], "quadros": [{"k": "resp", "n": "Ogro responde", "c": "#4ADE80", "dia": "Seg", "h": "12h", "cad": "semanal", "desc": "Mostra que comentário vira conteúdo: quem comenta pode aparecer no próximo."}, {"k": "isso", "n": "Isso deu Ogro", "c": "#F87171", "dia": "Ter", "h": "19h", "cad": "quinzenal", "desc": "Série com começo, meio e fim. A última frase anuncia o próximo episódio. Fixar o mais recente no perfil."}, {"k": "quem", "n": "Quem fez o seu", "c": "#FF5500", "dia": "Qua", "h": "18h30", "cad": "semanal", "desc": "Capa padrão da temporada com o número do episódio. Fecha com “Quarta que vem tem mais chapa.”"}, {"k": "papo", "n": "Papo de Ogro", "c": "#FFB300", "dia": "Qui", "h": "19h", "cad": "quinzenal", "desc": "Fecha pedindo a pergunta do próximo episódio nos comentários."}, {"k": "jadeu", "n": "Já deu por hoje", "c": "#60A5FA", "dia": "Sex", "h": "18h", "cad": "semanal", "desc": "Capa com o número do episódio. A última tela diz “Sexta que vem tem mais.”"}, {"k": "exag", "n": "Fazer o quê, exageramos", "c": "#C084FC", "dia": "mensal", "h": "19h", "cad": "mensal", "desc": "Fecha com “Quem será o próximo?”. O cliente que mais pede pode ser você."}, {"k": "pop", "n": "Cultura pop", "c": "#F472B6", "dia": "Ter/Qui", "h": "18h30", "cad": "quando tem estreia", "desc": "Ação do momento. Quando tem benefício no direct, a mensagem termina com “a próxima missão sai aqui no perfil”."}, {"k": "data", "n": "Data / produto", "c": "#C4A46C", "dia": "livre", "h": "11h30", "cad": "datas do mês", "desc": "Utilidade do dia (horário, guia, novidade): o motivo prático pra acompanhar."}, {"k": "viral", "n": "Vaga viral", "c": "#94A3B8", "dia": "Sáb", "h": "até 20h", "cad": "semanal", "desc": "É o post de alcance. A legenda aponta pra uma série fixa (“toda sexta tem Já deu por hoje”)."}, {"k": "dom", "n": "Domingo do Ogro", "c": "#2DD4BF", "dia": "Dom", "h": "11h", "cad": "semanal (proposta)", "desc": "Quem marca o @ogro.steaks aparece no Mural de domingo."}, {"k": "sims", "n": "Vida de Ogro (The Sims)", "c": "#22C55E", "dia": "Sáb", "h": "18h", "cad": "semanal · desde 27/11", "desc": "Série com número de episódio e a mesma casa do boneco. A última tela pergunta qual cena da vida vira o próximo episódio."}], "tkq": [{"k": "resp", "n": "Ogro responde com vídeo", "c": "#4ADE80"}, {"k": "chapa", "n": "A chapa não para", "c": "#FF5500"}, {"k": "jimmy", "n": "Jimmy conta", "c": "#FFB300"}, {"k": "pop", "n": "Cultura pop", "c": "#F472B6"}, {"k": "coment", "n": "O comentário mais curtido decide", "c": "#C084FC"}, {"k": "pov", "n": "POV / humor", "c": "#60A5FA"}, {"k": "seo", "n": "Busca local", "c": "#C4A46C"}, {"k": "viral", "n": "Vaga viral", "c": "#94A3B8"}, {"k": "sims", "n": "Vida de Ogro (The Sims)", "c": "#22C55E"}, {"k": "feed", "n": "Corte do feed do dia", "c": "#e5e5e5"}], "gerado": "09/12/2026 18:44", "pronto": 28, "total": 50};
+const D = {"itens": [{"id": "D01", "d": "2026-12-01", "canal": "feed", "fmt": "Carrossel", "t": "Os feedbacks mais lindos da Black Friday", "q": "resp", "st": "fora"}, {"id": "SG0", "d": "2026-12-01", "canal": "feed", "fmt": "Reels", "t": "Sexta tem Ogro em São Gonçalo · aviso da inauguração", "q": "data", "st": "fora"}, {"id": "D02", "d": "2026-12-02", "canal": "feed", "fmt": "Reels", "t": "Manifesto “Já deu por 2026”", "q": "data", "st": "fora"}, {"id": "TK01", "d": "2026-12-02", "canal": "tiktok", "fmt": "TikTok", "t": "O primeiro TikTok do Ogro", "q": "chapa", "st": "fora"}, {"id": "D03", "d": "2026-12-03", "canal": "feed", "fmt": "Carrossel", "t": "Sua retrospectiva Ogro 2026", "q": "pop", "st": "fora"}, {"id": "CD1", "d": "2026-12-04", "canal": "feed", "fmt": "Carrossel", "t": "Inauguração do Cardápio Digital · o seu jeito de pedir direto com o Ogro", "q": "data", "st": "fora"}, {"id": "D04", "d": "2026-12-04", "canal": "feed", "fmt": "Reels", "t": "Ep.8 · Eu não vou sair de casa", "q": "jadeu", "st": "fora"}, {"id": "SG1", "d": "2026-12-04", "canal": "feed", "fmt": "Imagem", "t": "É hoje: o Ogro chegou em São Gonçalo (E5)", "q": "data", "st": "fora"}, {"id": "TK02", "d": "2026-12-04", "canal": "tiktok", "fmt": "TikTok", "t": "Abriu hamburgueria delivery em São Gonçalo", "q": "seo", "st": "fora"}, {"id": "D05", "d": "2026-12-05", "canal": "feed", "fmt": "Reels", "t": "Vida de Ogro · Ep.1 · A barra de fome ficou vermelha", "q": "sims", "st": "fora"}, {"id": "TK-VO1", "d": "2026-12-05", "canal": "tiktok", "fmt": "TikTok", "t": "Vida de Ogro · Ep.1 · A barra de fome ficou vermelha", "q": "sims", "st": "fora"}, {"id": "BL1", "d": "2026-12-06", "canal": "feed", "fmt": "Reels", "t": "Mistério do burger novo #2 · O sino tocou de novo", "q": "data", "st": "fora"}, {"id": "TK03", "d": "2026-12-06", "canal": "tiktok", "fmt": "TikTok", "t": "O comentário mais curtido decide #1 · parte 1", "q": "coment", "st": "fora"}, {"id": "D06", "d": "2026-12-07", "canal": "feed", "fmt": "Reels", "t": "Ep.4 · conforme o Notion", "q": "isso", "st": "fora"}, {"id": "TK04", "d": "2026-12-07", "canal": "tiktok", "fmt": "TikTok", "t": "“Isso é hambúrguer de verdade ou só foto?”", "q": "resp", "st": "fora"}, {"id": "TK-BELLS", "d": "2026-12-08", "canal": "tiktok", "fmt": "TikTok", "t": "Jingle Bells na espátula", "q": "chapa", "st": "ok", "pasta": "https://drive.google.com/drive/folders/1eS1FebVr5uWPeDpppVWz0WQhYgAbeShO", "leg": "A chapa ensaiou pro Natal 🔔 O Ogro Bells tá no Cardápio Digital, link na bio. #ogrosteaks #ogrobells #natal #asmr #riodejaneiro", "tipo": "video", "video": "https://drive.google.com/file/d/1p6sWb2Bw2R10NOFih7m_fRlkV-YR4CuI/preview", "link": "https://drive.google.com/file/d/1p6sWb2Bw2R10NOFih7m_fRlkV-YR4CuI/view", "thumb": "img/TK-BELLS.jpg"}, {"id": "D08", "d": "2026-12-09", "canal": "feed", "fmt": "Reels", "t": "Dia do Profissional da Culinária", "q": "data", "st": "ok", "pasta": "https://drive.google.com/drive/folders/1yWDHeFkTZmoyGJcx2FjWkeaIxmEcPKdx", "leg": "Um critica pão colorido sem dó. O outro lembra que gastronomia a gente faz junto. Hoje o obrigado vai pra quem faz o Ogro: Jimmy e Igor 👨‍🍳🔥\nQuem sabe o que é bom reconhece a mão de quem faz.\n\n#ogrosteaks #diadoprofissionaldaculinaria #jimmyogro #hamburguer #riodejaneiro", "tipo": "video", "video": "https://drive.google.com/file/d/1LoW1Lcdjp3DcKj5RRv5XtbfI9IN7kBiY/preview", "link": "https://drive.google.com/file/d/1LoW1Lcdjp3DcKj5RRv5XtbfI9IN7kBiY/view", "thumb": "img/D08_v7.jpg"}, {"id": "SN1", "d": "2026-12-09", "canal": "feed", "fmt": "Reels", "t": "Sonic 4 · Sem pressa na chapa", "q": "pop", "st": "ok", "pub": true, "pasta": "https://drive.google.com/drive/folders/1h6H6b7VYjjK9DpxuYM4mh0smuH9uc7As", "leg": "Saiu o trailer de Sonic 4 e a internet inteira saiu correndo junto 💨\n\nAqui a gente freia. A carne tem o tempo dela na chapa, o queijo derrete no dele e o burger chega aí na tua casa do jeito que tem que ser 🔥\n\nPressa é pra quem corre. Burger de verdade é pra quem sabe 🍔\n\nPede pelo link da bio.\n\n#sonic4 #ogrosteaks #hamburguer #delivery #riodejaneiro", "tipo": "video", "video": "https://drive.google.com/file/d/1uoqLhN3nqABjNulloWADSTxHnpQdpgvI/preview", "link": "https://drive.google.com/file/d/1uoqLhN3nqABjNulloWADSTxHnpQdpgvI/view", "thumb": "img/SN1.jpg"}, {"id": "TK05", "d": "2026-12-09", "canal": "tiktok", "fmt": "TikTok", "t": "Quem faz o seu · Dia do Profissional da Culinária", "q": "chapa", "st": "ok", "pasta": "https://drive.google.com/drive/folders/1HZh2btBC1-mvO7tOPv8BY9cZ-qFfdjS2", "leg": "Um critica pão colorido sem dó. O outro lembra que gastronomia a gente faz junto. Hoje o obrigado vai pra quem faz o Ogro: Jimmy e Igor 👨‍🍳🔥\nQuem sabe o que é bom reconhece a mão de quem faz.\n\n#ogrosteaks #diadoprofissionaldaculinaria #jimmyogro #hamburguer #riodejaneiro", "tipo": "video", "video": "https://drive.google.com/file/d/1dAl9iKk1lSEck3fwMb-EGsAz8-9Z8xkG/preview", "link": "https://drive.google.com/file/d/1dAl9iKk1lSEck3fwMb-EGsAz8-9Z8xkG/view", "thumb": "img/TK05_v7.jpg"}, {"id": "D07", "d": "2026-12-10", "canal": "feed", "fmt": "Carrossel", "t": "Lido na Chapa · comentários de vocês", "q": "resp", "st": "ok", "pasta": "https://drive.google.com/drive/folders/1ZtoxJlMmmfgQ30NRA8DoIqxHRs1v9gTq", "leg": "Lido na Chapa 👀 A gente lê tudo o que vocês escrevem aqui.\nSeparamos 5 comentários de 2026 que fizeram o dia da chapa. Qual é o melhor: 1, 2, 3, 4 ou 5?\n\nO próximo pode ser o seu. Comenta aqui embaixo 🔥\n\n#ogrosteaks #hamburgueria #riodejaneiro #saogoncalo #hamburguer", "tipo": "galeria", "lams": ["img/lg/D07_1.jpg", "img/lg/D07_2.jpg", "img/lg/D07_3.jpg", "img/lg/D07_4.jpg", "img/lg/D07_5.jpg", "img/lg/D07_6.jpg", "img/lg/D07_7.jpg"], "anim": false, "thumb": "img/D07.jpg", "link": "https://drive.google.com/file/d/1JJX3MMxwQtBHJbYIEoGUUNTekN8QnBk5/view"}, {"id": "D09", "d": "2026-12-10", "canal": "feed", "fmt": "Reels", "t": "Ep.5 · A parte mais difícil do delivery", "q": "papo", "st": "prod", "motivo": "Papo de Ogro ep.5 precisa de gravação nova do Jimmy e do Igor falando sobre delivery.", "precisa": "Gravar com Jimmy e Igor"}, {"id": "TGA1", "d": "2026-12-10", "canal": "feed", "fmt": "Carrossel", "t": "Noite de premiação dos games × Os prêmios do sofá", "q": "pop", "st": "ok", "pasta": "https://drive.google.com/drive/folders/11CFBwijOAi-F60zC4_O7mhhDNbbGU2Kp", "leg": "Hoje à noite sai o jogo do ano 🎮 A gente não aguentou esperar e fez a nossa premiação: a do sofá.\nMelhor modo cooperativo, melhor item de cura, melhor chefão. Arrasta e abre os envelopes pra ver quem levou 👉\n\nE o seu jogo do ano, qual foi? Comenta aqui. A gente responde todo mundo 🔓\n\nTeu jogo, teu sofá, teu pedido. De um ogro pra outro.\n\n#ogrosteaks #hamburguer #riodejaneiro", "tipo": "galeria", "lams": ["img/lg/TGA1_1.mp4", "img/lg/TGA1_2.mp4", "img/lg/TGA1_3.mp4", "img/lg/TGA1_4.mp4", "img/lg/TGA1_5.mp4", "img/lg/TGA1_6.mp4", "img/lg/TGA1_7.mp4"], "anim": true, "thumb": "img/TGA1_v4.jpg", "link": "https://drive.google.com/file/d/12WHnGgOjzWxIsq2huwBP7WMWPiTQYAYg/view"}, {"id": "D10", "d": "2026-12-11", "canal": "feed", "fmt": "Reels", "t": "Ep.9 · Grupo do jantar", "q": "jadeu", "st": "ok", "pasta": "https://drive.google.com/drive/folders/1e-tmqGxVdXnuwxRzKUhPuwP7JdfqlrOF", "tipo": "video", "video": "https://drive.google.com/file/d/1Kf8gwXGgGaJ9RyWrP9Tnoc41gk7fS5ON/preview", "link": "https://drive.google.com/file/d/1Kf8gwXGgGaJ9RyWrP9Tnoc41gk7fS5ON/view", "thumb": "img/D10.jpg"}, {"id": "TK06", "d": "2026-12-11", "canal": "tiktok", "fmt": "TikTok", "t": "Jimmy conta #1 · “Isso não vai dar certo”", "q": "jimmy", "st": "prod", "motivo": "Jimmy conta #1 precisa do Jimmy contando a história em câmera frontal.", "precisa": "Gravar com Jimmy (câmera frontal)"}, {"id": "CDD1", "d": "2026-12-12", "canal": "feed", "fmt": "Reels", "t": "Véspera do final de Cidade de Deus × A história do McManis", "q": "pop", "st": "ok", "pasta": "https://drive.google.com/drive/folders/1yXrXveyfLV5vdImvAO2jfv52kknKYAhc", "tipo": "video", "video": "https://drive.google.com/file/d/1hNJRJdI6IB6hAHu3-t7b5T7XAEPSmb5-/preview", "link": "https://drive.google.com/file/d/1hNJRJdI6IB6hAHu3-t7b5T7XAEPSmb5-/view", "thumb": "img/CDD1.jpg"}, {"id": "D11", "d": "2026-12-12", "canal": "feed", "fmt": "Reels", "t": "Vida de Ogro · Ep.2 · Modo construção: o canto do Ogro", "q": "sims", "st": "prod", "motivo": "Refazer em vídeo animado na vibe do Ep.1 que foi ao ar, com personagem novo.", "precisa": "Créditos no Higgsfield · animação com personagem novo (mulher)"}, {"id": "TK-CDD", "d": "2026-12-12", "canal": "tiktok", "fmt": "TikTok", "t": "Cidade de Deus × A história do McManis", "q": "pop", "st": "ok", "pasta": "https://drive.google.com/drive/folders/1HJqBdS8rXjTsKEgawx6k9NLrxV1aZ1AP", "leg": "Amanhã é o final da série mais carioca da TV 🎬 Quem chega com a janta da turma é você. #ogrosteaks #cidadededeus #mcmanis #hamburguer #riodejaneiro", "tipo": "video", "video": "https://drive.google.com/file/d/1GW-owRl8JGQSPSW-d0ShTmmWzVxMX3-f/preview", "link": "https://drive.google.com/file/d/1GW-owRl8JGQSPSW-d0ShTmmWzVxMX3-f/view", "thumb": "img/TK-CDD.jpg"}, {"id": "TK-VO2", "d": "2026-12-12", "canal": "tiktok", "fmt": "TikTok", "t": "Vida de Ogro · Ep.2 · Modo construção", "q": "sims", "st": "prod", "motivo": "Refazer em vídeo animado na vibe do Ep.1 que foi ao ar, com personagem novo.", "precisa": "Créditos no Higgsfield · animação com personagem novo (mulher)"}, {"id": "BL2", "d": "2026-12-13", "canal": "feed", "fmt": "Reels", "t": "A chapa tocou Jingle Bells (com o Ogro Bells no ar)", "q": "data", "st": "ok", "pasta": "https://drive.google.com/drive/folders/1QVJy-7v6WvOTi4HJCnHFoYWzLoS2yoX4", "leg": "A chapa ensaiou pro Natal e tocou Jingle Bells 🔔\nO Ogro Bells tá no Cardápio Digital. Você vai saber se valeu na primeira mordida 🍔\n\n#ogrosteaks #ogrobells #natal #hamburguer #riodejaneiro", "tipo": "video", "video": "https://drive.google.com/file/d/1jExo3q_7wtzVHRYVY4YJEiK3PugMWdJ0/preview", "link": "https://drive.google.com/file/d/1jExo3q_7wtzVHRYVY4YJEiK3PugMWdJ0/view", "thumb": "img/BL2.jpg"}, {"id": "DM2", "d": "2026-12-13", "canal": "feed", "fmt": "Carrossel", "t": "Mural do Ogro #1 · a semana de São Gonçalo", "q": "dom", "st": "prod", "motivo": "Depende das marcações reais da semana de SG e da autorização de cada pessoa no direct (Victor). Se não houver, vira cena de domingo em imagem.", "precisa": "Marcações reais da semana de SG + autorização"}, {"id": "TK07", "d": "2026-12-13", "canal": "tiktok", "fmt": "TikTok", "t": "O comentário mais curtido decide #1 · parte 2", "q": "coment", "st": "prod", "motivo": "Depende do burger vencedor da parte 1 (comentário mais curtido) e da montagem dele gravada sem corte.", "precisa": "Resultado da parte 1 + gravar a montagem"}, {"id": "D12", "d": "2026-12-14", "canal": "feed", "fmt": "Reels", "t": "Ep.12 · Fim da temporada 1", "q": "quem", "st": "ok", "pasta": "https://drive.google.com/drive/folders/1ZUjAxATtP5700cTTOGDBjHfFfm89JPLF", "leg": "Sexta de dezembro, chapa cheia e ninguém parado 🔥\nQuem fez o seu foi essa equipe, enquanto você fechava a semana.\n\nTemporada 2 no fim do mês 🎬\n\n#ogrosteaks #quemfezoseu #bastidores #hamburguer #riodejaneiro", "tipo": "video", "video": "https://drive.google.com/file/d/1Kl_xyr8qFqgxv5BzCf3iRPpKZDRO8cUo/preview", "link": "https://drive.google.com/file/d/1Kl_xyr8qFqgxv5BzCf3iRPpKZDRO8cUo/view", "thumb": "img/D12.jpg"}, {"id": "TK08", "d": "2026-12-14", "canal": "tiktok", "fmt": "TikTok", "t": "Ogro responde · pergunta da semana", "q": "resp", "st": "prod", "motivo": "Depende da pergunta mais curtida da caixinha de segunda e da resposta gravada na chapa.", "precisa": "Pergunta da caixinha + gravar na chapa"}, {"id": "D13", "d": "2026-12-15", "canal": "feed", "fmt": "Reels", "t": "Jimmy responde", "q": "resp", "st": "prod", "motivo": "Jimmy responde precisa de gravação nova do Jimmy lendo e respondendo perguntas reais (Claude busca no Meta, Victor escolhe).", "precisa": "Gravar com Jimmy respondendo perguntas"}, {"id": "D17", "d": "2026-12-16", "canal": "feed", "fmt": "Reels", "t": "Vingadores: Doutor Destino × Seu destino na chapa", "q": "pop", "st": "ok", "pasta": "https://drive.google.com/drive/folders/1lmsmVpodUPOaIuhUxab1rldtGkkJZU0Q", "tipo": "video", "video": "https://drive.google.com/file/d/1LEQ03prBhmkDw1pQLcvQNIxjGFl1JNnY/preview", "link": "https://drive.google.com/file/d/1LEQ03prBhmkDw1pQLcvQNIxjGFl1JNnY/view", "thumb": "img/D17.jpg"}, {"id": "TK09", "d": "2026-12-16", "canal": "tiktok", "fmt": "TikTok", "t": "Deserto ou armadura: qual combo você leva?", "q": "pop", "st": "ok", "pasta": "https://drive.google.com/drive/folders/12WzLCp7YIX4KuaMI1Rdq0JlwjD2kXkwq", "leg": "Amanhã estreiam os dois filmes do ano 🎬 Deserto ou armadura? A tua sessão, do teu jeito. #ogrosteaks #duna #vingadores #hamburguer #riodejaneiro", "tipo": "video", "video": "https://drive.google.com/file/d/1CxSueA-4TWk7EOKDZjjNwK7KuU81s11v/preview", "link": "https://drive.google.com/file/d/1CxSueA-4TWk7EOKDZjjNwK7KuU81s11v/view", "thumb": "img/TK09.jpg"}, {"id": "D15", "d": "2026-12-17", "canal": "feed", "fmt": "Reels", "t": "Ep.1 · Quem mais pediu esse ano", "q": "exag", "st": "prod", "motivo": "Depende do cliente que mais pediu em 2026 (relatório), da autorização de imagem e da gravação da entrega.", "precisa": "Relatório do cliente + autorização + gravar a entrega"}, {"id": "D16", "d": "2026-12-18", "canal": "feed", "fmt": "Reels", "t": "Ep.10 · Só queria comer quieto", "q": "jadeu", "st": "ok", "pasta": "https://drive.google.com/drive/folders/1KA3WjgPdUKcLarfmY6EZk6_O7Ba6EimU", "leg": "Último dia de trabalho do ano: abraço de quem você nem conhece e áudio de 4 min do chefe 😮‍💨\nAgora você só quer comer quieto.\n\nNão precisa explicar pra ninguém. O Ogro entende 🛋️\n\n#ogrosteaks #jadeuporhoje #fimdeano #hamburguer #riodejaneiro", "tipo": "video", "video": "https://drive.google.com/file/d/14EJtEk-nEzmfHaVYHv8Y-11UL4WsoNP_/preview", "link": "https://drive.google.com/file/d/14EJtEk-nEzmfHaVYHv8Y-11UL4WsoNP_/view", "thumb": "img/D16.jpg"}, {"id": "TK10", "d": "2026-12-18", "canal": "tiktok", "fmt": "TikTok", "t": "A sexta antes do Natal em 60 s, sem corte", "q": "chapa", "st": "prod", "motivo": "Precisa de gravação POV no peito do chapeiro no pico de sexta, sem corte, com o contador real.", "precisa": "Gravar POV do chapeiro no pico de sexta"}, {"id": "D14", "d": "2026-12-19", "canal": "feed", "fmt": "Reels", "t": "Quem fez o seu × Duna · a verdadeira especiaria", "q": "pop", "st": "ok", "pasta": "https://drive.google.com/drive/folders/1KngZ7oweLIyqjL-x68G3yBOPVHzQ1YCt", "tipo": "video", "video": "https://drive.google.com/file/d/1wq_r5-IP-cFe8HrD9pPN-MNmU70oHp9J/preview", "link": "https://drive.google.com/file/d/1wq_r5-IP-cFe8HrD9pPN-MNmU70oHp9J/view", "thumb": "img/D14.jpg"}, {"id": "TK-D14", "d": "2026-12-19", "canal": "tiktok", "fmt": "TikTok", "t": "Duna × a verdadeira especiaria · versão TikTok", "q": "feed", "st": "ok", "pasta": "https://drive.google.com/drive/folders/1goJaHi-8dQdPO_6VwZjS9GmI-Hh69RUu", "leg": "Filme de quase 3 horas pede jantar à altura 🏜️ Texano com o tempero caindo feito areia. #ogrosteaks #duna #texano #hamburguer #riodejaneiro", "tipo": "video", "video": "https://drive.google.com/file/d/13r2VOs7VuXtd7w5jFRJi0x13C3vPnGj7/preview", "link": "https://drive.google.com/file/d/13r2VOs7VuXtd7w5jFRJi0x13C3vPnGj7/view", "thumb": "img/TK-D14.jpg"}, {"id": "D18", "d": "2026-12-20", "canal": "feed", "fmt": "Reels", "t": "Vida de Ogro · Ep.3 · Humor de domingo: preguiça boa", "q": "sims", "st": "prod", "motivo": "Refazer em vídeo animado na vibe do Ep.1 que foi ao ar, com personagem novo.", "precisa": "Créditos no Higgsfield · animação com personagem novo (homem, outra etnia)"}, {"id": "TK-VO3", "d": "2026-12-20", "canal": "tiktok", "fmt": "TikTok", "t": "Vida de Ogro · Ep.3 · Preguiça boa de domingo", "q": "sims", "st": "prod", "motivo": "Refazer em vídeo animado na vibe do Ep.1 que foi ao ar, com personagem novo.", "precisa": "Créditos no Higgsfield · animação com personagem novo (homem, outra etnia)"}, {"id": "TK11", "d": "2026-12-20", "canal": "tiktok", "fmt": "TikTok", "t": "Vaga viral TikTok #1", "q": "viral", "st": "prod", "motivo": "Vaga viral: só sobe no dia em que a trend estourar (radar do Victor + Claude). Não tem roteiro fixo.", "precisa": "Trend do dia (vaga viral)"}, {"id": "D19", "d": "2026-12-21", "canal": "feed", "fmt": "Carrossel", "t": "Os comentários que fizeram o nosso 2026", "q": "resp", "st": "prod", "motivo": "Depende dos comentários reais de 2026 que o Claude busca no Meta Business Suite (1 por mês). Não dá pra inventar comentário.", "precisa": "Seleção dos comentários de 2026 no Meta"}, {"id": "TK12", "d": "2026-12-21", "canal": "tiktok", "fmt": "TikTok", "t": "“Dá pra pedir Ogro pra ceia?”", "q": "resp", "st": "prod", "motivo": "Precisa de um comentário real perguntando da ceia (resposta em vídeo), do Igor montando os Combos pra Dividir gravado e do horário de 24 e 25/12, que ainda não foi definido.", "precisa": "Comentário real + gravar Igor + horário de 24 e 25/12"}, {"id": "D20", "d": "2026-12-22", "canal": "feed", "fmt": "Reels", "t": "Ep.5 · conforme o Notion", "q": "isso", "st": "prod", "motivo": "Isso deu Ogro ep.5 (\"O que ninguém vê quando pede um Ogro\"): no Notion só tem a pauta (status Edição) e no Drive só existem gravações dos eps. 1 a 4. Sem a gravação, o vídeo seria fala inventada.", "precisa": "Gravação do Isso deu Ogro ep.5"}, {"id": "D21", "d": "2026-12-23", "canal": "feed", "fmt": "Reels", "t": "Especial de Natal · A ceia que ninguém quer cozinhar", "q": "jadeu", "st": "ok", "pasta": "https://drive.google.com/drive/folders/1xVAKlXw3V7g09MLMfuj5MsHydlMmjEJ-", "tipo": "video", "video": "https://drive.google.com/file/d/1qIDD9NjFWy6F_wC0m5Lw8qoj2HEozy8F/preview", "link": "https://drive.google.com/file/d/1qIDD9NjFWy6F_wC0m5Lw8qoj2HEozy8F/view", "thumb": "img/D21.jpg"}, {"id": "TK13", "d": "2026-12-23", "canal": "tiktok", "fmt": "TikTok", "t": "POV: você é o prato principal e chegou de moto", "q": "pov", "st": "prod", "motivo": "POV de dentro da sacola: precisa de gravação com câmera na sacola, mesa de Natal e família falando.", "precisa": "Gravar POV na sacola + mesa de Natal"}, {"id": "D22", "d": "2026-12-24", "canal": "feed", "fmt": "Imagem", "t": "Natal do Ogro · só obrigado", "q": "data", "st": "ok", "pasta": "https://drive.google.com/drive/folders/1sF49a0IAQZoIvexi2mjht4zOtiytX-Hh", "leg": "Sem gorro e sem discurso. Só obrigado.\nObrigado por fazer o 2026 do Ogro do tamanho que foi ❤️\n\nFeliz Natal. Hoje e amanhã a chapa funciona em horário especial: [horário] 🔥", "tipo": "galeria", "lams": ["img/lg/D22_1.jpg"], "thumb": "img/D22.jpg", "link": "https://drive.google.com/file/d/1KxuAVReIUFHtHwI2nGdY74gqtPom4Pzd/view"}, {"id": "HP1", "d": "2026-12-24", "canal": "feed", "fmt": "Reels", "t": "Série de bruxos × Feitiço sem firula", "q": "pop", "st": "ok", "pasta": "https://drive.google.com/drive/folders/1TFtRLGnUKnqDdNYS7Pk-3qxGkED7-xFy", "tipo": "video", "video": "https://drive.google.com/file/d/1hm84z7ZaQWOHyOM7QSXMizvNRSkcBZxr/preview", "link": "https://drive.google.com/file/d/1hm84z7ZaQWOHyOM7QSXMizvNRSkcBZxr/view", "thumb": "img/HP1.jpg"}, {"id": "TK14", "d": "2026-12-24", "canal": "tiktok", "fmt": "TikTok", "t": "A única varinha da casa", "q": "pop", "st": "ok", "pasta": "https://drive.google.com/drive/folders/1cXMjekJjSG1FLhdeswCkiIMn6hDxd6Q4", "leg": "A única varinha da casa é a espátula 🪄 Pede antes do episódio: a noite de estreia é tua. #ogrosteaks #harrypotter #maratona #hamburguer #riodejaneiro", "tipo": "video", "video": "https://drive.google.com/file/d/1jtWydLSo3hZ7zTcSWNQj78GIiqBwmyPS/preview", "link": "https://drive.google.com/file/d/1jtWydLSo3hZ7zTcSWNQj78GIiqBwmyPS/view", "thumb": "img/TK14.jpg"}, {"id": "D23", "d": "2026-12-25", "canal": "feed", "fmt": "Reels", "t": "Ep.11 · A dieta começa segunda", "q": "jadeu", "st": "ok", "pasta": "https://drive.google.com/drive/folders/1NJMUz87aeGGWS6AVdTf1w5VTu-enJ-XW", "leg": "Pós-ceia: arroz com passas na geladeira e alguém jurando que a dieta começa segunda 😂\nA segunda pode esperar. A tua janta não precisa da aprovação de ninguém.\n\nCardápio Digital, link na bio 🍔\n\n#ogrosteaks #jadeuporhoje #natal #hamburguer #riodejaneiro", "tipo": "video", "video": "https://drive.google.com/file/d/1hBNuxY-brxLso3ukSQtHhNDoBW807BbK/preview", "link": "https://drive.google.com/file/d/1hBNuxY-brxLso3ukSQtHhNDoBW807BbK/view", "thumb": "img/D23.jpg"}, {"id": "TK-D23", "d": "2026-12-25", "canal": "tiktok", "fmt": "TikTok", "t": "Natal · a dieta começa segunda · versão TikTok", "q": "feed", "st": "ok", "pasta": "https://drive.google.com/drive/folders/1ovfN3lgYWGAH9PiV9LirwO5acap-TWNJ", "leg": "Pós-ceia e alguém jurando que a dieta começa segunda 😂 A segunda pode esperar. #ogrosteaks #natal #posceia #hamburguer #riodejaneiro", "tipo": "video", "video": "https://drive.google.com/file/d/1ufRKVBFA2mRkpOX4iBI-3-ODTqk9Y6dP/preview", "link": "https://drive.google.com/file/d/1ufRKVBFA2mRkpOX4iBI-3-ODTqk9Y6dP/view", "thumb": "img/TK-D23.jpg"}, {"id": "D24", "d": "2026-12-26", "canal": "feed", "fmt": "Reels", "t": "Operação Chega de Uva-Passa", "q": "data", "st": "ok", "pasta": "https://drive.google.com/drive/folders/1fa04VN14Cec23d0u_OJCJc6jMQL3e-OU", "tipo": "video", "video": "https://drive.google.com/file/d/17SYB2dBYac0uANS2kVIocXxE70kjCQMo/preview", "link": "https://drive.google.com/file/d/17SYB2dBYac0uANS2kVIocXxE70kjCQMo/view", "thumb": "img/D24.jpg"}, {"id": "TK-D24", "d": "2026-12-26", "canal": "tiktok", "fmt": "TikTok", "t": "Operação Chega de Uva-Passa · versão TikTok", "q": "feed", "st": "ok", "pasta": "https://drive.google.com/drive/folders/1Nx-GmdrdGPiHxxMW1y6r85rrV3HwwtJw", "leg": "Operação Chega de Uva-Passa: aberta 🍔 Ninguém precisa comer passa por educação. #ogrosteaks #mcmanis #posceia #hamburguer #riodejaneiro", "tipo": "video", "video": "https://drive.google.com/file/d/1DW6mx8AVjST1zyKSYRL5Dhgew7QeZxD9/preview", "link": "https://drive.google.com/file/d/1DW6mx8AVjST1zyKSYRL5Dhgew7QeZxD9/view", "thumb": "img/TK-D24.jpg"}, {"id": "HP2", "d": "2026-12-27", "canal": "feed", "fmt": "Carrossel", "t": "A sua carta chegou de moto (Golden Ticket)", "q": "pop", "st": "prod", "motivo": "Unboxing em fotos do cartão Golden Ticket impresso (I4) e regulamento da Alline. Sem o cartão físico, não tem foto real.", "precisa": "Cartão Golden Ticket impresso"}, {"id": "TK15", "d": "2026-12-27", "canal": "tiktok", "fmt": "TikTok", "t": "Notas para a sobra da ceia vs. um Ogro", "q": "pov", "st": "ok", "pasta": "https://drive.google.com/drive/folders/1QL_vQvqSousN6pCPoIlGjGPBgTBUsYkS", "leg": "Dei nota pras sobras da ceia. Depois pro McManis 😂 Você já sabia o resultado. #ogrosteaks #ranking #natal #mcmanis #hamburguer", "tipo": "video", "video": "https://drive.google.com/file/d/1zs7pfKhEQT7iKkHTiaaWpKOiCL-bcfkn/preview", "link": "https://drive.google.com/file/d/1zs7pfKhEQT7iKkHTiaaWpKOiCL-bcfkn/view", "thumb": "img/TK15.jpg"}, {"id": "D25", "d": "2026-12-28", "canal": "feed", "fmt": "Carrossel", "t": "O Natal de vocês teve Ogro", "q": "resp", "st": "prod", "motivo": "Depende das marcações reais de 24 a 27/12 e da autorização de cada pessoa.", "precisa": "Marcações reais de 24 a 27/12 + autorização"}, {"id": "TK16", "d": "2026-12-28", "canal": "tiktok", "fmt": "TikTok", "t": "O comentário que fez o nosso 2026", "q": "resp", "st": "prod", "motivo": "Depende do comentário mais bonito do ano e da equipe lendo em voz alta na cozinha (reação real).", "precisa": "Comentário do ano + gravar a equipe lendo"}, {"id": "D26", "d": "2026-12-29", "canal": "feed", "fmt": "Reels", "t": "Ep.6 · Uma ideia boa que quase deu errado", "q": "papo", "st": "prod", "motivo": "Papo de Ogro ep.6 precisa de gravação nova do Jimmy e do Igor (e do ok da Bárbara pra data).", "precisa": "Gravar com Jimmy e Igor + ok da Bárbara"}, {"id": "D27", "d": "2026-12-30", "canal": "feed", "fmt": "Reels", "t": "Ep.13 · O último pico do ano (estreia da T2)", "q": "quem", "st": "ok", "pasta": "https://drive.google.com/drive/folders/1NGLx61mGploKiKMiS-7kUpYYzyZSw-bO", "tipo": "video", "video": "https://drive.google.com/file/d/1J8xIWudwg67ow57H2Oxvzm5Rv4IcNyJ9/preview", "link": "https://drive.google.com/file/d/1J8xIWudwg67ow57H2Oxvzm5Rv4IcNyJ9/view", "thumb": "img/D27.jpg"}, {"id": "TK17", "d": "2026-12-30", "canal": "tiktok", "fmt": "TikTok", "t": "Jimmy conta #2 · O pior pedido que já saiu da nossa chapa", "q": "jimmy", "st": "prod", "motivo": "Jimmy conta #2 precisa do Jimmy contando a história real em câmera frontal.", "precisa": "Gravar com Jimmy (câmera frontal)"}, {"id": "D28", "d": "2026-12-31", "canal": "feed", "fmt": "Imagem", "t": "Virada · já deu por 2026", "q": "data", "st": "ok", "pasta": "https://drive.google.com/drive/folders/1PC0yK6dNiqTxCwq84X5NkvLJE3Fr5B3v", "leg": "2026 deu o que tinha que dar 😮‍💨\nVocê segurou o ano inteiro. Se o último jantar do ano for sem louça pra lavar, já valeu.\n\nHoje a chapa funciona até [horário]. Pede pelo Cardápio Digital, link na bio.\nFeliz ano novo, de um ogro pra outro 🥂", "tipo": "galeria", "lams": ["img/lg/D28_1.jpg"], "thumb": "img/D28.jpg", "link": "https://drive.google.com/file/d/10ZMAHER3G_E8imztjnOd1RzjyihP38j7/view"}, {"id": "TK18", "d": "2026-12-31", "canal": "tiktok", "fmt": "TikTok", "t": "O 2026 do Ogro em 15 segundos", "q": "pov", "st": "ok", "pasta": "https://drive.google.com/drive/folders/1MiVGQWcGgx-iobUJi95PJh_CTPfXczXp", "leg": "O 2026 do Ogro em 15 segundos 🎬 Esse ano teve a tua cara. #ogrosteaks #retrospectiva #2026 #hamburguer #riodejaneiro", "tipo": "video", "video": "https://drive.google.com/file/d/1jVTBdMEI9-GTsauEfPhRhMwpKFBVTd99/preview", "link": "https://drive.google.com/file/d/1jVTBdMEI9-GTsauEfPhRhMwpKFBVTd99/view", "thumb": "img/TK18.jpg"}, {"id": "J01", "d": "2027-01-01", "canal": "feed", "fmt": "Reels", "t": "Ep.12 · Hoje eu mereci", "q": "jadeu", "st": "fora"}, {"id": "TK19", "d": "2027-01-01", "canal": "tiktok", "fmt": "TikTok", "t": "Vaga viral TikTok #2 · ano novo", "q": "viral", "st": "fora"}, {"id": "J02", "d": "2027-01-02", "canal": "feed", "fmt": "Reels", "t": "Vida de Ogro · Ep.4 · As metas de 2027, versão boneco", "q": "sims", "st": "fora"}, {"id": "TK-VO4", "d": "2027-01-02", "canal": "tiktok", "fmt": "TikTok", "t": "Vida de Ogro · Ep.4 · Metas de 2027, versão boneco", "q": "sims", "st": "fora"}, {"id": "HP3", "d": "2027-01-03", "canal": "feed", "fmt": "Carrossel", "t": "As Casas do Ogro", "q": "pop", "st": "fora"}, {"id": "TK20", "d": "2027-01-03", "canal": "tiktok", "fmt": "TikTok", "t": "Qual Casa do Ogro é você? (teste em 10 s)", "q": "pop", "st": "fora"}], "quadros": [{"k": "resp", "n": "Ogro responde", "c": "#4ADE80", "dia": "Seg", "h": "12h", "cad": "semanal", "desc": "Mostra que comentário vira conteúdo: quem comenta pode aparecer no próximo."}, {"k": "isso", "n": "Isso deu Ogro", "c": "#F87171", "dia": "Ter", "h": "19h", "cad": "quinzenal", "desc": "Série com começo, meio e fim. A última frase anuncia o próximo episódio. Fixar o mais recente no perfil."}, {"k": "quem", "n": "Quem fez o seu", "c": "#FF5500", "dia": "Qua", "h": "18h30", "cad": "semanal", "desc": "Capa padrão da temporada com o número do episódio. Fecha com “Quarta que vem tem mais chapa.”"}, {"k": "papo", "n": "Papo de Ogro", "c": "#FFB300", "dia": "Qui", "h": "19h", "cad": "quinzenal", "desc": "Fecha pedindo a pergunta do próximo episódio nos comentários."}, {"k": "jadeu", "n": "Já deu por hoje", "c": "#60A5FA", "dia": "Sex", "h": "18h", "cad": "semanal", "desc": "Capa com o número do episódio. A última tela diz “Sexta que vem tem mais.”"}, {"k": "exag", "n": "Fazer o quê, exageramos", "c": "#C084FC", "dia": "mensal", "h": "19h", "cad": "mensal", "desc": "Fecha com “Quem será o próximo?”. O cliente que mais pede pode ser você."}, {"k": "pop", "n": "Cultura pop", "c": "#F472B6", "dia": "Ter/Qui", "h": "18h30", "cad": "quando tem estreia", "desc": "Ação do momento. Quando tem benefício no direct, a mensagem termina com “a próxima missão sai aqui no perfil”."}, {"k": "data", "n": "Data / produto", "c": "#C4A46C", "dia": "livre", "h": "11h30", "cad": "datas do mês", "desc": "Utilidade do dia (horário, guia, novidade): o motivo prático pra acompanhar."}, {"k": "viral", "n": "Vaga viral", "c": "#94A3B8", "dia": "Sáb", "h": "até 20h", "cad": "semanal", "desc": "É o post de alcance. A legenda aponta pra uma série fixa (“toda sexta tem Já deu por hoje”)."}, {"k": "dom", "n": "Domingo do Ogro", "c": "#2DD4BF", "dia": "Dom", "h": "11h", "cad": "semanal (proposta)", "desc": "Quem marca o @ogro.steaks aparece no Mural de domingo."}, {"k": "sims", "n": "Vida de Ogro (The Sims)", "c": "#22C55E", "dia": "Sáb", "h": "18h", "cad": "semanal · desde 27/11", "desc": "Série com número de episódio e a mesma casa do boneco. A última tela pergunta qual cena da vida vira o próximo episódio."}], "tkq": [{"k": "resp", "n": "Ogro responde com vídeo", "c": "#4ADE80"}, {"k": "chapa", "n": "A chapa não para", "c": "#FF5500"}, {"k": "jimmy", "n": "Jimmy conta", "c": "#FFB300"}, {"k": "pop", "n": "Cultura pop", "c": "#F472B6"}, {"k": "coment", "n": "O comentário mais curtido decide", "c": "#C084FC"}, {"k": "pov", "n": "POV / humor", "c": "#60A5FA"}, {"k": "seo", "n": "Busca local", "c": "#C4A46C"}, {"k": "viral", "n": "Vaga viral", "c": "#94A3B8"}, {"k": "sims", "n": "Vida de Ogro (The Sims)", "c": "#22C55E"}, {"k": "feed", "n": "Corte do feed do dia", "c": "#e5e5e5"}], "gerado": "09/12/2026 19:15", "pronto": 28, "total": 50};
 const SEM = [
   {n:'Semana 1', f:'08 a 13 de dezembro', a:'2026-12-07', b:'2026-12-13'},
   {n:'Semana 2', f:'14 a 20 de dezembro', a:'2026-12-14', b:'2026-12-20'},
@@ -576,7 +676,7 @@ const HOJE = iso(new Date());
 const $ = s => document.querySelector(s);
 const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const dt = s => new Date(s + 'T12:00:00');
-const IC_PLAY = '<svg viewBox="0 0 24 24" fill="#0a0a0a"><path d="M7 4.5v15l13-7.5z"/></svg>';
+const IC_PLAY = '<svg viewBox="0 0 24 24" fill="#fff"><path d="M7 4.5v15l13-7.5z"/></svg>';
 const IC_REL = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>';
 const lote = D.itens.filter(i => i.st !== 'fora');
 const semDe = d => SEM.findIndex(s => d >= s.a && d <= s.b);
@@ -686,7 +786,7 @@ const links = [...document.querySelectorAll('.topo a')];
 const spy = () => {
   const y = scrollY + $('.topo').offsetHeight + 120;
   let at = null;
-  ['estrategia', 'tickets', 'quadros', 'calendario', 'recado'].forEach(s => { if (document.getElementById(s).offsetTop <= y) at = s; });
+  ['conquistas', 'estrategia', 'tickets', 'quadros', 'calendario', 'recado'].forEach(s => { if (document.getElementById(s).offsetTop <= y) at = s; });
   links.forEach(a => a.classList.toggle('on', a.dataset.s === at));
 };
 addEventListener('scroll', spy, {passive: true}); spy();
@@ -820,6 +920,10 @@ $('#tkqs').innerHTML = D.tkq.map(t => { const n = D.itens.filter(i => i.canal ==
   return `<span><i style="background:${t.c}"></i>${esc(t.n)}${n ? `<b>${n}</b>` : ''}</span>`; }).join('');
 
 /* ---------- recado + envio ---------- */
+/* tema claro/escuro */
+const temaTx = () => { const t = document.documentElement.getAttribute('data-tema'); $('#tema .tx').textContent = t === 'claro' ? 'Escuro' : 'Claro'; document.querySelector('meta[name=theme-color]').content = t === 'claro' ? '#EFEAE4' : '#161413'; };
+$('#tema').onclick = () => { const t = document.documentElement.getAttribute('data-tema') === 'claro' ? 'escuro' : 'claro'; document.documentElement.setAttribute('data-tema', t); try { localStorage.setItem('ogro-tema', t); } catch (e) {} temaTx(); };
+temaTx();
 $('#ideias').value = J.ideias || '';
 $('#ideias').oninput = e => { J.ideias = e.target.value; salvarJ(); };
 function textoResumo() {
