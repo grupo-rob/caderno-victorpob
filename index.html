@@ -247,6 +247,7 @@
         <a href="#natal"       class="nav-link" data-spy>NATAL DE OGRO</a>
         <a href="#dezembro"    class="nav-link" data-spy>DEZEMBRO</a>
         <a href="#pop"         class="nav-link" data-spy>CULTURA POP</a>
+        <a href="#trends"      class="nav-link" data-spy>TRENDS</a>
         <a href="#calendario"  class="nav-link" data-spy>CALENDÁRIO</a>
         <a href="#whatsapp"    class="nav-link" data-spy>WHATSAPP</a>
         <a href="#pitch"       class="nav-link" data-spy>PITCH</a>
@@ -277,6 +278,7 @@
       <a href="#natal"       class="shrink-0">Natal de Ogro</a>
       <a href="#dezembro"    class="shrink-0">Dezembro</a>
       <a href="#pop"         class="shrink-0">Cultura Pop</a>
+      <a href="#trends"      class="shrink-0">Trends</a>
       <a href="#calendario"  class="shrink-0">Calendário</a>
       <a href="#whatsapp"    class="shrink-0">WhatsApp</a>
       <a href="#pitch"       class="shrink-0">Pitch</a>
@@ -3757,6 +3759,56 @@ Arrasta até o 100% e comenta o teu final feliz. O presente chega no teu direct 
   .cal-flt.on[data-k="st"] { background:#E1306C; border-color:#E1306C; color:#fff; }
   .cal-flt.on[data-k="tk"] { background:#25F4EE; border-color:#25F4EE; }
 </style>
+
+<!-- 10/12/2026: trends de engajamento (pesquisa do Victor). Dados em calendario/trends.js, o mesmo arquivo da página de aprovações. -->
+<section id="trends" class="border-t border-[#242424]">
+  <div class="max-w-[1400px] mx-auto px-4 sm:px-6 py-16 sm:py-20">
+    <div class="mb-9">
+      <div class="flex items-center gap-3 mb-3">
+        <span class="font-display text-6xl leading-none" style="-webkit-text-stroke:2px #A78BFA; color:transparent; opacity:.85">06+</span>
+        <span class="text-[.6rem] font-extrabold uppercase tracking-[.2em] text-[#6b6b6b]">Trends · pesquisa de 10/12/2026 · pra decidir o que gravar</span>
+      </div>
+      <h2 class="font-display text-white text-[clamp(2rem,4.6vw,3.4rem)] leading-[0.95] uppercase">
+        Trends que valem <span style="color:#A78BFA">a gravação</span>
+      </h2>
+      <p class="text-[#9a9a9a] text-sm mt-3 max-w-4xl leading-relaxed">
+        Formatos que estão gerando comentário, compartilhamento e salvamento. Cada um tem a <strong class="text-white">referência original</strong> (capa e link), <strong class="text-white">como fica no Ogro</strong> com produto do cardápio, <strong class="text-white">o que muda pelas regras</strong> (só delivery, sem cupom em comentário, nada fora do cardápio, o Jimmy aparece) e a <strong class="text-white">data sugerida</strong>. Entram como vaga viral flutuante: somam ao dia ou tomam o lugar de uma peça que ainda está em produção. O check de cada uma fica na <a href="calendario/#trends" class="text-flame underline font-bold">página de aprovações</a>.
+      </p>
+    </div>
+    <div id="tr-grav" class="flex flex-wrap gap-2 mb-5"></div>
+    <div id="tr-lista" class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-3"></div>
+    <p class="text-[.7rem] text-[#6b6b6b] mt-4">As capas são das referências originais, só pra consulta (toque pra abrir o post). Números lidos no Instagram em 10/12/2026. As fotos do Ogro saem do Cardápio Digital.</p>
+  </div>
+</section>
+<script src="calendario/trends.js"></script>
+<script>
+(function () {
+  const T = window.TRENDS || [], G = window.TRENDS_GRAVACAO || [];
+  const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+  const WD = ['dom','seg','ter','qua','qui','sex','sáb'];
+  const q = s => { if (!s) return 'data a definir'; const x = new Date(s + 'T12:00:00'); return WD[x.getDay()] + ' ' + s.slice(8, 10) + '/' + s.slice(5, 7); };
+  const tag = (t, c) => '<span class="text-[.55rem] font-extrabold uppercase tracking-[.14em] px-2 py-1 rounded border" style="border-color:' + (c || '#3a3a3a') + ';color:' + (c || '#cfcfcf') + '">' + t + '</span>';
+  document.getElementById('tr-grav').innerHTML = G.map(g => '<span class="text-[.78rem] text-[#d4d4d4] rounded-lg border border-dashed px-3 py-2" style="border-color:#A78BFA">🎥 <b style="color:#A78BFA">' + q(g.d) + '</b> · ' + esc(g.t) + '</span>').join('');
+  document.getElementById('tr-lista').innerHTML = T.map(t => {
+    const imgs = t.refs.map(r => r.img
+      ? '<a href="' + r.u + '" target="_blank" rel="noopener" class="relative block rounded-lg overflow-hidden border border-[#2B2B2B]" style="aspect-ratio:4/5"><img src="calendario/' + r.img + '" alt="Referência ' + esc(r.quem) + '" loading="lazy" class="w-full h-full object-cover"><span class="absolute inset-x-0 bottom-0 text-[.58rem] font-extrabold text-white px-1.5 pb-1 pt-4" style="background:linear-gradient(transparent,rgba(0,0,0,.85))">Referência ↗<br>' + esc(r.quem) + '</span></a>'
+      : '<a href="' + r.u + '" target="_blank" rel="noopener" class="flex items-center justify-center text-center rounded-lg border border-[#2B2B2B] bg-[#1b1b1b] text-[.68rem] text-[#8a8a8a] p-2" style="aspect-ratio:4/5">Referência sem capa<br>abrir ↗</a>').join('')
+      + '<a href="cardapio-digital/" target="_blank" rel="noopener" class="relative block rounded-lg overflow-hidden border border-[#5a2a20]" style="aspect-ratio:4/5"><img src="cardapio-digital/img/' + t.prod.img + '" alt="' + esc(t.prod.n) + '" loading="lazy" class="w-full h-full object-cover"><span class="absolute inset-x-0 bottom-0 text-[.58rem] font-extrabold text-white px-1.5 pb-1 pt-4" style="background:linear-gradient(transparent,rgba(120,20,20,.9))">No Ogro<br>' + esc(t.prod.n) + '</span></a>';
+    const refs = t.refs.map(r => '<span class="block"><a href="' + r.u + '" target="_blank" rel="noopener" class="text-flame font-bold underline">' + esc(r.quem) + ' ↗</a> · ' + esc(r.num) + '</span>').join('');
+    const fc = t.forca === 'alta' ? '#4ADE80' : t.forca === 'baixa' ? '#FFB300' : '';
+    return '<article class="card p-4 sm:p-5 flex flex-col gap-3" style="border-left:3px solid #A78BFA">'
+      + '<div class="flex items-baseline gap-2 flex-wrap"><span class="font-display text-lg leading-none px-2 py-0.5 rounded" style="background:#A78BFA;color:#0D0D0D">' + t.id + '</span><h3 class="font-display text-2xl text-white leading-none">' + esc(t.ogro) + '</h3><span class="text-[.7rem] text-[#6b6b6b]">trend: ' + esc(t.n) + '</span></div>'
+      + '<div class="flex flex-wrap gap-1.5">' + tag(esc(t.fmt)) + tag('Posta: ' + q(t.d)) + tag(t.grava ? 'Grava: ' + q(t.grava) : 'Sem gravação') + tag('Referência: ' + esc(t.forca), fc) + (t.top ? tag('Gravar primeiro', '#A78BFA') : '') + (t.decidir ? tag('Precisa decisão', '#FFB300') : '') + (t.bonus ? tag('Bônus') : '') + '</div>'
+      + '<div class="grid grid-cols-3 sm:grid-cols-4 gap-1.5">' + imgs + '</div>'
+      + '<div class="text-[.72rem] text-[#8a8a8a] leading-snug">' + refs + '</div>'
+      + '<p class="text-[.8rem] text-[#9d9d9d] leading-relaxed"><b class="text-[#d4d4d4]">O que é:</b> ' + esc(t.o) + '</p>'
+      + '<p class="text-[.8rem] text-[#d4d4d4] leading-relaxed"><b class="text-white">Como fica no Ogro:</b> ' + esc(t.ad) + '</p>'
+      + '<p class="text-[.78rem] leading-relaxed rounded-r-lg px-3 py-2" style="background:#2a2217;color:#efdcb6;border-left:3px solid #C4A46C"><b style="color:#C4A46C">O que muda pelas regras:</b> ' + esc(t.aj) + '</p>'
+      + '<p class="text-[.74rem] text-[#8a8a8a]"><b class="text-[#cfcfcf]">Quem aparece:</b> ' + esc(t.quem) + '</p>'
+      + '</article>';
+  }).join('');
+})();
+</script>
 
 <section id="calendario" class="border-t border-[#242424] bg-[#0A0A0A]">
   <div class="max-w-[1400px] mx-auto px-4 sm:px-6 py-16 sm:py-20">
