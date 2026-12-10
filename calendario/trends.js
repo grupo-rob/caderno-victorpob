@@ -3,7 +3,8 @@
    Caminhos de imagem relativos a calendario/ (o caderno prefixa "calendario/").
    Números das referências: lidos no Instagram em 10/12/2026. */
 window.TRENDS_GRAVACAO = [
-  {d: '2026-12-15', t: 'Gravação de trends com o Jimmy e o Igor (T1, T2, T5 e fotos das camadas do T8)'},
+  {d: '2026-12-15', t: 'Gravação de trends com o Jimmy e o Igor (T1, T2, T5, T11, T12 e fotos das camadas do T8)'},
+  {d: '2026-12-18', t: 'Gravar o T10 no fechamento da sexta (Jimmy e o motoboy da última entrega)'},
   {d: '2026-12-26', t: 'Gravar o T6 num pedido real (Surpreenda-me)'}
 ];
 window.TRENDS = [
@@ -72,5 +73,38 @@ window.TRENDS = [
     o: 'Cada lâmina põe um ingrediente com o comando “desliza pra pôr a maionese”, “o queijo”, “o bacon”. A pessoa interage até o fim.',
     ad: 'Capa com o Jimmy. Depois, uma camada por lâmina do Ogro GPT: pão, maionese de alho confitado, carne, cheddar, bacon, alface, tomate, cebola caramelizada, pão. Última lâmina: o burger fechado e “O seu, você monta no Cardápio Digital”.',
     aj: 'As fotos das camadas saem na gravação de 15/12 (tem as camadas do Monte seu hambúrguer no Cardápio Digital como plano B). A referência tem pouco engajamento, mas carrossel é o formato que o Instagram mais reapresenta.',
-    quem: 'Jimmy na capa', prod: {n: 'Ogro GPT em camadas', img: 'm-bacon.webp'}}
+    quem: 'Jimmy na capa', prod: {n: 'Ogro GPT em camadas', img: 'm-bacon.webp'}},
+
+  /* 2ª leva, 10/12 à tarde (links do Victor). Descartado: cozinha flambando (@nomad_eatery, 37 mil curtidas): o Ogro não flamba nada, seria cena inventada. */
+  {id: 'T9', n: 'Humorista no ônibus de São Gonçalo', ogro: 'O Ogro no ônibus de SG', fmt: 'Reels em collab', canal: 'feed',
+    d: null, grava: null, forca: 'alta', decidir: true,
+    refs: [{u: 'https://www.instagram.com/reel/DfI78FITc-C/', img: 'img/trend/T9.jpg', quem: '@cesinhadoxicrete × @satolosburgers', num: '93 mil curtidas · 1.782 comentários'}],
+    o: 'Um humorista de São Gonçalo grava uma cena dentro do ônibus, em collab com uma hamburgueria (post nos dois perfis). É a maior referência das duas levas e é da cidade da unidade nova.',
+    ad: 'Collab com um criador de São Gonçalo: a cena acontece no ônibus ou no ponto, termina com a sacola do Ogro chegando em casa e sai nos dois perfis. Aproveita a inauguração de SG (04/12).',
+    aj: 'Precisa de decisão: escolher o criador, cachê ou permuta, roteiro aprovado pela Bárbara e autorização de imagem de quem aparece. O Ogro é só delivery, então o burger aparece chegando, não vendido no ônibus. O Jimmy entra no fim, recebendo ou mandando a sacola. Não consegui ouvir o áudio da referência: vale assistir com som antes de decidir.',
+    quem: 'Criador de SG + Jimmy no fim', prod: {n: 'McManis (carro-chefe)', img: 'mcmanis.webp'}},
+
+  {id: 'T10', n: 'Alimentar o motoboy', ogro: 'Quem trouxe o seu', fmt: 'Reels', canal: 'feed',
+    d: '2026-12-21', grava: '2026-12-18', forca: 'sem dado',
+    refs: [{u: 'https://www.threads.com/@ray266979/post/DguoteQpRtk', img: '', quem: 'Threads (@ray266979)', num: 'cliente pagou a refeição do motoboy · números não aparecem sem login'}],
+    o: 'Post sobre um cliente que reconheceu o trabalho do motoboy e pagou uma refeição pra ele. Gera comentário emocionado e compartilhamento.',
+    ad: 'O gesto vem do Ogro, não do cliente: no fechamento da sexta, o Jimmy monta um burger pro motoboy da última entrega e entrega na mão. Vira um episódio especial do Quem fez o seu: “quem trouxe o seu”. Conversa com a Rodada do Ogro em SG (porteiros, frentistas e entregadores).',
+    aj: 'Só com gesto real e autorização do motoboy pra aparecer. Sem tom de caridade e sem pedir like pela boa ação. Não incentivar o cliente a “testar” o entregador. Sem cupom.',
+    quem: 'Jimmy e um motoboy (com autorização)', prod: {n: 'McManis', img: 'c-mcmanis.webp'}},
+
+  {id: 'T11', n: 'Pausa para o anúncio', ogro: 'Pausa pro Ogro', fmt: 'Reels + TikTok', canal: 'feed',
+    d: '2026-12-26', grava: '2026-12-15', forca: 'sem dado',
+    refs: [{u: 'https://www.instagram.com/reel/DgBQb7AKVGL/', img: 'img/trend/T11.jpg', quem: '@parktrintaeoito', num: 'números não aparecem'}],
+    o: 'O vídeo “para tudo” com uma contagem regressiva e um close de comida escorrendo: “pausa obrigatória pra admirar esta montanha de bacon e cheddar”.',
+    ad: 'Texto “Pausa pro Ogro” e contagem 3, 2, 1 sobre o Ogro Festival Burger (bacon e cheddar inglês) abrindo na tábua, cheddar escorrendo e o Jimmy dando a primeira mordida. Sábado pós-Natal, dia de venda.',
+    aj: 'A referência é batata com cheddar e bacon, que não existe no cardápio: no Ogro o close é de um burger que existe. A Coca aparece só se for a lata do combo.',
+    quem: 'Jimmy (mordida)', prod: {n: 'Ogro Festival Burger', img: 'festival.webp'}},
+
+  {id: 'T12', n: 'ASMR de fone', ogro: 'A playlist do Ogro', fmt: 'TikTok', canal: 'tiktok',
+    d: '2026-12-18', grava: '2026-12-15', forca: 'baixa',
+    refs: [{u: 'https://www.instagram.com/reel/DfPi92VMgxK/', img: 'img/trend/T12.jpg', quem: '@pravdabeer', num: '634 curtidas · 1 comentário (referência fraca)'}],
+    o: 'Alguém de fone com o microfone encostado no burger: “quando o burger soa melhor que a sua playlist”.',
+    ad: 'O Jimmy de fone, com o microfone encostado no X Bacon e na chapa: estalo do bacon, a carne selando, a mordida. Encaixa no quadro A chapa não para do TikTok, sem episódio novo.',
+    aj: 'Formato barato, mas a referência é fraca: vale como TikTok, não como post de feed. Som real gravado na hora, sem efeito de banco.',
+    quem: 'Jimmy', prod: {n: 'X Bacon', img: 'xbacon.webp'}}
 ];
