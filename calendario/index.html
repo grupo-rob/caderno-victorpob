@@ -371,6 +371,20 @@ footer{border-top:1px solid var(--bd);color:var(--t3);font-size:.76rem;padding:1
 .trsem a{font-size:.8rem;font-weight:700;color:var(--t2);background:var(--s1);border:1px solid var(--bd);border-radius:9px;padding:5px 9px;text-decoration:none}
 .trsem a:hover{border-color:var(--trc)}
 .minhas{display:flex;gap:14px;flex-wrap:wrap;color:var(--mu);font-size:.85rem;margin:4px 0 10px}.minhas b{color:var(--t1)}
+.qglos{display:flex;flex-wrap:wrap;gap:8px;margin:-8px 0 16px}
+.qglos span{font-size:.76rem;color:var(--mu);background:var(--s1);border:1px solid var(--bd);border-radius:9px;padding:5px 9px}.qglos b{color:var(--t1);margin-right:4px}
+.qbl{display:flex;flex-direction:column;gap:7px}
+.qbl p{margin:0;font-size:.86rem;color:var(--t2);line-height:1.45}
+.qbl .o{font-size:.92rem;color:var(--t1);font-weight:600}
+.qbl .lb{display:block;font-size:.6rem;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--c);margin-bottom:1px}
+.qbl .vc{background:var(--s2);border-radius:9px;padding:7px 10px}
+.qbl .obs{font-size:.8rem;color:var(--ktx);background:var(--kbg);border-left:3px solid var(--cheddar);border-radius:0 8px 8px 0;padding:6px 10px}
+.tkqs.tkqs{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:10px}
+.tkq{background:var(--s1);border:1px solid var(--bd);border-left:4px solid var(--c);border-radius:12px;padding:10px 12px}
+.tkq .h{display:flex;align-items:center;gap:7px;font-weight:800;font-size:.9rem;color:var(--t1)}
+.tkq .h i{width:9px;height:9px;border-radius:50%;background:var(--c)}
+.tkq .h b{margin-left:auto;font-size:.7rem;color:var(--mu);font-weight:700}
+.tkq p{margin:5px 0 0;font-size:.82rem;color:var(--t2);line-height:1.4}
 .qds{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:12px}
 .qf{background:var(--s1);border:1px solid var(--bd);border-left:4px solid var(--c);border-radius:16px;padding:14px 16px;display:flex;flex-direction:column;gap:8px;transition:.2s}
 .qf.ok{background:var(--okbg);border-color:var(--okbd);border-left-color:var(--c)}.qf.no{background:var(--kbg);border-color:var(--kbd);border-left-color:var(--c)}
@@ -648,10 +662,12 @@ body{transition:background-color .25s,color .25s}
 
 <section class="sec" id="quadros">
   <div class="cab"><span class="num">4</span><h2 class="bb">Quadros fixos do canal</h2></div>
-  <p class="lead">As séries que se repetem toda semana no feed, com dia e horário. Diga quais ficam e o que mudaria em cada uma. Toque num episódio pra ver a peça.</p>
+  <p class="lead">Quadro é uma série que volta sempre no mesmo dia e horário, como um programa de TV. Assim o seguidor sabe quando tem mais e volta pro perfil. Cada cartão explica o que é o quadro, por que ele existe, um exemplo deste mês e o que precisa de você. No fim, diga se ele fica. Toque num episódio pra ver a peça.</p>
+  <div class="qglos"><span><b>Reels</b> vídeo vertical do Instagram</span><span><b>Carrossel</b> post com várias fotos pra arrastar pro lado</span><span><b>Semanal / quinzenal</b> toda semana / semana sim, semana não</span><span><b>Episódio</b> cada post da série, com número</span></div>
   <div class="minhas" id="qres"></div>
   <div class="qds" id="qds"></div>
   <div class="sub2"><h3>Séries do TikTok</h3></div>
+  <p class="nota" style="margin:-4px 0 12px">No TikTok as séries são mais curtas e mais soltas. O número mostra quantos vídeos de cada uma estão no calendário de dezembro.</p>
   <div class="tkqs" id="tkqs"></div>
 </section>
 
@@ -932,6 +948,77 @@ lote.forEach(i => pintarPeca(i.id));
 contarPecas();
 
 /* ---------- quadros fixos ---------- */
+/* 10/12 (Victor): contexto de cada quadro em linguagem simples, pro Jimmy entender */
+const QX = {
+  resp: {o: 'O Ogro pega um comentário ou uma pergunta real de cliente e responde em vídeo ou em carrossel.',
+    pq: 'Quem comenta vê que o Ogro lê de verdade e ganha motivo pra comentar de novo. E cada comentário faz o Instagram mostrar o post pra mais gente.',
+    ex: '10/12 “Lido na Chapa”, com comentários de vocês. 15/12 “Jimmy responde”: 3 perguntas reais, uma por tela, e você responde em até 7 segundos cada.',
+    vc: 'Responder do seu jeito, sem roteiro decorado. Uma gravação com 8 perguntas rende vários episódios.',
+    fe: '“A próxima pergunta pode ser a sua.”'},
+  isso: {o: 'Série sobre a história e os bastidores do Ogro, contada em episódios com começo, meio e fim. Os roteiros são da Bárbara e já estão no Notion.',
+    pq: 'Quem vê um episódio quer ver o próximo. É o quadro que transforma a marca numa história que as pessoas acompanham.',
+    ex: '22/12 Ep.5: “Escolher o simples também é decisão.”',
+    vc: 'Nada novo pra gravar em dezembro: o episódio sai como está no Notion. Só aprovar.',
+    fe: 'A última frase anuncia o próximo episódio. O mais recente fica fixado no topo do perfil.'},
+  quem: {o: 'A equipe na chapa em ação, com close, câmera lenta e o som da chapa, sem narração. Mostra quem faz o burger que chega na casa do cliente.',
+    pq: 'No delivery o cliente nunca vê a cozinha. Esse quadro mostra as pessoas e o cuidado por trás do pedido.',
+    ex: '14/12 Ep.12, fim da temporada 1: a sexta mais cheia de dezembro vista da chapa. 30/12 Ep.13 abre a temporada 2.',
+    vc: 'Deixar a gente filmar a chapa num dia cheio. Ninguém precisa falar.',
+    fe: '“Quarta que vem tem mais chapa.”'},
+  papo: {o: 'Você e o Igor sentados, conversando sobre o negócio, com um tema por episódio. A conversa inteira vai pro YouTube e o melhor trecho (20 a 25 segundos) vai pro Instagram.',
+    pq: 'Mostra quem está por trás do Ogro e como vocês pensam. Gera confiança e atrai quem gosta de ver gente empreendendo.',
+    ex: 'Ep.5, “A parte mais difícil do delivery”: o Igor fala da técnica (montagem, embalagem que segura o calor) e você fala do cliente esperando do outro lado. 29/12 Ep.6: “Uma ideia boa que quase deu errado.”',
+    vc: 'Gravar sentado com o Igor (um plano aberto e dois closes). É conversa, não texto decorado.',
+    fe: 'Pede nos comentários a pergunta do próximo episódio.'},
+  jadeu: {o: 'Esquete de humor sobre o cansaço do dia a dia: grupo de WhatsApp, trabalho, dieta. No fim, o Ogro aparece como a recompensa de quem “já deu por hoje”.',
+    pq: 'É o quadro do “sou eu”: as pessoas se reconhecem e mandam pro amigo. Sai na sexta, o dia em que mais se pede delivery.',
+    ex: '11/12 Ep.9, “Grupo do jantar”: 14 pessoas que não decidem nada até alguém mandar o link do Cardápio Digital no grupo. 23/12 Especial de Natal: “A ceia que ninguém quer cozinhar”.',
+    vc: 'Só aprovar: quem atua é o elenco do quadro.',
+    fe: '“Sexta que vem tem mais.”'},
+  exag: {o: 'O Ogro surpreende um cliente de verdade. Por exemplo: quem mais pediu no ano recebe o pedido montado com um bilhete escrito à mão.',
+    pq: 'É reconhecimento real. Quem assiste pensa “o próximo pode ser eu”, e o cliente premiado vira fã.',
+    ex: '17/12 Ep.1, “Quem mais pediu esse ano”: o Igor vê no relatório quem mais pediu (só o primeiro nome na tela), vocês combinam a entrega e filmam a reação na porta.',
+    vc: 'Montar o pedido ou escrever o bilhete. O cliente precisa autorizar o uso da imagem antes.',
+    fe: 'O cliente diz “Fazer o quê, exageramos” e o vídeo pergunta: “Quem será o próximo?”'},
+  pop: {o: 'Posts que aproveitam o filme, a série ou o jogo do momento. Saem na véspera da estreia, sem usar nome, logo ou música que não são nossos.',
+    pq: 'Na véspera todo mundo está falando do assunto. É o post que mais chega em quem ainda não segue o Ogro.',
+    ex: '16/12 Vingadores (“Seu destino na chapa”), 19/12 Duna (“a verdadeira especiaria”), 24/12 série de bruxos (“Feitiço sem firula”).',
+    vc: 'Aprovar a ideia. A maioria sai de material que já temos.',
+    fe: 'Quando tem ação com benefício, a mensagem no direct avisa que a próxima ação sai no perfil.'},
+  data: {o: 'As datas e novidades do Ogro: inauguração, burger novo, Natal, Virada, horário especial.',
+    pq: 'É a informação prática que faz valer a pena seguir: o que tem de novo e quando dá pra pedir.',
+    ex: '13/12 a chapa tocando Jingle Bells com o Ogro Bells no ar. 24/12 Natal do Ogro. 26/12 Operação Chega de Uva-Passa. 31/12 Virada.',
+    vc: 'Aprovar e confirmar os horários especiais de fim de ano antes de sair.',
+    fe: ''},
+  viral: {o: 'Espaço reservado pra trend da semana. Em novembro não dá pra saber o que vai bombar em dezembro, então a vaga fica aberta e sobe no dia em que a trend estourar.',
+    pq: 'Trend do momento leva o Ogro pra quem ainda não conhece.',
+    ex: '20/12 Vaga viral do TikTok: a proposta é o Sim ou Não do Ogro (T2). As ideias da seção 5, Trends pra gravar, entram aqui.',
+    vc: 'Escolher, na seção Trends, quais valem gravar.',
+    fe: 'A legenda chama pra uma série fixa (ex.: “toda sexta tem Já deu por hoje”), pra quem chegou pela trend ficar.'},
+  dom: {o: 'O Mural do Ogro: um carrossel com as fotos e marcações que os clientes fizeram do Ogro durante a semana.',
+    pq: 'Cliente gosta de aparecer no perfil da marca. Pra aparecer, ele marca o Ogro, e cada marcação é propaganda espontânea.',
+    ex: '13/12 Mural #1, “a semana de São Gonçalo”, com as marcações da inauguração.',
+    vc: 'Nada pra gravar. Só usamos foto com autorização de quem postou.',
+    fe: '“Pra aparecer aqui, marca o @ogro.steaks. Todo domingo tem Mural.”',
+    obs: 'Ainda é proposta: precisa do ok da Bárbara.'},
+  sims: {o: 'Série animada no estilo de jogo de simulação de vida: um boneco com barra de fome e de humor que resolve o dia pedindo Ogro. O personagem muda a cada episódio.',
+    pq: 'Sábado é dia de venda. A série garante um episódio pronto com antecedência, sem depender de gravação.',
+    ex: '05/12 Ep.1, “A barra de fome ficou vermelha”. 12/12 Ep.2, “Modo construção”. 20/12 Ep.3, “Preguiça boa de domingo”.',
+    vc: 'Nada pra gravar. Só aprovar o episódio.',
+    fe: 'Pergunta qual cena da vida vira o próximo episódio.'}
+};
+const TKX = {
+  resp: 'Responde em vídeo uma pergunta que chegou nos comentários. Ex.: “Isso é hambúrguer de verdade ou só foto?”',
+  chapa: 'Imagem e som da chapa, sem fala. Ex.: Jingle Bells tocado na espátula.',
+  jimmy: 'Você conta pra câmera uma história real do Ogro, e o Igor completa com o detalhe técnico. Ex.: #1 “Isso não vai dar certo” (11/12).',
+  pop: 'A versão TikTok dos posts de estreia de filme, série e jogo.',
+  coment: 'Em duas partes: a parte 1 faz uma pergunta e o comentário mais curtido decide o que acontece na parte 2.',
+  pov: 'Vídeo em primeira pessoa, com humor. Ex.: “POV: você é o prato principal e chegou de moto”.',
+  seo: 'Feito pra aparecer quando alguém busca no TikTok algo como “hamburgueria delivery em São Gonçalo”.',
+  viral: 'A trend da semana, igual à vaga do feed.',
+  sims: 'A mesma série animada do feed, no formato do TikTok.',
+  feed: 'O Reels do feed do dia, adaptado pro TikTok.'
+};
 const ORD = {Seg: 1, Ter: 2, 'Ter/Qui': 2.5, Qua: 3, Qui: 4, Sex: 5, 'Sáb': 6, Dom: 7};
 const qds = [...D.quadros].sort((a, b) => (ORD[a.dia] || 9) - (ORD[b.dia] || 9));
 const ddmm = s => s.slice(8, 10) + '/' + s.slice(5, 7);
@@ -940,7 +1027,12 @@ $('#qds').innerHTML = qds.map(q => {
   const a = J.quadros[q.k] || {};
   return `<article class="qf ${a.v || ''}" data-k="${q.k}" style="--c:${q.c}">
     <div class="qt"><h4>${esc(q.n)}</h4><span class="qq">${esc(q.dia)} · ${esc(q.h)}</span><span class="qc">${esc(q.cad)}</span></div>
-    ${q.desc ? `<p>${esc(q.desc)}</p>` : ''}
+    ${QX[q.k] ? `<div class="qbl"><p class="o">${esc(QX[q.k].o)}</p>
+      <p><span class="lb">Por que existe</span>${esc(QX[q.k].pq)}</p>
+      <p><span class="lb">Exemplo deste mês</span>${esc(QX[q.k].ex)}</p>
+      <p class="vc"><span class="lb">O que precisa de você</span>${esc(QX[q.k].vc)}</p>
+      ${QX[q.k].fe ? `<p><span class="lb">Como cada episódio termina</span>${esc(QX[q.k].fe)}</p>` : ''}
+      ${QX[q.k].obs ? `<p class="obs">${esc(QX[q.k].obs)}</p>` : ''}</div>` : (q.desc ? `<p>${esc(q.desc)}</p>` : '')}
     <div class="eps">${eps.length ? eps.map(i => `<button class="ep ${i.st === 'ok' ? 'st-ok' : ''}" data-id="${esc(i.id)}" title="${esc(i.id + ' · ' + i.t)}"><em></em>${ddmm(i.d)} · ${esc(i.t)}</button>`).join('') : '<span class="vaz">Sem episódio no calendário de dezembro.</span>'}</div>
     <div class="avb"><button data-v="ok" class="${a.v === 'ok' ? 'on' : ''}">✓ Manter</button><button data-v="no" class="${a.v === 'no' ? 'on' : ''}">✕ Tirar ou mudar</button></div>
     <textarea placeholder="Ideia pra este quadro (opcional)">${esc(a.n || '')}</textarea>
@@ -965,7 +1057,7 @@ function contarQuadros() {
 }
 contarQuadros();
 $('#tkqs').innerHTML = D.tkq.map(t => { const n = D.itens.filter(i => i.canal === 'tiktok' && i.q === t.k && i.d <= '2026-12-31').length;
-  return `<span><i style="background:${t.c}"></i>${esc(t.n)}${n ? `<b>${n}</b>` : ''}</span>`; }).join('');
+  return `<div class="tkq" style="--c:${t.c}"><div class="h"><i></i>${esc(t.n)}${n ? `<b>${n} em dez</b>` : ''}</div>${TKX[t.k] ? `<p>${esc(TKX[t.k])}</p>` : ''}</div>`; }).join('');
 
 /* ---------- trends pra gravar (10/12) ---------- */
 (function () {
