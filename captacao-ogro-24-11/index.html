@@ -1,211 +1,89 @@
-<!DOCTYPE html>
+<!-- caderno-trancado v1 -->
+<!doctype html>
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="cache-control" content="no-cache">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Captação Ogro 24/11</title>
-<meta name="description" content="Direcionamentos da Ogro para a captação de ter 24/11: Black Friday do P.C.Q, mistério do burger novo, funil de São Gonçalo e Cardápio Digital.">
+<meta name="robots" content="noindex, nofollow">
+<title>Caderno · Acesso restrito</title>
 <style>
-  :root{
-    --bg:#0f1115; --surface:#171a21; --surface2:#1e222b; --line:#2a2f3a;
-    --txt:#e8eaed; --txt2:#9aa3b2; --txt3:#6b7483;
-    --ogro:#c0392b; --black:#e5484d; --bells:#e0b040; --sg:#F87018; --cd:#7c8cff; --ok:#3ecf8e; --hot:#ff6b6b;
-  }
-  @media (prefers-color-scheme: light){
-    :root{ --bg:#f4f6fa; --surface:#fff; --surface2:#f0f3f8; --line:#e2e7f0;
-      --txt:#1a1d24; --txt2:#5a6474; --txt3:#8b94a5; --ogro:#8B1A1A; --black:#b42318; --bells:#9a7200; --sg:#c45200; --cd:#4a5ad8; --ok:#14935a; --hot:#d63b3b; }
-  }
-  *{box-sizing:border-box}
-  body{margin:0;background:var(--bg);color:var(--txt);font:16px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;-webkit-font-smoothing:antialiased;padding-bottom:48px}
-  .wrap{max-width:900px;margin:0 auto;padding:0 16px}
-  header{background:linear-gradient(135deg,#1b1f2b,#3a1620);border-bottom:1px solid var(--line);padding:26px 0 22px;margin-bottom:20px}
-  header h1{margin:0;font-size:26px;color:#fff;letter-spacing:-.4px}
-  header .sub{color:#c9bfc6;font-size:14px;margin-top:4px}
-  nav{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
-  nav a{font-size:13px;color:#fff;text-decoration:none;border:1px solid rgba(255,255,255,.25);border-radius:8px;padding:5px 10px}
-  section{margin-bottom:30px}
-  h2{font-size:20px;margin:0 0 6px}
-  h3{font-size:16px;margin:16px 0 6px}
-  .nota{font-size:13px;color:var(--txt3);margin:0 0 12px}
-  .card{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin-bottom:12px}
-  .card.ogro{border-left:4px solid var(--ogro)} .card.black{border-left:4px solid var(--black)} .card.bells{border-left:4px solid var(--bells)}
-  .card.sg{border-left:4px solid var(--sg)} .card.cd{border-left:4px solid var(--cd)}
-  .alerta{background:color-mix(in srgb,var(--hot) 10%,var(--surface));border-color:color-mix(in srgb,var(--hot) 35%,var(--line))}
-  .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
-  .grid2{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
-  @media (max-width:760px){.grid,.grid2{grid-template-columns:1fr}}
-  ul,ol{margin:6px 0;padding-left:20px} li{margin-bottom:5px}
-  .take{display:flex;gap:10px;align-items:flex-start;padding:8px 0;border-bottom:1px solid var(--line)}
-  .take:last-child{border-bottom:none}
-  .take input{width:18px;height:18px;margin-top:3px;accent-color:var(--ok);flex:none}
-  .take .t{font-weight:600}
-  .take .n{font-size:13px;color:var(--txt2)}
-  .tag{display:inline-block;font-size:11px;font-weight:700;border-radius:6px;padding:2px 7px;margin-right:4px;background:var(--surface2);color:var(--txt2);border:1px solid var(--line)}
-  .tag.v{color:var(--cd)} .tag.f{color:var(--ok)} .tag.s{color:var(--bells)}
-  .pri{display:inline-block;font-size:11px;font-weight:800;border-radius:6px;padding:2px 7px;background:var(--black);color:#fff;margin-left:6px;vertical-align:2px}
-  table{width:100%;border-collapse:collapse;font-size:14px}
-  td,th{padding:8px 6px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
-  th{font-size:12px;color:var(--txt2);text-transform:uppercase;letter-spacing:.4px}
-  .scroll{overflow-x:auto}
-  a{color:var(--cd)}
-  footer{font-size:12px;color:var(--txt3);text-align:center}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%}
+body{background:#161210;color:#F3E9D2;font:400 1rem/1.5 system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;display:grid;place-items:center}
+.box{width:min(360px,100% - 3rem);display:grid;gap:1.2rem;justify-items:center;text-align:center}
+.ey{font:600 .7rem/1 ui-monospace,Consolas,monospace;letter-spacing:.18em;text-transform:uppercase;color:#B9A98C}
+h1{font:800 2rem/1.1 system-ui,sans-serif;letter-spacing:-.01em}
+h1 span{background:#C8102E;color:#F3E9D2;padding:0 .35em}
+p{color:#B9A98C}
+form{width:100%;display:grid;gap:.7rem;margin-top:.3rem}
+input{width:100%;padding:1rem;background:#0E0B0A;border:1px solid #3A302A;border-radius:8px;color:#F3E9D2;font:inherit;text-align:center;letter-spacing:.1em;outline:none}
+input:focus{border-color:#F3E9D2}
+button{padding:1rem;border:0;border-radius:8px;background:#C8102E;color:#F3E9D2;font:700 1rem system-ui,sans-serif;cursor:pointer}
+button:disabled{opacity:.6;cursor:wait}
+.err{min-height:1.3rem;font-size:.88rem;color:#F08A7A}
+.sh{animation:sh .4s}
+@keyframes sh{25%{transform:translateX(-8px)}75%{transform:translateX(8px)}}
 </style>
 </head>
 <body>
-<header><div class="wrap">
-  <h1>🍔 Captação Ogro · ter 24/11</h1>
-  <div class="sub">Direcionamentos da Ogro para a captação de Natal · Black Friday do P.C.Q, burger mistério, São Gonçalo e Cardápio Digital · Victor direciona</div>
-  <nav><a href="#ordem">Ordem do dia</a><a href="#levar">O que levar</a><a href="#regras">Regras da Ogro</a><a href="#takes">Lista de takes</a><a href="#depois">Depois da captação</a></nav>
-</div></header>
-<main class="wrap">
-
-<section>
-  <div class="card alerta">
-    <b>🔔 Burger novo é segredo até 09/12.</b> Ele pode ser gravado amanhã, mas nada dele sai antes do lançamento: nem em story de bastidor, nem no status, nem em foto no grupo. Nos teasers (bloco 3) o burger <b>nunca aparece</b>: só o abafador de inox, o sino e a chapa. As trends de lançamento da <a href="https://dev-seven7.github.io/captacao-natal-24-11/#trends" target="_blank" rel="noopener">página da Manu</a> (O1 a O9) são gravadas amanhã e só sobem a partir de 09/12.
-  </div>
-  <div class="card">
-    <b>Página complementar.</b> Estilo de foto, cenografia de Natal na pós e takes O1 a O9 do lançamento seguem a <a href="https://dev-seven7.github.io/captacao-natal-24-11/" target="_blank" rel="noopener">página da captação de Natal</a>. Aqui estão os direcionamentos que a Ogro precisa a mais. Roteiros completos, legendas e textos de tela no <a href="https://dev-seven7.github.io/caderno-victorpob/#black-aquec" target="_blank" rel="noopener">caderno da Ogro</a>.
-  </div>
-</section>
-
-<section id="ordem">
-  <h2>⏱️ Ordem do dia · por prioridade</h2>
-  <p class="nota">O que vai ao ar primeiro é gravado primeiro. O Reels da Black de amanhã precisa estar editado até as 17h.</p>
-  <div class="grid2">
-    <div class="card black"><b>1 · Black Friday · P.C.Q por R$ 1,00</b><span class="pri">URGENTE</span>
-      <ul><li>Reels "A fita crepe" vai ao ar <b>amanhã, 18h30</b></li><li>Reels "O carimbo chegou" qui 26/11</li><li>Mix "O carimbo" de sex 27/11 (6 stories + Reels)</li><li>Foto do P.C.Q pro cardápio próprio e o banner</li></ul>
-      <div class="nota" style="margin:6px 0 0">Takes B1 a B20 · bancada fria primeiro, depois a chapa</div></div>
-    <div class="card bells"><b>2 · Burger novo · teasers do mistério</b>
-      <ul><li>"Ouviu isso? 🔔" seg 30/11</li><li>"O sino tocou de novo" dom 06/12</li><li>"Jingle Bells na espátula" ter 08/12 (Reels + TikTok)</li><li>Trends de lançamento O1 a O9 (página da Manu), só a partir de 09/12</li></ul>
-      <div class="nota" style="margin:6px 0 0">Takes S1 a S5 · burger escondido</div></div>
-    <div class="card sg"><b>3 · Funil de São Gonçalo · 04/12</b>
-      <ul><li>Fala real do Jimmy ou do Igor pro F5 "De um ogro pra outro"</li><li>Foto do Jimmy com o McManis (T8)</li><li>McManis + sacola pro "presente na LP" (M10 e F8)</li></ul>
-      <div class="nota" style="margin:6px 0 0">Takes G1 a G4 · só se o Jimmy ou o Igor estiverem</div></div>
-    <div class="card cd"><b>4 · Cardápio Digital · 04/12</b>
-      <ul><li>Carrossel de inauguração (CD1)</li><li>Combos especiais só do Cardápio Digital</li><li>Brinde de quem pede por lá</li></ul>
-      <div class="nota" style="margin:6px 0 0">Takes C1 a C3 · dependem dos combos e do brinde definidos</div></div>
-  </div>
-  <div class="card">
-    <b>🧭 Sequência no set pra não perder tempo</b>
-    <ol>
-      <li><b>Bancada fria</b> (antes de ligar a chapa): fita crepe, caixa, carimbo, moedas, fotos do P.C.Q. Takes B1 a B11.</li>
-      <li><b>Chapa quente · P.C.Q:</b> montagem, fila de embrulhos carimbados, mordida. Takes B12 a B20.</li>
-      <li><b>Chapa quente · mistério:</b> abafador, sino, espátula. Takes S1 a S5. Depois, as trends O1 a O9 da Manu.</li>
-      <li><b>Falas e fotos:</b> Jimmy ou Igor (G1 a G4), combos e brinde (C1 a C3).</li>
-    </ol>
-  </div>
-</section>
-
-<section id="levar">
-  <h2>🎒 O que levar · confirmar até hoje à noite</h2>
-  <div class="grid">
-    <div class="card black"><b>Black</b><ul><li>Carimbo de borracha vermelho "R$ 1,00" (papelaria)</li><li>Rolo de fita crepe + caneta preta grossa</li><li>Etiqueta de preço em branco</li><li>Papel kraft pra embrulhar o P.C.Q (uns 8 embrulhos)</li><li>Caixa de papelão pequena escrita "ABRIR SÓ NA SEXTA"</li><li>Punhado de moedas</li><li>Uma gaveta que tranque (ou caixa com cadeado)</li></ul></div>
-    <div class="card bells"><b>Mistério</b><ul><li>Abafador de inox</li><li>2 espátulas</li><li>Sininhos dourados de Natal</li><li>Sacola kraft do Ogro</li><li>Gelo seco ou vapor real da chapa (nada de fumaça falsa)</li></ul></div>
-    <div class="card ogro"><b>Produto (com a Clarissa)</b><ul><li>P.C.Q igual à foto oficial: pão brioche, blend de 180 g, american cheese, maionese de alho confitado (uns 8)</li><li>McManis (2)</li><li>Batata palito e nuggets</li><li>Burger novo pronto pra foto, se a receita já estiver fechada</li><li>Combos do Cardápio Digital, se já definidos</li><li>Sacolas e embalagens do Ogro</li></ul></div>
-  </div>
-  <div class="card alerta"><b>Sem carimbo de borracha:</b> o carimbo entra como animação na edição, por cima do kraft real. Mesmo assim, grave a mão fazendo o gesto (B9, B13, B14) e o som de um carimbo qualquer na bancada.</div>
-</section>
-
-<section id="regras">
-  <h2>📏 Regras da Ogro no set</h2>
-  <div class="card ogro">
-    <ul>
-      <li><b>Nome na tela = burger na imagem.</b> P.C.Q é pão, carne e queijo, igual à foto oficial de nov/26 (pão brioche). Nada de burger fora do cardápio.</li>
-      <li><b>Som real em tudo:</b> carimbo, fita crepe, papel kraft, chapa, sino e espátula, com microfone perto e sem música no set. O som do carimbo vira a batida da trilha.</li>
-      <li><b>Logo só na pós.</b> A IA mexe só no cenário: comida e logo são sempre reais.</li>
-      <li><b>Área segura:</b> nada importante nos 250 px de cima nem nos 350 px de baixo (9:16). Grave com sobra pra recortar em 4:5.</li>
-      <li><b>Preço não aparece antes de sexta.</b> No Instagram, o "R$ 1,00" só aparece em 27/11, às 12h. Nos takes de aquecimento o número nunca entra no quadro.</li>
-      <li><b>Pessoas:</b> o Igor (ou quem estiver na chapa) aparece nos Reels da Black. Gravar só quem topar aparecer.</li>
-      <li><b>Copy:</b> é sempre "o Ogro". Sem "!", "corre" ou "imperdível". Todo fechamento termina com o cliente como sujeito (skill topo da pirâmide).</li>
-    </ul>
-  </div>
-</section>
-
-<section id="takes">
-  <h2>🎞️ Lista de takes</h2>
-  <p class="nota">Marque no celular durante a captação (fica salvo neste navegador). Por padrão: vídeo vertical 9:16, em 4K se der, e foto com sobra pra recortar em 4:5.</p>
-
-  <h3>🖤 Black Friday · aquecimento (ter 24 a qui 26/11)</h3>
-  <div class="card black" id="black1"></div>
-  <h3>🖤 Black Friday · dia D (sex 27/11)</h3>
-  <div class="card black" id="black2"></div>
-  <h3>🔔 Burger novo · teasers do mistério (o burger não aparece)</h3>
-  <div class="card bells" id="bells"></div>
-  <h3>📍 Funil de São Gonçalo</h3>
-  <div class="card sg" id="sg"></div>
-  <h3>📲 Cardápio Digital</h3>
-  <div class="card cd" id="cd"></div>
-</section>
-
-<section id="depois">
-  <h2>📅 Depois da captação</h2>
-  <div class="card scroll"><table>
-    <tr><th>Quando</th><th>O quê</th><th>Quem</th></tr>
-    <tr><td><b>ter 24/11 · até 17h</b></td><td>Reels "A fita crepe" editado (B1 a B3 + montagem) e aprovado. Se não der, ele vai pra quarta e os stories de terça e quarta se juntam.</td><td>Otávio · Victor aprova</td></tr>
-    <tr><td>ter 24/11 · 18h30</td><td>Reels "A fita crepe" no ar + stories 12h e 20h</td><td>Luiza</td></tr>
-    <tr><td>ter 24/11 (noite)</td><td>Subir o bruto no Drive da Ogro, separado em 4 pastas: Black, Mistério, SG e Cardápio Digital</td><td>Otávio</td></tr>
-    <tr><td>qua 25/11</td><td>Reels "O carimbo chegou" editado · stories da quarta (B4 e quiz) no ar</td><td>Otávio · Luiza</td></tr>
-    <tr><td>qui 26/11</td><td>Reels "O carimbo chegou" no ar às 18h30 · Reels "O carimbo" do dia 27 pra aprovar com a Manu</td><td>Luiza · Otávio</td></tr>
-    <tr><td>sex 27/11</td><td>Black no ar: mix "O carimbo" (6 stories + Reels na abertura)</td><td>Luiza</td></tr>
-    <tr><td>seg 30/11</td><td>"Ouviu isso? 🔔" (S1 + S3) no feed e no TikTok</td><td>Otávio · Luiza</td></tr>
-    <tr><td>até 03/12</td><td>F5 "De um ogro pra outro" editado · fotos do CD1, M10 e F8 tratadas</td><td>Otávio · Julia</td></tr>
-    <tr><td>06/12 e 08/12</td><td>"O sino tocou de novo" e "Jingle Bells na espátula"</td><td>Otávio · Luiza</td></tr>
-    <tr><td>09/12</td><td>Lançamento do burger novo: as trends O1 a O9 começam a subir</td><td>Luiza · Victor</td></tr>
-  </table></div>
-  <div class="card"><b>A confirmar com a Manu:</b> a página da captação de Natal fala em lançamento dos produtos até 01/12. No caderno da Ogro, o burger novo é lançado em 09/12 (Dia do Profissional da Culinária), com os teasers de 30/11, 06/12 e 08/12 antes. Até isso ser fechado, vale a regra do segredo até 09/12.</div>
-</section>
-<footer>Direcionamentos da Ogro montados pelo Victor · complementa a página da captação de Natal da Manu · dúvida da Ogro, chama o Victor</footer>
-</main>
+<div class="box">
+  <p class="ey">Ogro Steaks × Victorpob</p>
+  <h1>Acesso <span>restrito</span></h1>
+  <p>Caderno interno. Digite a senha para entrar.</p>
+  <form id="f" autocomplete="off">
+    <input id="pw" type="password" inputmode="text" placeholder="Senha" aria-label="Senha" autofocus required>
+    <button id="go" type="submit">Entrar</button>
+    <p class="err" id="err" role="alert"></p>
+  </form>
+</div>
 <script>
-const T={
- black1:[
-  ["B1","Etiqueta de preço tampada com fita crepe escrita “SEXTA”, em close na bancada de inox, ao lado do P.C.Q","vídeo+som","Reels “A fita crepe” (ter 24/11) · abertura · grave o som do rolo de fita esticando"],
-  ["B2","Dedo descolando a ponta da fita até aparecer só “R$” (o número nunca entra no quadro)","vídeo","Reels “A fita crepe” · 3 tomadas"],
-  ["B3","A mão do Igor (ou de quem estiver na chapa) cola a fita de volta com um tapinha, olha pra câmera e balança a cabeça","vídeo","Reels “A fita crepe” · fecho"],
-  ["B4","Segunda tira de fita por cima da primeira, escrita “AINDA NÃO”, com o P.C.Q no kraft ao lado","foto+vídeo","Story de qua 25/11, 12h"],
-  ["B5","P.C.Q em close no kraft, sem preço à vista","foto","Story de ter 24/11, 12h (“Quanto você pagaria nesse aqui?”)"],
-  ["B6","Hero do P.C.Q aberto: 45°, fundo preto, foco no queijo","foto","Cardápio próprio + banner da Black (plano da Manu) + quiz de qua 25/11 · duas versões, limpa e com espaço pro texto"],
-  ["B7","Caixa de papelão escrita “ABRIR SÓ NA SEXTA” caindo na bancada, com som seco","vídeo+som","Reels “O carimbo chegou” (qui 26/11) · abertura"],
-  ["B8","Alguém abre a caixa mesmo assim e tira o carimbo vermelho, girando na mão (close)","vídeo","Reels “O carimbo chegou”"],
-  ["B9","O Igor bate o carimbo num pedaço de kraft e a câmera sobe pro rosto dele no exato momento (o número não aparece)","vídeo+som","Reels “O carimbo chegou” · microfone perto do carimbo"],
-  ["B10","O carimbo passando de mão em mão (chapa, embalagem, balcão) até alguém guardar na gaveta e trancar","vídeo","Reels “O carimbo chegou” · 3 pessoas · gravar no tempo de uma batida"],
-  ["B11","P.C.Q no kraft ao lado de um punhado de moedas na bancada (sem valor escrito)","foto","Story de qui 26/11, 12h (“menos que o troco do seu bolso”)"],
-  ["B12","Takes de montagem do P.C.Q: carne selando, american cheese derretendo, pão brioche fechando","vídeo","Reels “A fita crepe” e Reels do dia 27 · se faltar tempo, usar a pasta “vídeos - montagem burgers” do Drive"],
- ],
- black2:[
-  ["B13","Carimbo parado no ar, a 2 cm do kraft do P.C.Q embrulhado. Corta antes de carimbar","vídeo","Story S1 de sex 27/11, 10h"],
-  ["B14","O carimbo desce com som seco e levanta devagar: “R$ 1,00” em vermelho no kraft. Segura 2 s","vídeo+som","Story S2 de 27/11, 12h (revelação) + abertura do Reels do dia · gravar 3 vezes"],
-  ["B15","Fila de P.C.Qs embrulhados no kraft, com o carimbo batendo em cada um (4 batidas, 4 carimbos)","vídeo+som","Reels “O carimbo” do dia 27"],
-  ["B16","Uma mão pega o embrulho carimbado, abre o kraft e dá a primeira mordida (som real do papel)","vídeo+som","Reels do dia 27 · fecho"],
-  ["B17","Prateleira com os embrulhos já carimbados + a chapa ligando. O chapeiro olha pra câmera e bate o carimbo uma vez","vídeo","Story S3 de 27/11, 15h · bastidor"],
-  ["B18","Tela dividida: batata palito de um lado, nuggets do outro, com o P.C.Q carimbado no meio","foto","Story S5 de 27/11 (“o resto é do seu jeito”)"],
-  ["B19","O carimbo de volta na gaveta, a chapa sendo limpa e a sacola kraft vazia dobrada","foto+vídeo","Story S6 de 27/11 (fim da noite)"],
-  ["B20","Som isolado: carimbo batendo 5 vezes, fita crepe esticando e descolando, papel kraft abrindo","som","Trilha dos 3 Reels · sem ninguém falando"],
- ],
- bells:[
-  ["S1","Abafador de inox fechado em cima de alguma coisa na chapa, com vapor saindo pelas bordas. Tela quase preta, só a luz da chapa","vídeo+som","“Ouviu isso? 🔔” (30/11) e “O sino tocou de novo” (06/12) · o burger nunca aparece"],
-  ["S2","A mão do chapeiro chega perto do abafador e desiste","vídeo","“O sino tocou de novo” (06/12) · texto “AINDA NÃO.” na pós"],
-  ["S3","Sacola kraft do Ogro com um sininho dourado na alça. O sino balança e toca (som real, perto do microfone)","vídeo+som","06/12 + stories “Chuta o nome” (30/11, 06/12 e 08/12)"],
-  ["S4","Dois chapeiros tocando o ritmo de Jingle Bells batendo a espátula na chapa e no abafador, em plano fechado. O ritmo acelera e para seco","vídeo+som","“Jingle Bells na espátula” (08/12, Reels + TikTok) · ensaiar 2 vezes antes de gravar"],
-  ["S5","Depois do silêncio, o abafador treme (alguém mexe por baixo, fora do quadro)","vídeo","Fecho do 08/12 · texto “AMANHÃ ELE SAI.” na pós"],
- ],
- sg:[
-  ["G1","Jimmy ou Igor, olhando pra câmera: “De um ogro pra outro: usa o cupom OGROSG e ganha 20% no seu pedido em São Gonçalo.”","vídeo+som","F5 · voz real, 3 tomadas, luz lateral quente · com a fala real, o criativo não precisa de voz clonada"],
-  ["G2","Jimmy segurando o McManis em primeiro plano","foto","T8 “O favorito do Jimmy” · fundo limpo pra Julia aplicar o concreto"],
-  ["G3","McManis + sacola do Ogro lado a lado na bancada","foto","M10 e F8 (o presente da LP) · com e sem espaço pro texto"],
-  ["G4","2 ou 3 cortes curtos de produto (McManis saindo da chapa, sacola fechando) pra cobrir a fala do G1","vídeo","F5 · cobertura"],
- ],
- cd:[
-  ["C1","Celular em close com o Cardápio Digital aberto na tela, ao lado de uma sacola do Ogro","foto+vídeo","Capa do carrossel CD1 (04/12) · usar a versão do cardápio que estiver no ar"],
-  ["C2","Cada combo especial do Cardápio Digital em foto (burger + batata + bebida)","foto","Lâmina 2 do CD1 · selo “SÓ NO CARDÁPIO DIGITAL” entra na pós · depende dos combos definidos (Victor + Igor)"],
-  ["C3","Sacola do Ogro com o brinde em destaque","foto","Lâmina 3 do CD1 · depende do brinde definido"],
- ]};
-const K='cap-ogro-2411'; let st={}; try{st=JSON.parse(localStorage.getItem(K)||'{}')}catch(e){}
-const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-const cls=x=>x==='foto'?'f':(x==='som'?'s':'v');
-for(const k in T){document.getElementById(k).innerHTML=T[k].map(([id,t,tipo,n])=>`<label class="take"><input type="checkbox" data-k="${id}"${st[id]?' checked':''}><div><div class="t">${id} · ${esc(t)}</div><div class="n">${tipo.split('+').map(x=>`<span class="tag ${cls(x)}">${x}</span>`).join('')}${esc(n)}</div></div></label>`).join('')}
-document.querySelectorAll('.take input').forEach(cb=>cb.addEventListener('change',()=>{st[cb.dataset.k]=cb.checked;try{localStorage.setItem(K,JSON.stringify(st))}catch(e){}}));
+const SALT='zucEmwiG4NXD7q5g4jUaGQ==', ITER=310000, PAYLOAD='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', MK='CADERNO-TRANCADO1:', SK='caderno-k';
+const b64=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
+const $=id=>document.getElementById(id);
+async function keyFrom(pw){
+  const base=await crypto.subtle.importKey('raw',new TextEncoder().encode(pw),'PBKDF2',false,['deriveKey']);
+  return crypto.subtle.deriveKey({name:'PBKDF2',salt:b64(SALT),iterations:ITER,hash:'SHA-256'},base,{name:'AES-GCM',length:256},true,['decrypt']);
+}
+const dec=async(key,buf)=>new Uint8Array(await crypto.subtle.decrypt({name:'AES-GCM',iv:buf.slice(0,12)},key,buf.slice(12)));
+const txt=async(key,b)=>new TextDecoder().decode(await dec(key,b64(b)));
+async function open(key){
+  let html=await txt(key,PAYLOAD);
+  // dados (.json/.js) do próprio site também vão cifrados: abre na hora do fetch
+  const of=window.fetch.bind(window);
+  window.fetch=async(...a)=>{
+    const r=await of(...a);
+    try{const u=new URL(typeof a[0]==='string'?a[0]:a[0].url,location.href);
+      if(u.origin===location.origin&&/\.(json|js)$/i.test(u.pathname)){
+        const t=await r.clone().text();
+        if(t.startsWith(MK))return new Response(await txt(key,t.slice(MK.length).trim()),{status:r.status,statusText:r.statusText,headers:r.headers});
+      }}catch(e){}
+    return r;
+  };
+  // <script src> local cifrado: baixa, abre e põe inline (mesma ordem)
+  const tags=[...html.matchAll(/<script([^>]*?)\ssrc="([^"]+)"([^>]*)><\/script>/gi)].filter(m=>!/^(https?:)?\/\//i.test(m[2]));
+  for(const m of tags){
+    try{const t=await (await of(m[2])).text();
+      if(t.startsWith(MK)){const js=(await txt(key,t.slice(MK.length).trim())).replace(/<\/script/gi,'<\\/script');
+        html=html.replace(m[0],()=>'<script'+m[1]+m[3]+'>'+js+'</script>');}}catch(e){}
+  }
+  document.open();document.write(html);document.close();
+  if(location.hash)addEventListener('load',()=>{const el=document.getElementById(decodeURIComponent(location.hash.slice(1)));if(el)el.scrollIntoView()});
+}
+(async()=>{const k=sessionStorage.getItem(SK);if(!k)return;
+  try{const key=await crypto.subtle.importKey('raw',b64(k),'AES-GCM',false,['decrypt']);await dec(key,b64(PAYLOAD));await open(key)}
+  catch(e){sessionStorage.removeItem(SK)}})();
+$('f').addEventListener('submit',async e=>{
+  e.preventDefault();$('go').disabled=true;$('go').textContent='Abrindo…';$('err').textContent='';
+  let key;
+  try{key=await keyFrom($('pw').value);await dec(key,b64(PAYLOAD));}
+  catch(err){
+    $('err').textContent='Senha incorreta';$('f').classList.remove('sh');void $('f').offsetWidth;$('f').classList.add('sh');
+    $('go').disabled=false;$('go').textContent='Entrar';$('pw').select();return;
+  }
+  const raw=new Uint8Array(await crypto.subtle.exportKey('raw',key));
+  sessionStorage.setItem(SK,btoa(String.fromCharCode(...raw)));
+  await open(key);
+});
 </script>
 </body>
 </html>

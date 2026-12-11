@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Caderno · Acesso restrito</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%}
+body{background:#161210;color:#F3E9D2;font:400 1rem/1.5 system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;display:grid;place-items:center}
+.box{width:min(360px,100% - 3rem);display:grid;gap:1.2rem;justify-items:center;text-align:center}
+.ey{font:600 .7rem/1 ui-monospace,Consolas,monospace;letter-spacing:.18em;text-transform:uppercase;color:#B9A98C}
+h1{font:800 2rem/1.1 system-ui,sans-serif;letter-spacing:-.01em}
+h1 span{background:#C8102E;color:#F3E9D2;padding:0 .35em}
+p{color:#B9A98C}
+form{width:100%;display:grid;gap:.7rem;margin-top:.3rem}
+input{width:100%;padding:1rem;background:#0E0B0A;border:1px solid #3A302A;border-radius:8px;color:#F3E9D2;font:inherit;text-align:center;letter-spacing:.1em;outline:none}
+input:focus{border-color:#F3E9D2}
+button{padding:1rem;border:0;border-radius:8px;background:#C8102E;color:#F3E9D2;font:700 1rem system-ui,sans-serif;cursor:pointer}
+button:disabled{opacity:.6;cursor:wait}
+.err{min-height:1.3rem;font-size:.88rem;color:#F08A7A}
+.sh{animation:sh .4s}
+@keyframes sh{25%{transform:translateX(-8px)}75%{transform:translateX(8px)}}
+</style>
+</head>
+<body>
+<div class="box">
+  <p class="ey">Ogro Steaks × Victorpob</p>
+  <h1>Acesso <span>restrito</span></h1>
+  <p>Caderno interno. Digite a senha para entrar.</p>
+  <form id="f" autocomplete="off">
+    <input id="pw" type="password" inputmode="text" placeholder="Senha" aria-label="Senha" autofocus required>
+    <button id="go" type="submit">Entrar</button>
+    <p class="err" id="err" role="alert"></p>
+  </form>
+</div>
+<script>
+const SALT='__SALT__', ITER=__ITER__, PAYLOAD='__PAYLOAD__', MK='CADERNO-TRANCADO1:', SK='caderno-k';
+const b64=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
+const $=id=>document.getElementById(id);
+async function keyFrom(pw){
+  const base=await crypto.subtle.importKey('raw',new TextEncoder().encode(pw),'PBKDF2',false,['deriveKey']);
+  return crypto.subtle.deriveKey({name:'PBKDF2',salt:b64(SALT),iterations:ITER,hash:'SHA-256'},base,{name:'AES-GCM',length:256},true,['decrypt']);
+}
+const dec=async(key,buf)=>new Uint8Array(await crypto.subtle.decrypt({name:'AES-GCM',iv:buf.slice(0,12)},key,buf.slice(12)));
+const txt=async(key,b)=>new TextDecoder().decode(await dec(key,b64(b)));
+async function open(key){
+  let html=await txt(key,PAYLOAD);
+  // dados (.json/.js) do próprio site também vão cifrados: abre na hora do fetch
+  const of=window.fetch.bind(window);
+  window.fetch=async(...a)=>{
+    const r=await of(...a);
+    try{const u=new URL(typeof a[0]==='string'?a[0]:a[0].url,location.href);
+      if(u.origin===location.origin&&/\.(json|js)$/i.test(u.pathname)){
+        const t=await r.clone().text();
+        if(t.startsWith(MK))return new Response(await txt(key,t.slice(MK.length).trim()),{status:r.status,statusText:r.statusText,headers:r.headers});
+      }}catch(e){}
+    return r;
+  };
+  // <script src> local cifrado: baixa, abre e põe inline (mesma ordem)
+  const tags=[...html.matchAll(/<script([^>]*?)\ssrc="([^"]+)"([^>]*)><\/script>/gi)].filter(m=>!/^(https?:)?\/\//i.test(m[2]));
+  for(const m of tags){
+    try{const t=await (await of(m[2])).text();
+      if(t.startsWith(MK)){const js=(await txt(key,t.slice(MK.length).trim())).replace(/<\/script/gi,'<\\/script');
+        html=html.replace(m[0],()=>'<script'+m[1]+m[3]+'>'+js+'</script>');}}catch(e){}
+  }
+  document.open();document.write(html);document.close();
+  if(location.hash)addEventListener('load',()=>{const el=document.getElementById(decodeURIComponent(location.hash.slice(1)));if(el)el.scrollIntoView()});
+}
+(async()=>{const k=sessionStorage.getItem(SK);if(!k)return;
+  try{const key=await crypto.subtle.importKey('raw',b64(k),'AES-GCM',false,['decrypt']);await dec(key,b64(PAYLOAD));await open(key)}
+  catch(e){sessionStorage.removeItem(SK)}})();
+$('f').addEventListener('submit',async e=>{
+  e.preventDefault();$('go').disabled=true;$('go').textContent='Abrindo…';$('err').textContent='';
+  let key;
+  try{key=await keyFrom($('pw').value);await dec(key,b64(PAYLOAD));}
+  catch(err){
+    $('err').textContent='Senha incorreta';$('f').classList.remove('sh');void $('f').offsetWidth;$('f').classList.add('sh');
+    $('go').disabled=false;$('go').textContent='Entrar';$('pw').select();return;
+  }
+  const raw=new Uint8Array(await crypto.subtle.exportKey('raw',key));
+  sessionStorage.setItem(SK,btoa(String.fromCharCode(...raw)));
+  await open(key);
+});
+</script>
+</body>
+</html>

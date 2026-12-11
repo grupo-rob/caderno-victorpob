@@ -16,3 +16,6 @@ Caderno de planejamento do **Ogro Steaks** (novembro de 2026 a fevereiro de 2027
 3. Fazer commit citando a issue e dar push na `main`. O Pages publica sozinho em 1 ou 2 minutos.
 
 > O link é público. Antes de subir uma versão nova, conferir que não tem senha, token, contato pessoal ou número que o cliente não quer aberto.
+
+## Senha
+As páginas (.html/.json/.js) sobem cifradas. Em cada clone, uma vez: `node .trancar/trancar.mjs instalar <senha>` (sem isso o commit falha de propósito ou sobe aberto).

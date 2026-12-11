@@ -1,0 +1,8 @@
+# Páginas e dados do caderno sobem cifrados (senha). Ver .trancar/trancar.mjs
+*.html filter=trancar diff=trancar
+*.json filter=trancar diff=trancar
+*.js filter=trancar diff=trancar
+# olv-texas já tem senha própria; o service worker precisa ser JS puro
+olv-texas/** -filter -diff
+cardapio-digital/sw.js -filter -diff
+.trancar/** -filter -diff
