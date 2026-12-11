@@ -1,10 +1,10 @@
-﻿<!doctype html>
+<!doctype html>
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
-<title>Ã˜liver's Â· Acesso restrito</title>
+<title>Øliver's · Acesso restrito</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Baskervville&family=Geist:wght@400;500&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
@@ -33,17 +33,17 @@ small{color:#6B6B6B;font-size:.75rem}
 <body>
 <canvas id="sky"></canvas>
 <div class="box">
-  <img class="o" src="o.svg" alt="Ã˜liver's">
-  <p class="ey">Ã˜liver's Â· USA Expansion</p>
+  <img class="o" src="o.svg" alt="Øliver's">
+  <p class="ey">Øliver's · USA Expansion</p>
   <h1>Acesso restrito</h1>
-  <p style="color:#A8A8A8">ApresentaÃ§Ã£o confidencial. Digite a senha para entrar.<br><span style="font-size:.85rem">Confidential presentation. Enter the password.</span></p>
+  <p style="color:#A8A8A8">Apresentação confidencial. Digite a senha para entrar.<br><span style="font-size:.85rem">Confidential presentation. Enter the password.</span></p>
   <form id="f" autocomplete="off">
-    <input id="pw" type="password" placeholder="Senha Â· Password" aria-label="Senha" autofocus required>
+    <input id="pw" type="password" placeholder="Senha · Password" aria-label="Senha" autofocus required>
     <button id="go" type="submit">Entrar</button>
     <div class="bar" id="bar"><i id="bi"></i></div>
     <p class="err" id="err" role="alert"></p>
   </form>
-  <small>Confidencial Â· Proposta conceitual</small>
+  <small>Confidencial · Proposta conceitual</small>
 </div>
 <script>
 // ceu estrelado (elemento grafico oficial)
@@ -79,7 +79,7 @@ async function tryKey(key){try{await open(key);return true}catch(e){return false
   const key=await crypto.subtle.importKey('raw',b64(k),'AES-GCM',false,['decrypt']);
   if(!(await tryKey(key)))sessionStorage.removeItem('olv-k');})();
 $('f').addEventListener('submit',async e=>{
-  e.preventDefault();$('go').disabled=true;$('go').textContent='Abrindoâ€¦';$('err').textContent='';
+  e.preventDefault();$('go').disabled=true;$('go').textContent='Abrindo…';$('err').textContent='';
   try{
     const key=await keyFrom($('pw').value);
     await dec(key,b64(PAYLOAD)); // valida a senha antes de baixar imagens
@@ -87,7 +87,7 @@ $('f').addEventListener('submit',async e=>{
     sessionStorage.setItem('olv-k',btoa(String.fromCharCode(...raw)));
     await open(key);
   }catch(err){
-    $('err').textContent='Senha incorreta Â· Wrong password';$('f').classList.remove('sh');void $('f').offsetWidth;$('f').classList.add('sh');
+    $('err').textContent='Senha incorreta · Wrong password';$('f').classList.remove('sh');void $('f').offsetWidth;$('f').classList.add('sh');
     $('go').disabled=false;$('go').textContent='Entrar';$('pw').select();
   }
 });
