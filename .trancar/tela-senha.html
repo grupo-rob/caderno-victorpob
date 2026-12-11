@@ -36,6 +36,7 @@ button:disabled{opacity:.6;cursor:wait}
   </form>
 </div>
 <script>
+(()=>{
 const SALT='__SALT__', ITER=__ITER__, PAYLOAD='__PAYLOAD__', MK='CADERNO-TRANCADO1:', SK='caderno-k';
 const b64=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
 const $=id=>document.getElementById(id);
@@ -83,6 +84,7 @@ $('f').addEventListener('submit',async e=>{
   sessionStorage.setItem(SK,btoa(String.fromCharCode(...raw)));
   await open(key);
 });
+})();
 </script>
 </body>
 </html>
