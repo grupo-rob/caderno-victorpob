@@ -279,6 +279,7 @@ footer{border-top:1px solid var(--line)}
  </div>
  <div class="dl"><span class="k">Opção B para a gráfica · mesmas medidas da A (18 × 10 cm + 3 mm de sangria, texto e QR a 5 mm do corte, fontes embutidas, CMYK)</span><a href="ogro-ticket-opcao-b-desenhado-10x18-mcmanis.pdf?v=5" download>Baixar PDF · opção B</a></div>
  <div class="tkfacts">
+  <div><b>R$ 320</b><span>1.000 no 10 × 18 cm · R$ 0,32 por cartão · orçamento fechado pela Manu com a gráfica em 11/12 (tiragem escolhida)</span></div>
   <div><b>R$ 290</b><span>500 no 10 × 18 cm · R$ 0,58 por cartão · mesmo custo dos tickets da Øliver's (recomendado: cabe em qualquer sacola)</span></div>
   <div><b>R$ 435</b><span>500 no 15 × 18 cm · R$ 0,87 por cartão · mesmo custo da Øliver's</span></div>
  </div>
@@ -437,13 +438,14 @@ show('C');
 const TQ=[["Lapa", 81.4, 900], ["Recreio", 48.9, 540], ["Botafogo", 33.7, 380], ["São Gonçalo", 33.0, 370], ["Copacabana", 31.1, 350], ["Niterói II", 25.6, 290], ["Barra da Tijuca", 24.1, 270], ["Tijuca / Grajaú", 17.5, 200], ["Região Oceânica", 14.0, 160], ["Barra Olímpica", 11.0, 130], ["Macaé", 10.6, 120], ["Araruama", 9.5, 110], ["Vista Alegre", 7.1, 80], ["Ilha do Governador", 4.9, 60]];
 const nf=(x,d=0)=>x.toLocaleString('pt-BR',{minimumFractionDigits:d,maximumFractionDigits:d});
 const tq=n=>{
+ const un=n===1000?0.32:0.58;
  const dia=TQ.reduce((a,r)=>a+r[1],0);
  let al;
  if(!n){al=TQ.map(r=>r[2]);}
  else{const raw=TQ.map(r=>n*r[1]/dia);al=raw.map(Math.floor);let f=n-al.reduce((a,b)=>a+b,0);raw.map((v,i)=>[v-Math.floor(v),i]).sort((x,y)=>y[0]-x[0]).slice(0,f).forEach(x=>al[x[1]]++);}
  const tot=al.reduce((a,b)=>a+b,0),ped=dia*10;
- document.getElementById('tqs').innerHTML=`<div>${nf(Math.min(100,tot/ped*100))}%<span>dos pedidos dos 10 dias levam ticket</span></div><div>${nf(tot/dia,1)} dias<span>até acabar, se for em todo pedido</span></div><div>1 a cada ${nf(Math.max(1,ped/tot),1)}<span>pedidos, se espalhar pelos 10 dias</span></div><div>R$ ${nf(tot*0.58)}<span>impressão 10 × 18 cm (R$ 0,58 cada) · 15 × 18 cm: R$ ${nf(tot*0.87)}</span></div>`;
- document.getElementById('tqt').innerHTML='<thead><tr><th>Loja</th><th>% da rede</th><th>Pedidos em 10 dias</th><th>Tickets</th></tr></thead><tbody>'+TQ.map((r,i)=>`<tr><td>${r[0]}${r[0]==='São Gonçalo'?'<small>média de 04 a 06/12, abertura</small>':''}</td><td>${nf(r[1]/dia*100,1)}%</td><td>${nf(r[1]*10)}</td><td><b>${nf(al[i])}</b></td></tr>`).join('')+`</tbody><tfoot><tr><td>Total · 14 lojas</td><td>100%</td><td>${nf(ped)}</td><td><b>${nf(tot)}</b></td></tr></tfoot>`;
+ document.getElementById('tqs').innerHTML=`<div>${nf(Math.min(100,tot/ped*100))}%<span>dos pedidos dos 10 dias levam ticket</span></div><div>${nf(tot/dia,1)} dias<span>até acabar, se for em todo pedido</span></div><div>1 a cada ${nf(Math.max(1,ped/tot),1)}<span>pedidos, se espalhar pelos 10 dias</span></div>${n===1000?`<div>R$ 320<span>impressão 10 × 18 cm · orçamento da gráfica (R$ 0,32 cada), 11/12</span></div>`:`<div>R$ ${nf(tot*0.58)}<span>estimativa 10 × 18 cm (R$ 0,58 cada) · 15 × 18 cm: R$ ${nf(tot*0.87)}</span></div>`}`;
+ document.getElementById('tqt').innerHTML='<thead><tr><th>Loja</th><th>% da rede</th><th>Pedidos em 10 dias</th><th>Tickets</th><th>'+(n===1000?'Valor':'Valor (estimativa)')+'</th></tr></thead><tbody>'+TQ.map((r,i)=>`<tr><td>${r[0]}${r[0]==='São Gonçalo'?'<small>média de 04 a 06/12, abertura</small>':''}</td><td>${nf(r[1]/dia*100,1)}%</td><td>${nf(r[1]*10)}</td><td><b>${nf(al[i])}</b></td><td>R$ ${nf(al[i]*un,2)}</td></tr>`).join('')+`</tbody><tfoot><tr><td>Total · 14 lojas</td><td>100%</td><td>${nf(ped)}</td><td><b>${nf(tot)}</b></td><td><b>R$ ${nf(tot*un,2)}</b></td></tr></tfoot>`;
  document.querySelectorAll('[data-q]').forEach(x=>x.setAttribute('aria-pressed',+x.dataset.q===n));
 };
 document.querySelectorAll('[data-q]').forEach(x=>x.addEventListener('click',()=>tq(+x.dataset.q)));
