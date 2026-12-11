@@ -63,7 +63,7 @@ async function open(key){
   for(const m of tags){
     try{const t=await (await of(m[2])).text();
       if(t.startsWith(MK)){const js=(await txt(key,t.slice(MK.length).trim())).replace(/<\/script/gi,'<\\/script');
-        html=html.replace(m[0],()=>'<script'+m[1]+m[3]+'>'+js+'</script>');}}catch(e){}
+        html=html.replace(m[0],()=>'<script'+m[1]+m[3]+'>'+js+'<\/script>');}}catch(e){}
   }
   document.open();document.write(html);document.close();
   if(location.hash)addEventListener('load',()=>{const el=document.getElementById(decodeURIComponent(location.hash.slice(1)));if(el)el.scrollIntoView()});
