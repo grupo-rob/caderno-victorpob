@@ -67,6 +67,8 @@ async function open(key){
       if(t.startsWith(MK)){const js=(await txt(key,t.slice(MK.length).trim())).replace(/<\/script/gi,'<\\/script');
         html=html.replace(m[0],()=>'<script'+m[1]+m[3]+'>'+js+'<\/script>');}}catch(e){}
   }
+  // só troca a página depois que a tela de senha terminou de carregar (senão o conteúdo é anexado, não substitui)
+  if(document.readyState!=='complete')await new Promise(r=>addEventListener('load',r,{once:true}));
   document.open();document.write(html);document.close();
   if(location.hash)addEventListener('load',()=>{const el=document.getElementById(decodeURIComponent(location.hash.slice(1)));if(el)el.scrollIntoView()});
 }
