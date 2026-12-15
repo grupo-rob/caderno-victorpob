@@ -6,3 +6,5 @@
 olv-texas/** -filter -diff
 cardapio-digital/sw.js -filter -diff
 .trancar/** -filter -diff
+# 14/12: /geral aberto sem senha "por hoje" (pedido do Victor, para a Manu). Para voltar a trancar, apagar a linha abaixo e rodar git add --renormalize geral
+geral/** -filter -diff
