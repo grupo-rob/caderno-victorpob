@@ -9,7 +9,7 @@ Uso (na raiz do repo caderno-victorpob):
 O que roda sozinho (sem login): cards e board (gh), calendário (/calendario), verba (/verba-unidades),
 mapa 2027, checagem do Muse (repo cs-ogro-steaks-muse), stories prontos (pasta do _inbox), data de cada página (git).
 O que depende de coleta manual (login): vendas e horários (Databite / Cardápio Digital), reclamações (Meta Business Suite),
-evolução do perfil (Insights). O script pega sempre a pasta mais nova do _inbox e marca a data da coleta.
+evolução do perfil (Insights), Meta anúncios e público (_inbox/meta-DD-MM). O script pega sempre a pasta mais nova do _inbox e marca a data da coleta.
 
 Os JSON de `dados/` sobem CIFRADOS pelo filtro trancar (.gitattributes: *.json e dados/**). Nunca publicar sem o filtro.
 """
@@ -132,7 +132,7 @@ def loja_de(txt):
 def demandas(usar_gh):
     destino = AQUI / "dados.json"
     if not usar_gh:
-        return json.loads(destino.read_text(encoding="utf-8")) if destino.exists() else {"demandas": [], "gerado_em": None}
+        return json.loads(destino.read_text(encoding="utf-8-sig")) if destino.exists() else {"demandas": [], "gerado_em": None}
 
     def gh(*a):
         return json.loads(run("gh", *a))
@@ -158,7 +158,7 @@ def demandas(usar_gh):
                     "--json", "number,title,state,assignees,createdAt,updatedAt,closedAt")
     except Exception as e:
         aviso(f"GitHub fora: {e}. Mantive o dados.json anterior.")
-        return json.loads(destino.read_text(encoding="utf-8"))
+        return json.loads(destino.read_text(encoding="utf-8-sig"))
     st = {}
     try:
         board = gh("project", "item-list", GH_BOARD[0], "--owner", GH_BOARD[1], "--limit", "800", "--format", "json")
@@ -252,7 +252,7 @@ def horarios():
     if not src:
         aviso("sem horarios_lojas.json no _inbox")
         return None, None
-    xs = json.loads(src.read_text(encoding="utf-8"))
+    xs = json.loads(src.read_text(encoding="utf-8-sig"))
     for x in xs:
         x["loja"] = loja_de(x["loja"]) or x["loja"]
         f = len(x.get("cd_fechado") or [])
@@ -284,7 +284,7 @@ def reclamacoes():
                       "sem_resposta_loja": (r.get("falta_resposta_da_unidade") or "").startswith("sim"),
                       "pessoas": int(m.group(1)) if m else 1, "dias_aberto": dias, "dono": r.get("dono_da_cobranca")})
     rel = mais_novo(src.parent / "relatorio-*.md")
-    per = re.search(r"Período:\s*(\d\d/\d\d) a (\d\d/\d\d)", rel.read_text(encoding="utf-8")) if rel else None
+    per = re.search(r"Período:\s*(\d\d/\d\d) a (\d\d/\d\d)", rel.read_text(encoding="utf-8-sig")) if rel else None
     semanas = 3.0
     if per:
         a, b = [dt.datetime.strptime(x + f"/{HOJE.year}", "%d/%m/%Y").date() for x in per.groups()]
@@ -313,7 +313,7 @@ def perfil():
     if not src:
         aviso("sem evolucao-perfil-*/dados.json no _inbox")
         return None
-    j = json.loads(src.read_text(encoding="utf-8"))
+    j = json.loads(src.read_text(encoding="utf-8-sig"))
     cortes = j.get("cortes", [])
     completos = [c for c in cortes if c.get("dias", 0) >= 14] or cortes
     ult, ant = completos[-1], (completos[-2] if len(completos) > 1 else None)
@@ -343,12 +343,100 @@ def perfil():
     return out
 
 
+# ---------------------------------------------------------------- 5b. Meta: anúncios + público (coleta manual, _inbox/meta-DD-MM)
+def meta(perf):
+    pastas = [p for p in INBOX.glob("meta-*") if re.fullmatch(r"meta-\d\d-\d\d", p.name) and (p / "campanhas.csv").exists()]
+    if not pastas:
+        aviso("sem _inbox/meta-DD-MM/campanhas.csv")
+        return None
+
+    def data_pasta(p):
+        d, m = int(p.name[5:7]), int(p.name[8:10])
+        x = dt.date(HOJE.year, m, d)
+        return x if x <= HOJE else dt.date(HOJE.year - 1, m, d)
+    pasta = max(pastas, key=data_pasta)
+    ler = lambda n: list(csv.DictReader(open(pasta / n, encoding="utf-8"))) if (pasta / n).exists() else []
+    f = lambda s: float(s) if s not in (None, "") else None
+    per = (ler("periodo.csv") or [{}])[0]
+
+    camps, total = [], None
+    for r in ler("campanhas.csv"):
+        x = {"id": r["id"], "nome": r["nome"], "status": r["status"], "orcamento": r["orcamento"] or None, "tipo_resultado": r["tipo_resultado"] or None}
+        for k in ("gasto", "impressoes", "alcance", "frequencia", "resultados", "custo_resultado", "cpm", "cliques_link", "cpc_link", "ctr_link"):
+            x[k] = f(r[k])
+        (camps.append(x) if r["id"] != "TOTAL" else None)
+        if r["id"] == "TOTAL":
+            total = x
+
+    def soma(linhas, chave, campos):
+        out = {}
+        for r in linhas:
+            o = out.setdefault(r[chave], {c: 0.0 for c in campos})
+            for c in campos:
+                o[c] += f(r.get(c)) or 0
+        return out
+    idade = soma(ler("idade.csv"), "faixa", ("gasto", "impressoes", "cliques_link"))
+    idade.pop("sem categoria", None)
+    for v in idade.values():
+        v["ctr_link"] = round(v["cliques_link"] / v["impressoes"] * 100, 2) if v["impressoes"] else None
+    genero = soma(ler("genero.csv"), "genero", ("gasto", "resultados", "alcance"))
+    plataforma = soma(ler("plataforma.csv"), "plataforma", ("gasto", "resultados", "alcance"))
+    disp = ler("dispositivo.csv")
+    dispositivo = soma(disp, "dispositivo", ("gasto", "resultados", "alcance"))
+    sistema = soma(disp, "sistema", ("gasto", "resultados", "alcance"))
+    for grupo in (idade, genero, plataforma, dispositivo, sistema):
+        for v in grupo.values():
+            for k in v:
+                v[k] = round(v[k], 2)
+
+    a, i = sistema.get("Android", {}), sistema.get("iOS", {})
+    pct = lambda x, y: round(x / (x + y) * 100, 1) if (x or 0) + (y or 0) else None
+    aparelho = None
+    if a and i:
+        and_alc, ios_alc = pct(a["alcance"], i["alcance"]), pct(i["alcance"], a["alcance"])
+        maioria = "Android" if and_alc > 50 else "iPhone"
+        aparelho = {"android_alcance_pct": and_alc, "ios_alcance_pct": ios_alc,
+                    "android_gasto_pct": pct(a["gasto"], i["gasto"]), "ios_gasto_pct": pct(i["gasto"], a["gasto"]),
+                    "android_resultados_pct": pct(a["resultados"], i["resultados"]),
+                    "maioria": maioria,
+                    "regra": "D23 fica com a tela de iPhone até ter dado; com dado, as próximas peças seguem a maioria.",
+                    "decisao": (f"O dado já existe (anúncios de {br(per.get('inicio'))} a {br(per.get('fim'))}): {maioria} é a maioria, "
+                                f"{max(and_alc, ios_alc):.0f}% do alcance contra {min(and_alc, ios_alc):.0f}%. "
+                                f"Pela regra, as próximas peças usam tela de {maioria}. Trocar ou não o D23 é decisão do Victor.").replace(".0%", "%")}
+
+    # público orgânico (Business Suite › Insights › Público)
+    org = {}
+    for r in ler("publico_organico.csv"):
+        o = org.setdefault(r["rede"], {"seguidores": int(r["seguidores"]), "idade": {}, "cidades": []})
+        o["idade"][r["faixa"]] = {"mulheres": f(r["mulheres_pct"]), "homens": f(r["homens_pct"])}
+    for r in ler("cidades_organico.csv"):
+        org.setdefault(r["rede"], {"idade": {}, "cidades": []})["cidades"].append({"cidade": r["cidade"], "pct": f(r["pct"])})
+    for o in org.values():
+        mu = sum(x["mulheres"] or 0 for x in o["idade"].values())
+        ho = sum(x["homens"] or 0 for x in o["idade"].values())
+        o["mulheres_pct"] = round(mu / (mu + ho) * 100, 1) if mu + ho else None
+        o["faixa_top"] = max(o["idade"].items(), key=lambda kv: (kv[1]["mulheres"] or 0) + (kv[1]["homens"] or 0))[0] if o["idade"] else None
+    u = (perf or {}).get("ultimo") or {}
+    alcance_org = {k: u.get(k) for k in ("corte", "alcance", "alcance_dia", "views", "views_dia", "pct_nao_seguidor", "engajamento_pct",
+                                           "melhor_formato_views", "melhor_formato_seguidores", "formato")} if u else None
+
+    out = {"gerado_em": AGORA, "fonte": f"Gerenciador de Anúncios (CA7) + Business Suite › Insights › Público ({pasta.name})",
+           "tipo": "manual", "coleta": per.get("coleta") or data_pasta(pasta).isoformat(),
+           "periodo": {"inicio": per.get("inicio"), "fim": per.get("fim")}, "conta": per.get("conta"),
+           "total": total, "campanhas": camps,
+           "quebras": {"idade": idade, "genero": genero, "plataforma": plataforma, "dispositivo": dispositivo, "sistema": sistema},
+           "aparelho": aparelho, "organico": org, "organico_alcance": alcance_org,
+           "lacunas": ["bairro não existe no Insights do Meta (só cidade)", "idade/gênero do orgânico é dos seguidores, não de quem viu"]}
+    grava("meta.json", out)
+    return out
+
+
 # ---------------------------------------------------------------- 6. verba das unidades (página /verba-unidades)
 def verba():
     p = REPO / "verba-unidades" / "index.html"
     if not p.exists():
         return None
-    h = p.read_text(encoding="utf-8")
+    h = p.read_text(encoding="utf-8-sig")
     lojas, dias, nomes, hor = js_const(h, "LOJAS"), js_const(h, "DIAS"), js_const(h, "OPTN"), js_const(h, "HOR")
     if not lojas or not dias:
         aviso("não li LOJAS/DIAS da /verba-unidades")
@@ -370,7 +458,7 @@ def verba():
 # ---------------------------------------------------------------- 7. calendário (/calendario + dezembro-26 + janeiro-27)
 def calendario():
     p = REPO / "calendario" / "index.html"
-    h = p.read_text(encoding="utf-8")
+    h = p.read_text(encoding="utf-8-sig")
     m = re.search(r"^const D = (\{.*\});?\s*$", h, re.M)
     if not m:
         aviso("não achei `const D` no /calendario")
@@ -400,7 +488,7 @@ def mapa():
     p = REPO / "mapa-2027" / "index.html"
     if not p.exists():
         return None
-    h = p.read_text(encoding="utf-8")
+    h = p.read_text(encoding="utf-8-sig")
     meses, aniv, geek, ideias = js_const(h, "MESES") or [], js_const(h, "ANIV") or [], js_const(h, "GEEK") or [], js_const(h, "IDEIAS") or []
     return {"meses": len(meses), "datas": sum(len(m.get("d", [])) for m in meses), "geek": len(geek), "ideias": len(ideias),
             "aniv_total": len(aniv), "aniv_confirmados": sum(1 for a in aniv if a[0] and a[0] != "?"), "coleta": git_data("mapa-2027")}
@@ -411,7 +499,7 @@ def muse(cal):
     if not MUSE.exists():
         aviso("prompts-muse-ogro.md não encontrado")
         return None
-    t = MUSE.read_text(encoding="utf-8")
+    t = MUSE.read_text(encoding="utf-8-sig")
     sec = re.search(r"^## \d+\. Resultado da checagem[^\n]*\n(.*?)(?=^## |\Z)", t, re.M | re.S)
     linhas = []
     if sec:
@@ -487,7 +575,7 @@ def br(iso):
     return f"{iso[8:10]}/{iso[5:7]}" if iso else "—"
 
 
-def controle(dem, ven, hor_obj, hor, rec, perf, verb, cal, mp, mu, sto, pags):
+def controle(dem, ven, hor_obj, hor, rec, perf, verb, cal, mp, mu, sto, pags, met=None):
     existe = {p["pasta"]: p for p in pags}
     pag = lambda k: existe.get(k)
     cards = []
@@ -530,6 +618,16 @@ def controle(dem, ven, hor_obj, hor, rec, perf, verb, cal, mp, mu, sto, pags):
               [f"{u['alcance_dia']:,}".replace(",", "."), f"alcance/dia FB+IG · {u['corte']}{var(u['alcance_dia'], a.get('alcance_dia'))}"],
               [f"{u['pct_nao_seguidor']:.0f}%", "das views vêm de quem não segue"]],
              f"Engajamento {str(u['engajamento_pct']).replace('.', ',')}% (interações ÷ views no IG). Melhor formato em views: {u['melhor_formato_views']}; o que mais traz seguidor: {u['melhor_formato_seguidores']}.")
+    # Meta (anúncios + público)
+    if met and met.get("total"):
+        t, ap = met["total"], met.get("aparelho") or {}
+        ativas = [c["id"] for c in met["campanhas"] if c["status"].startswith("Ativ")]
+        card("meta", "Meta · público e anúncios", [{"t": "Aba Meta no /geral", "u": "#meta"}], met["coleta"], "manual",
+             [[f"R$ {t['gasto']:,.0f}".replace(",", "."), f"investidos de {br(met['periodo']['inicio'])} a {br(met['periodo']['fim'])} · CPM R$ {t['cpm']:.2f}".replace(".", ",")],
+              [f"{ap.get('android_alcance_pct', 0):.0f}%" if ap else "—", "do alcance dos anúncios em Android"],
+              [str(len(ativas)), "campanhas ativas · " + (", ".join(ativas) or "nenhuma")]],
+             f"CTR do link {str(t['ctr_link']).replace('.', ',')}% · " + f"{t['cliques_link']:,.0f} cliques no link · {t['alcance']:,.0f} contas alcançadas.".replace(",", "."),
+             (ap.get("decisao") if ap else ""))
     # calendário
     if cal:
         f, p7 = cal["futuro"], cal["prox7"]
@@ -613,6 +711,8 @@ def controle(dem, ven, hor_obj, hor, rec, perf, verb, cal, mp, mu, sto, pags):
          "como": "Business Suite › caixa de entrada e comentários → _inbox/reclamacoes-unidades/*.csv"},
         {"f": "Perfil IG + FB (Insights)", "tipo": "manual", "coleta": (perf or {}).get("coleta"),
          "como": "Insights › Resultados/Conteúdo → _inbox/evolucao-perfil-DD-MM/dados.json"},
+        {"f": "Meta · anúncios e público", "tipo": "manual", "coleta": (met or {}).get("coleta"),
+         "como": "Gerenciador de Anúncios + Insights › Público (Claude in Chrome, só leitura) → _inbox/meta-DD-MM/*.csv"},
         {"f": "Comparativo mês a mês (Meta + ERP)", "tipo": "manual", "coleta": git_data("geral/comparativo.json"), "como": "scripts de _inbox/workspace-geral (ver memória)"},
         {"f": "Site (GA4)", "tipo": "manual", "coleta": git_data("geral/ga.json"), "como": "ga*.cjs → pub_ga.py"},
     ]
@@ -666,8 +766,9 @@ def main():
     mp = mapa()
     mu = muse(cal)
     sto = stories(perf)
+    met = meta(perf)
     pags = paginas()
-    c = controle(dem, ven, hor_obj, hor, rec, perf, verb, cal, mp, mu, sto, pags)
+    c = controle(dem, ven, hor_obj, hor, rec, perf, verb, cal, mp, mu, sto, pags, met)
     print(f"  dados/: {len(list(DADOS.glob('*.json')))} arquivos · {len(c['cards'])} cartões · {len(c['lojas'])} lojas · "
           f"{len(dem.get('demandas', []))} demandas · {len(AVISOS)} aviso(s)")
     if "--publicar" in args:
