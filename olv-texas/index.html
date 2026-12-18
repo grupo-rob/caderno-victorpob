@@ -9,7 +9,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Baskervville:ital,wght@0,400..700;1,400..700&family=Geist:wght@300..700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 <!-- ogro-tema-olv:head -->
-<script>window.OGRO_TEMA_V=3;try{var t=localStorage.getItem('ogro-tema');if(t==='claro'||t==='escuro')document.documentElement.setAttribute('data-tema',t)}catch(e){}</script>
+<script>window.OGRO_TEMA_V=4;try{var t=localStorage.getItem('ogro-tema');if(t==='claro'||t==='escuro')document.documentElement.setAttribute('data-tema',t)}catch(e){}</script>
 <!-- /ogro-tema-olv -->
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
@@ -41,14 +41,18 @@ html[data-tema=claro] input:focus{border-color:#141414}
 html[data-tema=claro] button#go{background:#141414;color:#F7F7F7}
 html[data-tema=claro] .err{color:#A3402A}
 html[data-tema=claro] .bar{background:#D9D2C7}html[data-tema=claro] .bar i{background:#141414}
-#ogro-tema-btn{position:fixed;top:var(--ot-top,12px);right:max(12px,env(safe-area-inset-right));z-index:2147483646;box-sizing:border-box;height:46px;min-width:46px;margin:0;padding:0 18px 0 14px;border-radius:999px;border:2px solid #F3E9D2;background:#B22222;color:#FFF8EE;display:inline-flex;align-items:center;justify-content:center;gap:8px;font:800 15px/1 system-ui,-apple-system,'Segoe UI',Roboto,Arial,sans-serif;letter-spacing:.02em;text-transform:none;cursor:pointer;box-shadow:0 8px 22px rgba(0,0,0,.38),0 0 0 1px rgba(0,0,0,.3);-webkit-tap-highlight-color:transparent;transition:transform .15s,box-shadow .15s,top .15s}
-#ogro-tema-btn:hover{transform:translateY(-1px);box-shadow:0 10px 26px rgba(0,0,0,.45),0 0 0 1px rgba(0,0,0,.3)}
-#ogro-tema-btn:focus-visible{outline:3px solid #C4A46C;outline-offset:3px}
-#ogro-tema-btn svg{width:21px;height:21px;flex:none;display:block}
+#ogro-tema-btn{all:unset;position:relative!important;z-index:3!important;flex:none!important;align-self:center!important;box-sizing:border-box!important;height:38px!important;min-width:38px!important;margin:0 0 0 10px!important;padding:0 14px 0 11px!important;border-radius:999px!important;border:2px solid #F3E9D2!important;background:#B22222!important;color:#FFF8EE!important;display:inline-flex!important;align-items:center!important;justify-content:center!important;gap:7px!important;font:800 14px/1 system-ui,-apple-system,'Segoe UI',Roboto,Arial,sans-serif!important;letter-spacing:.02em!important;white-space:nowrap!important;cursor:pointer!important;box-shadow:0 2px 8px rgba(0,0,0,.28)!important;-webkit-tap-highlight-color:transparent!important;transition:transform .15s,box-shadow .15s!important;vertical-align:middle}
+#ogro-tema-btn:hover{transform:translateY(-1px)!important;box-shadow:0 4px 12px rgba(0,0,0,.35)}
+#ogro-tema-btn:focus-visible{outline:3px solid #C4A46C!important;outline-offset:2px}
+#ogro-tema-btn svg{width:19px!important;height:19px!important;flex:none!important;display:block}
 #ogro-tema-btn .ot-tx{white-space:nowrap}
-html[data-tema=claro] #ogro-tema-btn{border-color:#1A1A1A;background:#8B1A1A;color:#FFF8EE}
-@media (max-width:600px){#ogro-tema-btn{top:auto;bottom:var(--ot-bot,max(14px,calc(env(safe-area-inset-bottom) + 14px)));right:max(14px,env(safe-area-inset-right));width:48px;height:48px;min-width:48px;padding:0}#ogro-tema-btn .ot-tx{display:none}#ogro-tema-btn svg{width:24px;height:24px}#ogro-tema-btn.ot-oculto{transform:translateY(calc(100% + 40px));opacity:0;pointer-events:none}#ogro-tema-btn{transition:transform .25s,opacity .25s}}
-@media print{#ogro-tema-btn{display:none}}
+#ogro-tema-btn.ot-rola{position:sticky!important;right:0!important;box-shadow:-16px 0 10px 4px var(--ot-cab-bg,transparent),16px 0 0 12px var(--ot-cab-bg,transparent),0 2px 8px rgba(0,0,0,.28)!important}
+.ot-cab-flex{display:flex!important;align-items:center!important}.ot-cab-flex>.ot-cab-rolo{flex:1 1 auto!important;min-width:0!important}.ot-cab-flex>#ogro-tema-btn{margin-right:max(12px,env(safe-area-inset-right))!important}
+html[data-tema=claro] #ogro-tema-btn{border-color:#1A1A1A!important;background:#8B1A1A!important;color:#FFF8EE}
+#ogro-tema-barra{display:flex!important;justify-content:flex-end!important;align-items:center!important;box-sizing:border-box!important;width:100%!important;padding:8px 0 4px!important;margin:0}
+#ogro-tema-barra.ot-topo{position:absolute!important;top:0!important;left:0!important;right:0!important;padding:12px max(14px,env(safe-area-inset-right))!important;z-index:5!important}
+@media (max-width:600px){#ogro-tema-btn{width:44px!important;height:44px!important;min-width:44px!important;padding:0!important;margin-left:8px}#ogro-tema-btn .ot-tx{display:none}#ogro-tema-btn svg{width:22px!important;height:22px}}
+@media print{#ogro-tema-btn,#ogro-tema-barra{display:none}}
 /* /ogro-tema-olv */
 </style>
 </head>
@@ -68,15 +72,15 @@ html[data-tema=claro] #ogro-tema-btn{border-color:#1A1A1A;background:#8B1A1A;col
   <small>Confidencial · Proposta conceitual</small>
 </div>
 <!-- ogro-tema-olv:btn -->
-<button id="ogro-tema-btn" type="button"></button>
+<div id="ogro-tema-barra" class="ot-topo"><button id="ogro-tema-btn" type="button"></button></div>
 <script>
 (()=>{const R=document.documentElement,b=document.getElementById('ogro-tema-btn');
 const SOL='<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6"/></svg>',LUA='<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.5 14.5A8.5 8.5 0 0 1 9.5 3.5a8.5 8.5 0 1 0 11 11z"/></svg>';
 const pinta=()=>{const c=R.getAttribute('data-tema')==='claro',r=c?'Mudar para tema escuro':'Mudar para tema claro';b.innerHTML=(c?LUA:SOL)+'<span class="ot-tx">'+(c?'Escuro':'Claro')+'</span>';b.setAttribute('aria-label',r);b.title=r};
 b.onclick=()=>{const t=R.getAttribute('data-tema')==='claro'?'escuro':'claro';R.setAttribute('data-tema',t);try{localStorage.setItem('ogro-tema',t)}catch(e){}pinta()};pinta();})();
 </script>
-<template id="ogro-tema-tpl"><!-- ogro-tema:inicio · botão claro/escuro (ogro-tema v3) -->
-<script>window.OGRO_TEMA={"nativo": "escuro"};window.OGRO_TEMA_V=3;</script>
+<template id="ogro-tema-tpl"><!-- ogro-tema:inicio · botão claro/escuro (ogro-tema v4) -->
+<script>window.OGRO_TEMA={"nativo": "escuro", "cab": [{"sel": "nav#nav .r", "antes": ":scope > :first-child"}]};window.OGRO_TEMA_V=4;</script>
 <style id="ogro-tema-extra">html[data-tema=claro] img[data-logo-branca]:not([data-tema-fixo] *){filter:invert(1)}</style>
 <script id="ogro-tema-js">
 /* ogro-tema v3 · botão de tema claro/escuro
@@ -407,69 +411,43 @@ b.onclick=()=>{const t=R.getAttribute('data-tema')==='claro'?'escuro':'claro';R.
       if (obs) obs.observe(R, { subtree: true, childList: true, attributes: true, attributeFilter: ATR.concat(ESTADO) });
     }
     var ui = D.createElement('style'); ui.id = 'ogro-tema-ui';
-    ui.textContent = "#ogro-tema-btn{position:fixed;top:var(--ot-top,12px);right:max(12px,env(safe-area-inset-right));z-index:2147483646;box-sizing:border-box;height:46px;min-width:46px;margin:0;padding:0 18px 0 14px;border-radius:999px;border:2px solid #F3E9D2;background:#B22222;color:#FFF8EE;display:inline-flex;align-items:center;justify-content:center;gap:8px;font:800 15px/1 system-ui,-apple-system,'Segoe UI',Roboto,Arial,sans-serif;letter-spacing:.02em;text-transform:none;cursor:pointer;box-shadow:0 8px 22px rgba(0,0,0,.38),0 0 0 1px rgba(0,0,0,.3);-webkit-tap-highlight-color:transparent;transition:transform .15s,box-shadow .15s,top .15s}\n#ogro-tema-btn:hover{transform:translateY(-1px);box-shadow:0 10px 26px rgba(0,0,0,.45),0 0 0 1px rgba(0,0,0,.3)}\n#ogro-tema-btn:focus-visible{outline:3px solid #C4A46C;outline-offset:3px}\n#ogro-tema-btn svg{width:21px;height:21px;flex:none;display:block}\n#ogro-tema-btn .ot-tx{white-space:nowrap}\nhtml[data-tema=claro] #ogro-tema-btn{border-color:#1A1A1A;background:#8B1A1A;color:#FFF8EE}\n@media (max-width:600px){#ogro-tema-btn{top:auto;bottom:var(--ot-bot,max(14px,calc(env(safe-area-inset-bottom) + 14px)));right:max(14px,env(safe-area-inset-right));width:48px;height:48px;min-width:48px;padding:0}#ogro-tema-btn .ot-tx{display:none}#ogro-tema-btn svg{width:24px;height:24px}#ogro-tema-btn.ot-oculto{transform:translateY(calc(100% + 40px));opacity:0;pointer-events:none}#ogro-tema-btn{transition:transform .25s,opacity .25s}}\n@media print{#ogro-tema-btn{display:none}}";
+    ui.textContent = "#ogro-tema-btn{all:unset;position:relative!important;z-index:3!important;flex:none!important;align-self:center!important;box-sizing:border-box!important;height:38px!important;min-width:38px!important;margin:0 0 0 10px!important;padding:0 14px 0 11px!important;border-radius:999px!important;border:2px solid #F3E9D2!important;background:#B22222!important;color:#FFF8EE!important;display:inline-flex!important;align-items:center!important;justify-content:center!important;gap:7px!important;font:800 14px/1 system-ui,-apple-system,'Segoe UI',Roboto,Arial,sans-serif!important;letter-spacing:.02em!important;white-space:nowrap!important;cursor:pointer!important;box-shadow:0 2px 8px rgba(0,0,0,.28)!important;-webkit-tap-highlight-color:transparent!important;transition:transform .15s,box-shadow .15s!important;vertical-align:middle}\n#ogro-tema-btn:hover{transform:translateY(-1px)!important;box-shadow:0 4px 12px rgba(0,0,0,.35)}\n#ogro-tema-btn:focus-visible{outline:3px solid #C4A46C!important;outline-offset:2px}\n#ogro-tema-btn svg{width:19px!important;height:19px!important;flex:none!important;display:block}\n#ogro-tema-btn .ot-tx{white-space:nowrap}\n#ogro-tema-btn.ot-rola{position:sticky!important;right:0!important;box-shadow:-16px 0 10px 4px var(--ot-cab-bg,transparent),16px 0 0 12px var(--ot-cab-bg,transparent),0 2px 8px rgba(0,0,0,.28)!important}\n.ot-cab-flex{display:flex!important;align-items:center!important}.ot-cab-flex>.ot-cab-rolo{flex:1 1 auto!important;min-width:0!important}.ot-cab-flex>#ogro-tema-btn{margin-right:max(12px,env(safe-area-inset-right))!important}\nhtml[data-tema=claro] #ogro-tema-btn{border-color:#1A1A1A!important;background:#8B1A1A!important;color:#FFF8EE}\n#ogro-tema-barra{display:flex!important;justify-content:flex-end!important;align-items:center!important;box-sizing:border-box!important;width:100%!important;padding:8px 0 4px!important;margin:0}\n#ogro-tema-barra.ot-topo{position:absolute!important;top:0!important;left:0!important;right:0!important;padding:12px max(14px,env(safe-area-inset-right))!important;z-index:5!important}\n@media (max-width:600px){#ogro-tema-btn{width:44px!important;height:44px!important;min-width:44px!important;padding:0!important;margin-left:8px}#ogro-tema-btn .ot-tx{display:none}#ogro-tema-btn svg{width:22px!important;height:22px}}\n@media print{#ogro-tema-btn,#ogro-tema-barra{display:none}}";
     D.head.appendChild(ui);
     var b = D.createElement('button'); b.type = 'button'; b.id = 'ogro-tema-btn';
     b.onclick = function () { trocar(R.getAttribute('data-tema') === 'claro' ? 'escuro' : 'claro') };
-    D.body.appendChild(b);
+    BTN = b; encaixar();
     aplicar();
-    posicionar();
-    addEventListener('resize', agendar); addEventListener('scroll', agendar, { passive: true }); addEventListener('load', posicionar); setInterval(function () { if (!D.hidden) posicionar() }, 800); // avisos que aparecem depois (cookies, sacola)
+    var tRz; addEventListener('resize', function () { clearTimeout(tRz); tRz = setTimeout(encaixar, 150) });
+    addEventListener('load', encaixar);
   }
-  /* canto superior direito; se ali houver cabeçalho/menu fixo, o botão desce para logo abaixo dele */
-  var rafPos = 0, ultY = scrollY;
-  function agendar() { if (!rafPos) rafPos = requestAnimationFrame(function () { rafPos = 0; recolher(); posicionar() }) }
-  /* celular: some enquanto a pessoa lê rolando para baixo; volta ao rolar para cima e no topo */
-  function recolher() {
-    var b = D.getElementById('ogro-tema-btn'); if (!b) return;
-    var y = scrollY;
-    if (innerWidth > 600 || y < 120 || y < ultY - 6) b.classList.remove('ot-oculto');
-    else if (y > ultY + 6) b.classList.add('ot-oculto');
-    if (Math.abs(y - ultY) > 6) ultY = y;
-  }
-  function fixoEm(xs, ys, b) { // maior caixa de elemento fixo/sticky visível nesses pontos
-    var H = innerHeight, cx = [];
-    xs.forEach(function (x) { ys.forEach(function (y) {
-      D.elementsFromPoint(x, y).forEach(function (el) {
-        if (el === b || b.contains(el) || el === R || el === D.body) return;
-        for (var e = el; e && e !== D.body; e = e.parentElement) {
-          var cs = getComputedStyle(e), p = cs.position;
-          if (p === 'fixed' || p === 'sticky') {
-            if (+cs.opacity > .05 && cs.visibility !== 'hidden') { var r = e.getBoundingClientRect(); if (r.height < H * .45) cx.push(r) }
-            break;
-          }
-        }
-      });
-    }) });
-    return cx;
-  }
-  function posicionar() {
-    var b = D.getElementById('ogro-tema-btn'); if (!b || !D.elementsFromPoint) return;
-    var w = b.offsetWidth || 48, H = innerHeight, xs, volta;
-    if (innerWidth <= 600) { // celular: canto inferior direito; sobe acima de sacola, cookies, "voltar ao topo" etc.
-      var base = parseFloat(getComputedStyle(b).right) || 14, bot = 14 + (parseFloat(getComputedStyle(D.documentElement).getPropertyValue('--sab')) || 0);
-      b.style.removeProperty('--ot-bot');
-      bot = Math.max(14, H - b.getBoundingClientRect().bottom);
-      xs = [innerWidth - base - 4, innerWidth - base - w / 2, innerWidth - base - w + 4];
-      for (volta = 0; volta < 4; volta++) {
-        var cx = fixoEm(xs, [H - bot - 4, H - bot - w / 2, H - bot - w + 4], b), sobe = 0;
-        cx.forEach(function (r) { if (r.top < H - bot && r.bottom > H - bot - w) sobe = Math.max(sobe, H - r.top + 10) });
-        if (!sobe || sobe <= bot) break;
-        bot = Math.round(sobe);
-      }
-      if (bot > 14) b.style.setProperty('--ot-bot', bot + 'px');
-      return;
+  /* v4: o botão mora DENTRO do cabeçalho/menu da página (OGRO_TEMA.cab = [{sel, antes}], o 1º visível vale);
+     sem cabeçalho, ganha uma barra fina no topo (OGRO_TEMA.barra = onde ela entra). Nunca flutua sobre o conteúdo. */
+  function visivel(e) { return e && e.getClientRects().length > 0 && getComputedStyle(e).display !== 'none' }
+  function fundo(e) {
+    for (; e && e.nodeType === 1; e = e.parentElement) {
+      var m = getComputedStyle(e).backgroundColor.match(/[\d.]+/g);
+      if (m && (m.length < 4 || +m[3] > .5)) return 'rgb(' + m[0] + ',' + m[1] + ',' + m[2] + ')';
     }
-    b.style.removeProperty('--ot-bot');
-    var topo = 12; xs = [innerWidth - 12 - w + 4, innerWidth - 12 - w / 2, innerWidth - 16];
-    for (volta = 0; volta < 3; volta++) {
-      var achou = 0;
-      fixoEm(xs, [topo + 6, topo + 40], b).forEach(function (r) { if (r.top <= topo + 40 && r.bottom > topo && r.bottom + 8 > achou) achou = r.bottom + 8 });
-      if (!achou || achou <= topo) break;
-      topo = Math.round(achou);
-    }
-    b.style.setProperty('--ot-top', topo + 'px');
+    return getComputedStyle(D.body).backgroundColor;
   }
+  var BTN = null;
+  function encaixar() {
+    var b = BTN; if (!b) return;
+    var L = C.cab || [], e = null, ref = null, i, bar;
+    for (i = 0; i < L.length && !e; i++) { var x = D.querySelector(L[i].sel); if (visivel(x)) {
+      if (L[i].fora) { e = x.parentElement; ref = x.nextSibling; e.classList.add('ot-cab-flex'); x.classList.add('ot-cab-rolo') } // ao lado da faixa que rola, nunca dentro
+      else { e = x; ref = L[i].antes ? x.querySelector(L[i].antes) : null } } }
+    if (!e) {
+      bar = D.getElementById('ogro-tema-barra');
+      if (!bar) { bar = D.createElement('div'); bar.id = 'ogro-tema-barra'; var onde = (C.barra && D.querySelector(C.barra)) || D.body; onde.insertBefore(bar, onde.firstChild) }
+      e = bar; ref = null;
+    }
+    if (b.parentNode !== e || (ref ? b.nextSibling !== ref : b !== e.lastChild)) e.insertBefore(b, ref);
+    var rola = /auto|scroll/.test(getComputedStyle(e).overflowX);
+    b.classList.toggle('ot-rola', rola);
+    if (rola) b.style.setProperty('--ot-cab-bg', fundo(e)); else b.style.removeProperty('--ot-cab-bg');
+  }
+  addEventListener('ogro-tema', function () { setTimeout(encaixar, 30) });
 
   if (D.readyState === 'loading') D.addEventListener('DOMContentLoaded', inicio); else inicio();
   addEventListener('storage', function (e) { if (e.key === K && (e.newValue === 'claro' || e.newValue === 'escuro')) { R.setAttribute('data-tema', e.newValue); if (C.recarregar) location.reload(); else aplicar() } });

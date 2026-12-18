@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
 <title>Caderno · Acesso restrito</title>
-<script>window.OGRO_TEMA_V=3;try{var t=localStorage.getItem('ogro-tema');if(t==='claro'||t==='escuro')document.documentElement.setAttribute('data-tema',t)}catch(e){}</script>
+<script>window.OGRO_TEMA_V=4;try{var t=localStorage.getItem('ogro-tema');if(t==='claro'||t==='escuro')document.documentElement.setAttribute('data-tema',t)}catch(e){}</script>
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
 html,body{height:100%}
@@ -28,14 +28,18 @@ html[data-tema=claro] .ey,html[data-tema=claro] p{color:#5E554D}
 html[data-tema=claro] input{background:#FFFDFA;border-color:#C8C0B8;color:#1A1A1A}
 html[data-tema=claro] input:focus{border-color:#8B1A1A}
 html[data-tema=claro] .err{color:#A3231F}
-#ogro-tema-btn{position:fixed;top:var(--ot-top,12px);right:max(12px,env(safe-area-inset-right));z-index:2147483646;box-sizing:border-box;height:46px;min-width:46px;margin:0;padding:0 18px 0 14px;border-radius:999px;border:2px solid #F3E9D2;background:#B22222;color:#FFF8EE;display:inline-flex;align-items:center;justify-content:center;gap:8px;font:800 15px/1 system-ui,-apple-system,'Segoe UI',Roboto,Arial,sans-serif;letter-spacing:.02em;text-transform:none;cursor:pointer;box-shadow:0 8px 22px rgba(0,0,0,.38),0 0 0 1px rgba(0,0,0,.3);-webkit-tap-highlight-color:transparent;transition:transform .15s,box-shadow .15s,top .15s}
-#ogro-tema-btn:hover{transform:translateY(-1px);box-shadow:0 10px 26px rgba(0,0,0,.45),0 0 0 1px rgba(0,0,0,.3)}
-#ogro-tema-btn:focus-visible{outline:3px solid #C4A46C;outline-offset:3px}
-#ogro-tema-btn svg{width:21px;height:21px;flex:none;display:block}
+#ogro-tema-btn{all:unset;position:relative!important;z-index:3!important;flex:none!important;align-self:center!important;box-sizing:border-box!important;height:38px!important;min-width:38px!important;margin:0 0 0 10px!important;padding:0 14px 0 11px!important;border-radius:999px!important;border:2px solid #F3E9D2!important;background:#B22222!important;color:#FFF8EE!important;display:inline-flex!important;align-items:center!important;justify-content:center!important;gap:7px!important;font:800 14px/1 system-ui,-apple-system,'Segoe UI',Roboto,Arial,sans-serif!important;letter-spacing:.02em!important;white-space:nowrap!important;cursor:pointer!important;box-shadow:0 2px 8px rgba(0,0,0,.28)!important;-webkit-tap-highlight-color:transparent!important;transition:transform .15s,box-shadow .15s!important;vertical-align:middle}
+#ogro-tema-btn:hover{transform:translateY(-1px)!important;box-shadow:0 4px 12px rgba(0,0,0,.35)}
+#ogro-tema-btn:focus-visible{outline:3px solid #C4A46C!important;outline-offset:2px}
+#ogro-tema-btn svg{width:19px!important;height:19px!important;flex:none!important;display:block}
 #ogro-tema-btn .ot-tx{white-space:nowrap}
-html[data-tema=claro] #ogro-tema-btn{border-color:#1A1A1A;background:#8B1A1A;color:#FFF8EE}
-@media (max-width:600px){#ogro-tema-btn{top:auto;bottom:var(--ot-bot,max(14px,calc(env(safe-area-inset-bottom) + 14px)));right:max(14px,env(safe-area-inset-right));width:48px;height:48px;min-width:48px;padding:0}#ogro-tema-btn .ot-tx{display:none}#ogro-tema-btn svg{width:24px;height:24px}#ogro-tema-btn.ot-oculto{transform:translateY(calc(100% + 40px));opacity:0;pointer-events:none}#ogro-tema-btn{transition:transform .25s,opacity .25s}}
-@media print{#ogro-tema-btn{display:none}}
+#ogro-tema-btn.ot-rola{position:sticky!important;right:0!important;box-shadow:-16px 0 10px 4px var(--ot-cab-bg,transparent),16px 0 0 12px var(--ot-cab-bg,transparent),0 2px 8px rgba(0,0,0,.28)!important}
+.ot-cab-flex{display:flex!important;align-items:center!important}.ot-cab-flex>.ot-cab-rolo{flex:1 1 auto!important;min-width:0!important}.ot-cab-flex>#ogro-tema-btn{margin-right:max(12px,env(safe-area-inset-right))!important}
+html[data-tema=claro] #ogro-tema-btn{border-color:#1A1A1A!important;background:#8B1A1A!important;color:#FFF8EE}
+#ogro-tema-barra{display:flex!important;justify-content:flex-end!important;align-items:center!important;box-sizing:border-box!important;width:100%!important;padding:8px 0 4px!important;margin:0}
+#ogro-tema-barra.ot-topo{position:absolute!important;top:0!important;left:0!important;right:0!important;padding:12px max(14px,env(safe-area-inset-right))!important;z-index:5!important}
+@media (max-width:600px){#ogro-tema-btn{width:44px!important;height:44px!important;min-width:44px!important;padding:0!important;margin-left:8px}#ogro-tema-btn .ot-tx{display:none}#ogro-tema-btn svg{width:22px!important;height:22px}}
+@media print{#ogro-tema-btn,#ogro-tema-barra{display:none}}
 </style>
 </head>
 <body>
@@ -49,7 +53,7 @@ html[data-tema=claro] #ogro-tema-btn{border-color:#1A1A1A;background:#8B1A1A;col
     <p class="err" id="err" role="alert"></p>
   </form>
 </div>
-<button id="ogro-tema-btn" type="button"></button>
+<div id="ogro-tema-barra" class="ot-topo"><button id="ogro-tema-btn" type="button"></button></div>
 <script>
 (()=>{const R=document.documentElement,b=document.getElementById('ogro-tema-btn');
 const SOL='<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6"/></svg>',LUA='<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.5 14.5A8.5 8.5 0 0 1 9.5 3.5a8.5 8.5 0 1 0 11 11z"/></svg>';
