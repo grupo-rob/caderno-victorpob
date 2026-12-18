@@ -431,6 +431,25 @@ def meta(perf):
     return out
 
 
+# ---------------------------------------------------------------- 5c. cupons do Cardápio Digital (Databite, manual)
+CUP = None
+
+
+def cupons():
+    """Copia o resultado dos cupons (_inbox/cupons-DD-MM/cupons.json, gerado por analise.py + monta.py) para dados/cupons.json.
+    O Databite pede login: a coleta é manual (painel Cupons das 14 lojas + Relatórios › Pedidos concluídos). Só agregado, sem dado pessoal."""
+    global CUP
+    src = mais_novo(INBOX / "cupons-*" / "cupons.json")
+    if not src:
+        aviso("sem _inbox/cupons-DD-MM/cupons.json")
+        return None
+    CUP = json.loads(src.read_text(encoding="utf-8"))
+    CUP["fonte"] = CUP.get("fonte", "") + f" ({src.parent.name})"
+    CUP["gerado_em"] = AGORA
+    grava("cupons.json", CUP)
+    return CUP
+
+
 # ---------------------------------------------------------------- 6. verba das unidades (página /verba-unidades)
 def verba():
     p = REPO / "verba-unidades" / "index.html"
@@ -672,6 +691,17 @@ def controle(dem, ven, hor_obj, hor, rec, perf, verb, cal, mp, mu, sto, pags, me
               [f"{mp['aniv_confirmados']}/{mp['aniv_total']}", "aniversários de loja com data"]],
              "Gravação com Jimmy e Bárbara só no fim de janeiro.",
              f"{mp['aniv_total'] - mp['aniv_confirmados']} aniversários de loja sem data" if mp["aniv_confirmados"] < mp["aniv_total"] else "")
+    # cupons
+    if CUP:
+        pc = CUP["periodos"].get("dez") or {}
+        top = sorted(CUP["cupons"], key=lambda c: -c["per"]["dez"]["usos"])[0]
+        sem_uso = sum(1 for c in CUP["cupons"] if c["per"]["dez"]["v"] == "sem-uso")
+        card("cupons", "Cupons · Cardápio Digital", [{"t": "Aba Cupons", "u": "#cupons"}], CUP["coleta"], "manual",
+             [[str(pc.get("cupom_pedidos", 0)), f"pedidos com cupom em dez (até {br(pc.get('fim'))})"],
+              [f"{pc.get('pct_cd_cupom', 0):.0f}%", "dos pedidos do Cardápio Digital usaram cupom"],
+              [str(sem_uso), "cupons ativos sem nenhum uso em dez"]],
+             f"Mais usado em dez: {top['codigo']} ({top['per']['dez']['usos']}).",
+             "")
     # demandas
     abertas = [x for x in dem.get("demandas", []) if x["estado"] == "open"]
     card("demandas", "Cards no GitHub", [{"t": "Aba Demandas", "u": "#demandas"}, {"t": "Board", "u": "https://github.com/orgs/grupo-rob/projects/1"}],
@@ -713,6 +743,8 @@ def controle(dem, ven, hor_obj, hor, rec, perf, verb, cal, mp, mu, sto, pags, me
          "como": "Insights › Resultados/Conteúdo → _inbox/evolucao-perfil-DD-MM/dados.json"},
         {"f": "Meta · anúncios e público", "tipo": "manual", "coleta": (met or {}).get("coleta"),
          "como": "Gerenciador de Anúncios + Insights › Público (Claude in Chrome, só leitura) → _inbox/meta-DD-MM/*.csv"},
+        {"f": "Cupons (Databite)", "tipo": "manual", "coleta": (CUP or {}).get("coleta"),
+         "como": "Databite › Cardápio Digital › Cupons + Relatórios › Pedidos concluídos → _inbox/cupons-DD-MM/ (analise.py + monta.py)"},
         {"f": "Comparativo mês a mês (Meta + ERP)", "tipo": "manual", "coleta": git_data("geral/comparativo.json"), "como": "scripts de _inbox/workspace-geral (ver memória)"},
         {"f": "Site (GA4)", "tipo": "manual", "coleta": git_data("geral/ga.json"), "como": "ga*.cjs → pub_ga.py"},
     ]
@@ -767,6 +799,7 @@ def main():
     mu = muse(cal)
     sto = stories(perf)
     met = meta(perf)
+    cupons()
     pags = paginas()
     c = controle(dem, ven, hor_obj, hor, rec, perf, verb, cal, mp, mu, sto, pags, met)
     print(f"  dados/: {len(list(DADOS.glob('*.json')))} arquivos · {len(c['cards'])} cartões · {len(c['lojas'])} lojas · "
