@@ -4,168 +4,164 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Guia para parceiros · Ogro Steaks</title>
-<meta name="description" content="Como gravar o Ogro: o que a gente pede, foto por foto, o vídeo plano a plano e referências reais.">
+<meta name="description" content="Valeu por topar! Em 2 minutos: o que a gente pede, como gravar com a turma e como mandar os arquivos.">
 <meta name="robots" content="noindex, nofollow">
 <meta property="og:title" content="Guia para parceiros · Ogro Steaks">
-<meta property="og:description" content="1 vídeo + 5 a 10 fotos, arquivo original. Foto por foto, plano por plano.">
-<meta property="og:image" content="https://grupo-rob.github.io/caderno-victorpob/guia-conteudo/v/r-abre-recheio.jpg">
+<meta property="og:description" content="Recebe o pedido, grava com a turma, manda os arquivos. Leva 2 minutos.">
+<meta property="og:image" content="https://grupo-rob.github.io/caderno-victorpob/guia-conteudo/v/r-sacola-kit.jpg">
 <link rel="icon" href="data:,">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Anton&family=Archivo:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
   :root{
-    --vermelho:#8B1A1A; --barra:#B22222; --preto:#1A1A1A; --concreto:#C8C0B8; --kraft:#C4A46C;
-    --bg:#121110; --card:#1c1a18; --card2:#24201d; --line:#2e2a26; --ink:#f3ede4; --mute:#a59c90;
-    --ok:#7fb069; --nao:#e0605a;
+    --vermelho:#8B1A1A; --barra:#B22222; --kraft:#C4A46C; --kraft-tx:#8a6528;
+    --bg:#F6F1E8; --card:#ffffff; --card2:#FBF7F0; --line:#E7DDCF; --ink:#1A1A1A; --mute:#6b6259;
+    --ok:#3f7d2c; --dica:#9a5b12; --sombra:0 1px 2px rgba(60,40,20,.06),0 6px 20px rgba(60,40,20,.06);
   }
   *{box-sizing:border-box}
   html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
-  body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Archivo",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
-  a{color:var(--kraft)}
+  body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Archivo",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+  a{color:var(--barra)}
   img,video{max-width:100%;display:block}
-  .wrap{max-width:1080px;margin:0 auto;padding:0 16px 72px}
-  h1,h2,.display{font-family:"Anton",Impact,sans-serif;font-weight:400;letter-spacing:.01em;text-transform:uppercase}
+  .wrap{max-width:1040px;margin:0 auto;padding:0 18px 64px}
+  .display{font-family:"Anton",Impact,sans-serif;font-weight:400;letter-spacing:.01em;text-transform:uppercase}
 
   /* topo */
-  .hero{position:relative;margin:0 -16px;min-height:78vh;display:flex;flex-direction:column;justify-content:flex-end;overflow:hidden;background:#000}
-  .hero video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.55}
-  .hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(18,17,16,.15) 0%,rgba(18,17,16,.35) 45%,var(--bg) 100%)}
-  .hero .in{position:relative;z-index:1;padding:20px 16px 26px}
-  .hero img.logo{height:28px;width:auto;position:absolute;top:18px;left:16px;z-index:1}
-  .hero .kicker{display:inline-block;font-size:12px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--kraft);margin-bottom:8px}
-  h1{font-size:clamp(44px,13vw,86px);line-height:.95;margin:0}
-  h1 span{display:inline-block;background:var(--barra);padding:0 .14em;margin-top:.08em}
-  .hero p{margin:12px 0 0;font-size:17px;max-width:34ch;color:#e9e1d6}
+  .barra-topo{display:flex;align-items:center;justify-content:space-between;padding:16px 0 6px}
+  .barra-topo img{height:26px;width:auto}
+  .barra-topo .tempo{font-size:13px;color:var(--mute);background:var(--card);border:1px solid var(--line);border-radius:999px;padding:5px 11px}
+  html[data-tema=escuro] .logo-topo{filter:invert(1) hue-rotate(180deg)}
 
-  .indice{position:sticky;top:0;z-index:20;display:flex;gap:6px;overflow-x:auto;background:rgba(18,17,16,.95);backdrop-filter:blur(6px);border-bottom:1px solid var(--line);margin:0 -16px;padding:10px 16px;scrollbar-width:none}
-  .indice::-webkit-scrollbar{display:none}
-  .indice a{flex:0 0 auto;font-size:13px;font-weight:600;text-decoration:none;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:999px;padding:7px 13px}
-  .indice a:first-child{background:var(--vermelho);border-color:var(--barra)}
+  .boas{display:grid;gap:18px;padding:14px 0 8px}
+  .boas h1{font-family:"Anton",Impact,sans-serif;font-weight:400;font-size:clamp(40px,11vw,64px);line-height:1;margin:0;text-transform:uppercase}
+  .boas h1 span{color:var(--barra)}
+  .boas .ola{font-size:18px;margin:10px 0 0;max-width:34ch}
+  .midia{position:relative;border-radius:22px;overflow:hidden;box-shadow:var(--sombra);aspect-ratio:4/5;background:#e9e0d2}
+  .midia video{width:100%;height:100%;object-fit:cover}
+  .midia .selo{position:absolute;left:12px;bottom:12px;background:rgba(255,255,255,.92);color:var(--ink);font-size:13px;font-weight:600;border-radius:999px;padding:6px 12px}
 
-  section{margin-top:44px;scroll-margin-top:64px}
-  h2{font-size:clamp(30px,8vw,44px);line-height:1;margin:0 0 6px}
-  h2 em{font-style:normal;color:var(--kraft)}
-  h3{font-size:17px;margin:0 0 4px}
+  .passos{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+  .passos li{display:grid;grid-template-columns:44px 1fr;gap:12px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:12px 14px;box-shadow:var(--sombra)}
+  .passos .n{width:44px;height:44px;border-radius:50%;background:var(--barra);color:#fff;display:grid;place-items:center;font-family:"Anton",sans-serif;font-size:22px}
+  .passos b{display:block;font-size:16px}
+  .passos span{font-size:14px;color:var(--mute)}
+
+  section{margin-top:40px;scroll-margin-top:16px}
+  h2{font-family:"Anton",Impact,sans-serif;font-weight:400;text-transform:uppercase;font-size:clamp(28px,7.5vw,40px);line-height:1.02;margin:0 0 6px}
+  h2 em{font-style:normal;color:var(--barra)}
   .sub{color:var(--mute);margin:0 0 16px;max-width:60ch}
-  .tag{display:inline-block;font-size:10px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;border-radius:6px;padding:2px 6px;border:1px solid}
-  .tag.ia{color:#f2c27b;border-color:#5a4523;background:rgba(42,33,22,.92)}
-  .tag.real{color:#b9e3a1;border-color:#35502a;background:rgba(27,38,22,.92)}
 
-  /* entrega */
-  .entrega{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-  .ent{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px 14px;display:flex;flex-direction:column;gap:6px}
-  .ent .n{font-family:"Anton",sans-serif;font-size:42px;line-height:.9;color:var(--ink)}
-  .ent .n small{font-size:20px;color:var(--kraft)}
-  .ent b{font-size:15px}
-  .ent span{font-size:14px;color:var(--mute)}
-  .ent.forte{grid-column:1/-1;background:linear-gradient(135deg,#3a1210,#1c1a18 70%);border-color:#5a2a26}
-  .ent.forte .n{font-size:30px}
-  .ico{width:34px;height:34px;border-radius:10px;background:var(--vermelho);display:grid;place-items:center}
-  .ico svg{width:20px;height:20px;stroke:#fff;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
-  .kit{margin-top:14px;background:var(--card2);border:1px dashed #4a433c;border-radius:16px;padding:14px}
-  .kit h3{color:var(--kraft);font-size:13px;letter-spacing:.08em;text-transform:uppercase;margin-bottom:8px}
-  .kit ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:8px}
-  .kit li{background:var(--card);border:1px solid var(--line);border-radius:999px;padding:6px 12px;font-size:14px}
-  .kit li b{color:var(--kraft)}
+  /* o que a gente quer */
+  .quer{display:grid;gap:12px}
+  .q{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:16px;box-shadow:var(--sombra);display:grid;grid-template-columns:52px 1fr;gap:14px;align-items:start}
+  .q .ic{width:52px;height:52px;border-radius:14px;background:#f8e9e6;display:grid;place-items:center;font-size:26px}
+  .q h3{margin:0 0 2px;font-size:19px}
+  .q p{margin:0;color:var(--mute);font-size:15px}
+  .q p b{color:var(--ink)}
+  .extras{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+  .extras span{background:var(--card);border:1px solid var(--line);border-radius:999px;padding:7px 13px;font-size:14px}
+  .extras b{color:var(--barra)}
 
-  /* ogro */
-  .manifesto{font-family:"Anton",sans-serif;text-transform:uppercase;font-size:clamp(24px,6.5vw,34px);line-height:1.1;margin:14px 0 0;padding-left:14px;border-left:4px solid var(--barra)}
-  .manifesto span{color:var(--kraft)}
-  .clima{margin-top:12px;color:var(--mute);max-width:56ch}
+  /* pedido */
+  .pedido{background:linear-gradient(135deg,#fff7ea,#fff);border:1px solid var(--line);border-radius:22px;padding:18px;box-shadow:var(--sombra)}
+  .pedido h3{margin:0 0 10px;font-size:19px}
+  .kit{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:8px}
+  .kit li{background:var(--card);border:1px solid var(--line);border-radius:999px;padding:7px 13px;font-size:14px}
+  .kit li b{color:var(--kraft-tx)}
+  .galera{margin-top:14px;display:grid;grid-template-columns:40px 1fr;gap:12px;align-items:start;background:#fbeeee;border:1px solid #f0d2cf;border-radius:16px;padding:13px 14px}
+  .galera .ic{font-size:28px;line-height:1}
+  .galera p{margin:0;font-size:15px}
 
-  /* fotos */
+  /* camadas */
+  details.camada{background:var(--card);border:1px solid var(--line);border-radius:20px;box-shadow:var(--sombra);margin-top:12px;overflow:hidden}
+  details.camada > summary{list-style:none;cursor:pointer;display:grid;grid-template-columns:44px 1fr 28px;gap:12px;align-items:center;padding:14px 16px;min-height:64px}
+  details.camada > summary::-webkit-details-marker{display:none}
+  summary .ic{width:44px;height:44px;border-radius:12px;background:#f3ece1;display:grid;place-items:center;font-size:22px}
+  summary b{display:block;font-size:17px;line-height:1.25;color:var(--ink)}
+  summary span{display:block;font-size:14px;color:var(--mute)}
+  summary .seta{width:28px;height:28px;border-radius:50%;border:1px solid var(--line);display:grid;place-items:center;transition:transform .2s;color:var(--mute);font-size:14px}
+  details[open] > summary .seta{transform:rotate(180deg)}
+  .dentro{padding:2px 16px 18px}
+
   .shots{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-  .shot{background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden;display:flex;flex-direction:column}
-  .shot .mini{border-radius:0}
-  .shot .txt{padding:10px 11px 12px;display:flex;flex-direction:column;gap:5px}
-  .shot .num{font-family:"Anton",sans-serif;font-size:22px;color:var(--barra);line-height:1}
+  .shot{background:var(--card2);border:1px solid var(--line);border-radius:16px;overflow:hidden;display:flex;flex-direction:column}
+  .shot .txt{padding:9px 10px 11px;display:flex;flex-direction:column;gap:5px}
   .shot h3{font-size:15px;line-height:1.2;margin:0}
   .pills{display:flex;flex-wrap:wrap;gap:4px}
-  .pills span{font-size:11.5px;line-height:1.25;background:var(--card2);border:1px solid var(--line);border-radius:7px;padding:3px 6px;color:#ddd3c6}
-  .pills span b{color:var(--kraft);font-weight:600}
-  .mini{position:relative;border-radius:14px;overflow:hidden;background:#000;aspect-ratio:9/16;cursor:pointer}
+  .pills span{font-size:11.5px;line-height:1.25;background:var(--card);border:1px solid var(--line);border-radius:7px;padding:3px 6px;color:var(--mute)}
+  .pills span b{color:var(--ink);font-weight:600}
+  .mini{position:relative;overflow:hidden;background:#e9e0d2;aspect-ratio:9/16;cursor:pointer}
   .mini video{width:100%;height:100%;object-fit:cover}
   .mini .tag{position:absolute;left:6px;bottom:6px}
+  .esboco{aspect-ratio:9/16;background:#efe6d8;display:grid;place-items:center;padding:10px;position:relative}
+  .esboco svg{width:88%;height:auto}
+  .esboco .tag{position:absolute;left:6px;bottom:6px}
+  .tag{display:inline-block;font-size:10px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;border-radius:6px;padding:2px 6px;background:rgba(255,255,255,.92);color:var(--ink)}
+  .tag.ia{color:#7a4f0e}
+  .tag.real{color:#2f6420}
 
-  /* vídeo plano a plano */
   .linha{list-style:none;margin:0;padding:0;position:relative}
-  .linha::before{content:"";position:absolute;left:27px;top:8px;bottom:8px;width:2px;background:var(--line)}
-  .linha li{position:relative;display:grid;grid-template-columns:56px 1fr;gap:12px;padding:8px 0}
-  .linha .t{position:relative;z-index:1;width:56px;height:56px;border-radius:50%;background:var(--vermelho);border:2px solid var(--barra);display:grid;place-items:center;text-align:center;font-family:"Anton",sans-serif;font-size:15px;line-height:1}
-  .linha b{display:block;font-size:17px}
+  .linha::before{content:"";position:absolute;left:25px;top:10px;bottom:10px;width:2px;background:var(--line)}
+  .linha li{position:relative;display:grid;grid-template-columns:52px 1fr;gap:12px;padding:8px 0}
+  .linha .t{position:relative;z-index:1;width:52px;height:52px;border-radius:50%;background:var(--card);border:2px solid var(--barra);color:var(--barra);display:grid;place-items:center;text-align:center;font-weight:700;font-size:13px;line-height:1.05}
+  .linha b{display:block;font-size:16px}
   .linha p{margin:2px 0 0;color:var(--mute);font-size:15px}
 
-  /* faça */
-  .fn{display:grid;grid-template-columns:1fr;gap:12px}
-  .fn .box{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:14px 16px}
-  .fn h3{font-family:"Anton",sans-serif;font-weight:400;font-size:26px;text-transform:uppercase;margin:0 0 4px}
-  .fn .faca h3{color:var(--ok)} .fn .nao h3{color:var(--nao)}
-  .fn ul{list-style:none;padding:0;margin:0}
-  .fn li{padding:8px 0 8px 28px;border-top:1px solid var(--line);position:relative;font-size:15px}
-  .fn li:first-child{border-top:0}
-  .fn .faca li::before{content:"✓";position:absolute;left:4px;color:var(--ok);font-weight:700}
-  .fn .nao li::before{content:"✕";position:absolute;left:4px;color:var(--nao);font-weight:700}
-
-  /* temas */
-  .temas{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;margin:0 -16px;padding:2px 16px 8px;scrollbar-width:thin}
-  .tema{flex:0 0 78%;scroll-snap-align:start;background:var(--card);border:1px solid var(--line);border-top:4px solid var(--barra);border-radius:16px;padding:14px;display:flex;flex-direction:column;gap:8px}
-  .tema .quando{font-size:12px;color:var(--kraft);font-weight:700;letter-spacing:.06em;text-transform:uppercase}
-  .tema h3{font-family:"Anton",sans-serif;font-weight:400;font-size:26px;text-transform:uppercase;line-height:1.02;margin:0}
+  .temas{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;padding:2px 2px 10px;scrollbar-width:thin}
+  .tema{flex:0 0 80%;scroll-snap-align:start;background:var(--card2);border:1px solid var(--line);border-top:4px solid var(--barra);border-radius:16px;padding:14px;display:flex;flex-direction:column;gap:7px}
+  .tema .quando{font-size:12px;color:var(--kraft-tx);font-weight:700;letter-spacing:.06em;text-transform:uppercase}
+  .tema h3{font-family:"Anton",sans-serif;font-weight:400;font-size:24px;text-transform:uppercase;line-height:1.05;margin:0}
   .tema p{margin:0;font-size:15px}
   .tema .gf{font-size:14px;color:var(--mute);border-top:1px solid var(--line);padding-top:8px;margin-top:auto}
   .tema .gf b{color:var(--ink)}
-  .dica-scroll{font-size:13px;color:var(--mute);margin:6px 0 0}
 
-  /* refs */
+  .dicas{display:grid;gap:12px}
+  .dicas h3{font-size:16px;margin:0 0 6px}
+  .dicas ul{list-style:none;margin:0;padding:0}
+  .dicas li{padding:7px 0 7px 28px;border-top:1px solid var(--line);position:relative;font-size:15px}
+  .dicas li:first-child{border-top:0}
+  .dicas .boa li::before{content:"✓";position:absolute;left:4px;color:var(--ok);font-weight:700}
+  .dicas .evita li::before{content:"→";position:absolute;left:4px;color:var(--dica);font-weight:700}
+
   .galeria{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
-  .ref{margin:0;background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden}
-  .ref .mini{border-radius:0}
+  .ref{margin:0;background:var(--card2);border:1px solid var(--line);border-radius:14px;overflow:hidden}
   .ref figcaption{padding:8px 10px 10px;font-size:13px;line-height:1.35}
   .ref figcaption b{display:block;font-size:14px}
   .ref figcaption span{color:var(--mute)}
-  .aviso-ia{font-size:13px;color:#f2c27b;background:#2a2116;border:1px solid #5a4523;border-radius:10px;padding:8px 10px;margin:0 0 12px}
-  .links{display:grid;grid-template-columns:1fr;gap:8px}
-  .link{display:block;text-decoration:none;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:14px;padding:11px 14px}
-  .link:hover{border-color:var(--kraft)}
-  .link .eixo{font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--kraft)}
-  .link b{display:block;margin:2px 0}
+  .aviso-ia{font-size:13px;color:#7a4f0e;background:#fbf1de;border:1px solid #efd9ae;border-radius:10px;padding:8px 10px;margin:14px 0 10px}
+  .links{display:grid;gap:8px;margin-top:6px}
+  .link{display:block;text-decoration:none;color:var(--ink);background:var(--card2);border:1px solid var(--line);border-radius:12px;padding:10px 13px}
+  .link .eixo{font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--kraft-tx)}
+  .link b{display:block;margin:1px 0}
   .link span{font-size:14px;color:var(--mute)}
-  h3.bloco{font-family:"Anton",sans-serif;font-weight:400;text-transform:uppercase;font-size:22px;margin:28px 0 8px}
+  h4.bl{font-size:15px;margin:18px 0 8px}
 
-  /* resumo */
-  .resumo{background:linear-gradient(135deg,#3a1210,#1c1a18 75%);border:1px solid #5a2a26;border-radius:20px;padding:18px}
+  .resumo{background:var(--card);border:2px solid var(--barra);border-radius:22px;padding:18px;box-shadow:var(--sombra)}
   .resumo ul{list-style:none;margin:10px 0 0;padding:0}
-  .resumo li{padding:9px 0 9px 32px;position:relative;border-top:1px solid rgba(255,255,255,.08)}
+  .resumo li{padding:9px 0 9px 32px;position:relative;border-top:1px solid var(--line)}
   .resumo li:first-child{border-top:0}
-  .resumo li::before{content:"";position:absolute;left:2px;top:11px;width:18px;height:18px;border-radius:5px;border:2px solid var(--kraft)}
-  footer{margin-top:40px;padding-top:16px;border-top:1px solid var(--line);color:var(--mute);font-size:13px;text-align:center}
-  footer img{height:22px;width:auto;margin:0 auto 8px}
+  .resumo li::before{content:"";position:absolute;left:2px;top:11px;width:18px;height:18px;border-radius:5px;border:2px solid var(--barra)}
+  .letra{color:var(--mute);font-size:14px;margin-top:14px}
+  .letra a{color:var(--ink);font-weight:700}
+  footer{margin-top:36px;padding-top:16px;border-top:1px solid var(--line);color:var(--mute);font-size:13px;text-align:center}
 
-  @media (min-width:700px){
-    .hero{min-height:64vh}
-    .shots{grid-template-columns:repeat(3,1fr)}
-    .fn{grid-template-columns:1fr 1fr}
-    .tema{flex-basis:40%}
-    .galeria{grid-template-columns:repeat(3,1fr)}
-    .links{grid-template-columns:1fr 1fr}
-  }
-  @media (min-width:1000px){
-    .wrap{padding:0 24px 80px}
-    .hero,.indice,.temas{margin-left:-24px;margin-right:-24px}
-    .hero .in{padding:24px 24px 34px}
-    .hero img.logo{left:24px}
-    .indice,.temas{padding-left:24px;padding-right:24px}
-    .entrega{grid-template-columns:repeat(5,1fr)}
-    .ent.forte{grid-column:auto}
+  @media (min-width:760px){
+    .boas{grid-template-columns:1.1fr .9fr;align-items:center;gap:28px;padding-top:24px}
+    .boas .lado{display:flex;flex-direction:column;gap:18px}
+    .midia{aspect-ratio:4/5;max-height:560px}
+    .quer{grid-template-columns:repeat(3,1fr)}
+    .q{grid-template-columns:1fr;align-content:start}
     .shots{grid-template-columns:repeat(5,1fr)}
-    .tema{flex-basis:31%}
-    .galeria{grid-template-columns:repeat(5,1fr)}
+    .tema{flex-basis:38%}
+    .dicas{grid-template-columns:1fr 1fr}
+    .galeria{grid-template-columns:repeat(4,1fr)}
+    .links{grid-template-columns:1fr 1fr}
   }
   @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 </style>
 <!-- ogro-tema:inicio · botão claro/escuro (ogro-tema v1) -->
-<script>window.OGRO_TEMA={"nativo": "escuro"};</script>
+<script>window.OGRO_TEMA={"nativo": "claro"};</script>
 <style id="ogro-tema-extra">html[data-tema=claro] img[src$="logo.svg"]:not([data-tema-fixo] *),html[data-tema=claro] img[src$="ogro-negativo.svg"]:not([data-tema-fixo] *){filter:invert(1) hue-rotate(180deg)}</style>
 <script id="ogro-tema-js">
 /* ogro-tema v1 · botão de tema claro/escuro
@@ -519,162 +515,165 @@
 <body>
 <div class="wrap">
 
-<header class="hero">
-  <video muted loop playsinline autoplay preload="metadata" poster="v/r-abre-recheio.jpg" aria-hidden="true"><source src="v/r-abre-recheio.mp4" type="video/mp4"></video>
-  <img class="logo" src="logo.svg" alt="Ogro Steaks" width="126" height="28">
-  <div class="in">
-    <span class="kicker">Parceiros e influenciadores</span>
-    <h1>Bora gravar <span>o Ogro</span></h1>
-    <p>Tudo o que você precisa pra gravar o seu pedido do Ogro em casa: o que a gente pede, foto por foto e o vídeo plano a plano.</p>
+<div class="barra-topo">
+  <img class="logo-topo" src="logo-claro.svg" alt="Ogro Steaks" width="117" height="26">
+  <span class="tempo">⏱ leva 2 minutos</span>
+</div>
+
+<header class="boas">
+  <div class="lado">
+    <div>
+      <h1>Valeu por <span>topar!</span></h1>
+      <p class="ola">Aqui é rapidinho. A ideia é simples: você recebe um pedido do Ogro, curte com a sua turma e grava esse momento do seu jeito.</p>
+    </div>
+    <ol class="passos">
+      <li><div class="n">1</div><div><b>Recebe o pedido</b><span>A gente combina o dia e manda na sua casa.</span></div></li>
+      <li><div class="n">2</div><div><b>Grava com a turma</b><span>Amigos, sofá, resenha. Do jeito que for real.</span></div></li>
+      <li><div class="n">3</div><div><b>Manda os arquivos</b><span>Vídeo e fotos originais, em até 2 dias.</span></div></li>
+    </ol>
+  </div>
+  <div class="midia">
+    <video muted loop playsinline autoplay preload="metadata" poster="v/r-sacola-kit.jpg" aria-label="Sacola do Ogro com batata e nuggets"><source src="v/r-sacola-kit.mp4" type="video/mp4"></video>
+    <span class="selo">🍔 É isso que chega aí</span>
   </div>
 </header>
 
-<nav class="indice" aria-label="Seções do guia">
-  <a href="#entrega">O que entregar</a><a href="#ogro">O Ogro</a><a href="#fotos">10 fotos</a><a href="#video">O vídeo</a><a href="#regras">Faça e não faça</a><a href="#temas">Temas</a><a href="#refs">Referências</a>
-</nav>
-
-<section id="entrega">
-  <h2>O que a gente <em>quer de você</em></h2>
-  <p class="sub">É isso que a gente pede em troca do pedido especial. Combine o dia e o tema com quem te mandou este link.</p>
-  <div class="entrega">
-    <div class="ent">
-      <div class="ico"><svg viewBox="0 0 24 24"><rect x="6" y="2" width="12" height="20" rx="2"/><path d="M10 9l5 3-5 3z"/></svg></div>
-      <div class="n">1 <small>vídeo</small></div>
-      <b>15 a 30 segundos</b>
-      <span>Vertical (9:16), num dos <a href="#temas">temas</a>.</span>
-    </div>
-    <div class="ent">
-      <div class="ico"><svg viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="14" rx="2"/><circle cx="12" cy="13" r="3.5"/><path d="M8 6l2-2h4l2 2"/></svg></div>
-      <div class="n">5–10 <small>fotos</small></div>
-      <b>Reais, sem pose</b>
-      <span>Metade em 4:5, metade em 9:16. A <a href="#fotos">lista está aqui</a>.</span>
-    </div>
-    <div class="ent forte">
-      <div class="ico"><svg viewBox="0 0 24 24"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/><path d="M9 14l2 2 4-4"/></svg></div>
-      <div class="n">Arquivo original</div>
-      <b>Sem filtro, sem marca d'água, sem texto na tela</b>
-      <span>Pelo WhatsApp mande como <b>documento</b> (como foto ele comprime) ou mande um link do Google Drive. Mande também os vídeos brutos, mesmo os que você não vai postar.</span>
-    </div>
-    <div class="ent">
-      <div class="ico"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></div>
-      <div class="n">2 <small>dias</small></div>
-      <b>Prazo</b>
-      <span>Até 2 dias depois de receber o pedido.</span>
-    </div>
-    <div class="ent">
-      <div class="ico"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M16 12v1.5a2.5 2.5 0 0 0 5 0V12a9 9 0 1 0-3.5 7.1"/></svg></div>
-      <div class="n">@</div>
-      <b>Marque @ogro.steaks</b>
-      <span>No post e nos stories (a sacola chegando, a primeira mordida). A gente reposta.</span>
-    </div>
+<section id="quer">
+  <h2>O que a gente <em>queria de você</em></h2>
+  <p class="sub">Só três coisas.</p>
+  <div class="quer">
+    <div class="q"><div class="ic">🎬</div><div><h3>1 vídeo com a turma</h3><p>Vertical, de <b>15 a 30 segundos</b>. Você e os amigos comendo juntos, num dos temas lá embaixo.</p></div></div>
+    <div class="q"><div class="ic">📸</div><div><h3>5 a 10 fotos</h3><p>Umas <b>com a galera</b> e umas <b>só do burger</b> (de cima, sozinho, a mesa cheia).</p></div></div>
+    <div class="q"><div class="ic">📁</div><div><h3>Arquivo original</h3><p>Sem filtro e sem texto. No WhatsApp, mande como <b>documento</b> (como foto ele comprime) ou mande um <b>link do Drive</b>.</p></div></div>
   </div>
-  <div class="kit">
+  <div class="extras">
+    <span>⏱ Até <b>2 dias</b> depois do pedido</span>
+    <span>Marque o <b>@ogro.steaks</b> no post e nos stories</span>
+  </div>
+</section>
+
+<section id="pedido">
+  <div class="pedido">
     <h3>O que chega na sua casa</h3>
-    <ul>
+    <ul class="kit">
       <li><b>Combo McManis</b> com batata e refri</li>
       <li><b>+1 burger</b> que você escolher</li>
       <li><b>Nuggets</b> com barbecue</li>
       <li><b>Brownie</b> com gotas de chocolate</li>
     </ul>
+    <div class="galera"><div class="ic">👥</div><p><b>Vai gravar com a galera?</b> O pedido cresce junto. O tamanho é combinado com você conforme quantas pessoas vão aparecer, e pode virar vários combos pra turma toda.</p></div>
   </div>
 </section>
 
-<section id="ogro">
-  <h2>O Ogro <em>em 3 linhas</em></h2>
-  <p class="manifesto">Burger artesanal <span>que chega em casa</span> no Rio de Janeiro.<br>Só delivery: <span>a mesa é a sua.</span><br>Isso resolve teu dia.</p>
-  <p class="clima">A gente quer ver o <b style="color:var(--ink)">sentimento, não o anúncio</b>: a fome, a preguiça de cozinhar, a sacola chegando, a primeira mordida, a turma no sofá. Fale do seu jeito: se ficar com cara de propaganda, perde a graça.</p>
-</section>
+<section id="detalhes">
+  <h2>Quer os <em>detalhes?</em></h2>
+  <p class="sub">Abra só o que precisar. Tem exemplo em vídeo em cada um.</p>
 
-<section id="fotos">
-  <h2>As <em>10 fotos</em></h2>
-  <p class="sub">De dia, perto da janela. À noite, com a luz quente da sala. Nunca com flash. Toque no vídeo para pausar.</p>
-  <div class="shots" id="lista-shots"></div>
-</section>
+  <details class="camada">
+    <summary><span class="ic">👥</span><span><b>Fotos com a turma</b><span>Homens e mulheres comendo juntos, clima de resenha</span></span><span class="seta">▾</span></summary>
+    <div class="dentro"><p class="sub">Não precisa ser só você: a graça é a galera. Sofá, mesa, varanda, todo mundo pegando ao mesmo tempo.</p><div class="shots" id="shots-turma"></div></div>
+  </details>
 
-<section id="video">
-  <h2>O vídeo, <em>plano a plano</em></h2>
-  <p class="sub">De 15 a 30 segundos, em 5 momentos. Grave cada um separado, com 3 segundos a mais antes e depois.</p>
-  <ol class="linha">
-    <li><div class="t">0–3s</div><div><b>Antes do Ogro</b><p>A dor primeiro: a geladeira vazia, o sofá depois do trabalho, "e aí, vai pedir o quê?". Comece no meio da ação, sem "oi, gente".</p></div></li>
-    <li><div class="t">3–8s</div><div><b>A sacola chegou</b><p>A campainha, a mão pegando a sacola, o caminho até o sofá. Câmera na mão, na altura do peito.</p></div></li>
-    <li><div class="t">8–15s</div><div><b>Abrindo</b><p>A caixa, o papel saindo, o vapor, o close do recheio. Aproxime o celular em vez de dar zoom e deixe o som do papel.</p></div></li>
-    <li><div class="t">15–25s</div><div><b>A primeira mordida</b><p>O burger inteiro no quadro antes da mordida e uma reação sincera, sem fala ensaiada.</p></div></li>
-    <li><div class="t">25–30s</div><div><b>A turma</b><p>Todo mundo pegando, o sofá com a TV ligada, o "já deu por hoje". Termine com 2 segundos parado.</p></div></li>
-  </ol>
-</section>
+  <details class="camada">
+    <summary><span class="ic">🍔</span><span><b>Fotos só do burger</b><span>De cima, sozinho, a mesa cheia, o recheio</span></span><span class="seta">▾</span></summary>
+    <div class="dentro"><p class="sub">Antes de todo mundo atacar: o burger inteiro, bem montado, com luz de janela ou luz quente da sala. Sem flash.</p><div class="shots" id="shots-burger"></div></div>
+  </details>
 
-<section id="regras">
-  <h2>Faça <em>e não faça</em></h2>
-  <div class="fn">
-    <div class="box faca"><h3>Faça</h3><ul>
-      <li>Celular na vertical, lente 1x e lente limpa.</li>
-      <li>Luz de janela de dia ou luz quente à noite.</li>
-      <li>O burger inteiro, bem montado, antes de morder.</li>
-      <li>O som real: a sacola, o papel, a turma rindo.</li>
-      <li>Gente comendo junto, em casa: sofá, mesa, varanda.</li>
-    </ul></div>
-    <div class="box nao"><h3>Não faça</h3><ul>
-      <li>Flash, ring light estourado ou luz branca de teto.</li>
-      <li>Filtro, beauty, marca d'água ou texto escrito na tela.</li>
-      <li>Outra marca de comida, bebida ou app em destaque. O refri do combo pode aparecer no canto, com o rótulo virado.</li>
-      <li>Desmontar o burger, misturar com outra comida ou forçar o som da mordida.</li>
-      <li>Preço ou código na tela. E nada de "vem comer aqui": o Ogro é só delivery.</li>
-    </ul></div>
-  </div>
-</section>
+  <details class="camada">
+    <summary><span class="ic">🎬</span><span><b>O vídeo, plano a plano</b><span>5 momentos, de 15 a 30 segundos</span></span><span class="seta">▾</span></summary>
+    <div class="dentro">
+      <p class="sub">Grave cada momento separado, com uns segundos sobrando antes e depois. A gente ajuda na edição se precisar.</p>
+      <ol class="linha">
+        <li><div class="t">0–3s</div><div><b>Antes do Ogro</b><p>A fome chegando: a geladeira vazia, a turma no sofá, "e aí, vai pedir o quê?".</p></div></li>
+        <li><div class="t">3–8s</div><div><b>A sacola chegou</b><p>A campainha, a mão pegando a sacola, o caminho até a turma.</p></div></li>
+        <li><div class="t">8–15s</div><div><b>Abrindo</b><p>A caixa, o papel saindo, o vapor, o close do recheio.</p></div></li>
+        <li><div class="t">15–25s</div><div><b>A primeira mordida</b><p>De alguém da turma, com a reação de verdade, sem fala ensaiada.</p></div></li>
+        <li><div class="t">25–30s</div><div><b>A resenha</b><p>Todo mundo comendo junto, rindo, o brinde. Termine com 2 segundos parado.</p></div></li>
+      </ol>
+    </div>
+  </details>
 
-<section id="temas">
-  <h2>Temas que <em>combinam</em></h2>
-  <p class="sub">São os quadros que já rodam no perfil. Escolha um com a gente.</p>
-  <div class="temas" id="lista-temas"></div>
-  <p class="dica-scroll">Arraste para o lado para ver todos →</p>
-</section>
+  <details class="camada">
+    <summary><span class="ic">💡</span><span><b>Ideias de tema</b><span>Os quadros que já rodam no perfil</span></span><span class="seta">▾</span></summary>
+    <div class="dentro"><div class="temas" id="lista-temas"></div><p class="sub" style="font-size:13px;margin:4px 0 0">Arraste pro lado →</p></div>
+  </details>
 
-<section id="refs">
-  <h2>Referências <em>em vídeo</em></h2>
-  <p class="sub">Takes reais do Ogro, para você ver o ângulo, a luz e o tamanho do burger no quadro.</p>
-  <div class="galeria" id="refs-reais"></div>
+  <details class="camada">
+    <summary><span class="ic">✨</span><span><b>Dicas que fazem diferença</b><span>Luz, som, celular e o que vale evitar</span></span><span class="seta">▾</span></summary>
+    <div class="dentro"><div class="dicas">
+      <div class="boa"><h3>Fica lindo quando</h3><ul>
+        <li>O celular está na vertical, lente 1x e lente limpa.</li>
+        <li>A luz vem da janela de dia, ou de um abajur à noite.</li>
+        <li>O burger aparece inteiro antes da primeira mordida.</li>
+        <li>O som é o de verdade: a sacola, o papel, a turma rindo.</li>
+      </ul></div>
+      <div class="evita"><h3>Melhor evitar</h3><ul>
+        <li>Flash e luz branca de teto: deixam o burger sem graça.</li>
+        <li>Filtro, marca d'água ou texto na tela: a gente edita depois.</li>
+        <li>Outra marca de comida ou bebida em destaque. O refri do combo pode ficar no canto, com o rótulo virado.</li>
+        <li>Preço ou código na tela, e falar de comer "no restaurante": o Ogro é só delivery.</li>
+      </ul></div>
+    </div></div>
+  </details>
 
-  <h3 class="bloco">Cenas em casa</h3>
-  <p class="aviso-ia"><b>Referência de ângulo (IA).</b> Estas cenas foram geradas só para mostrar onde fica a câmera e o clima. O seu conteúdo é gravado de verdade.</p>
-  <div class="galeria" id="refs-ia"></div>
-
-  <h3 class="bloco">De outras marcas e criadores</h3>
-  <p class="sub">Abra para ver o ritmo. Copie a ideia de câmera e de luz, nunca o conteúdo.</p>
-  <div class="links" id="refs-ext"></div>
+  <details class="camada">
+    <summary><span class="ic">▶️</span><span><b>Referências em vídeo</b><span>Takes reais do Ogro e de outros criadores</span></span><span class="seta">▾</span></summary>
+    <div class="dentro">
+      <h4 class="bl">Takes reais do Ogro</h4>
+      <div class="galeria" id="refs-reais"></div>
+      <p class="aviso-ia"><b>Referência de ângulo (IA).</b> Estas cenas em casa foram geradas só para mostrar onde fica a câmera e o clima. O seu conteúdo é gravado de verdade.</p>
+      <div class="galeria" id="refs-ia"></div>
+      <h4 class="bl">De outras marcas e criadores</h4>
+      <p class="sub" style="font-size:14px">Para ver o ritmo. Copie a ideia de câmera e de luz, nunca o conteúdo.</p>
+      <div class="links" id="refs-ext"></div>
+    </div>
+  </details>
 </section>
 
 <section id="resumo">
   <div class="resumo">
     <h2>Antes de <em>mandar</em></h2>
     <ul>
-      <li>1 vídeo vertical de 15 a 30 s, no tema combinado</li>
-      <li>5 a 10 fotos reais, sem filtro</li>
-      <li>Tudo como arquivo original: documento no WhatsApp ou link do Drive</li>
-      <li>Até 2 dias depois de receber o pedido</li>
+      <li>1 vídeo vertical de 15 a 30 s, com a turma</li>
+      <li>5 a 10 fotos: com a galera e só do burger</li>
+      <li>Tudo original: documento no WhatsApp ou link do Drive</li>
+      <li>Até 2 dias depois do pedido</li>
       <li>Post e stories marcando o @ogro.steaks</li>
     </ul>
   </div>
-  <p class="sub" style="margin-top:14px;font-size:14px">As fotos e os vídeos podem aparecer no perfil e nos anúncios do Ogro, sempre com o seu crédito. Se você não quiser algum uso, avise antes. Se a gente precisar, vai pedir para você (e para quem aparecer com você) assinar o <a href="termo-autorizacao-imagem-ogro.pdf" target="_blank" rel="noopener" style="color:var(--ink);font-weight:700">termo de autorização de uso de imagem (PDF)</a>. Em 24/12 só a unidade da Lapa abre e em 31/12 todas ficam fechadas.</p>
+  <p class="letra">As fotos e os vídeos podem aparecer no perfil e nos anúncios do Ogro, sempre com o seu crédito. Se você não quiser algum uso, é só avisar antes. Se precisar, a gente vai pedir para você (e para quem aparecer com você) assinar o <a href="termo-autorizacao-imagem-ogro.pdf" target="_blank" rel="noopener">termo de autorização de uso de imagem (PDF)</a>. Em 24/12 só a unidade da Lapa abre e em 31/12 todas ficam fechadas.</p>
 </section>
 
-<footer>
-  <img src="logo.svg" alt="Ogro Steaks" width="99" height="22">
-  De um ogro pra outro · @ogro.steaks
-</footer>
+<footer>De um ogro pra outro 🍔 · @ogro.steaks</footer>
 </div>
 
 <script>
 (function(){
   var V = 'v/';
+  var CIMA = '<svg viewBox="0 0 120 150" aria-hidden="true"><rect x="38" y="4" width="44" height="22" rx="5" fill="#1A1A1A"/><path d="M60 28v18" stroke="#B22222" stroke-width="3" stroke-dasharray="4 4"/><rect x="18" y="52" width="84" height="84" rx="6" fill="#d9c29a"/><circle cx="60" cy="94" r="27" fill="#c98a3c"/><circle cx="60" cy="94" r="19" fill="#e0a855"/></svg>';
+  var MESA = '<svg viewBox="0 0 120 150" aria-hidden="true"><rect x="38" y="2" width="44" height="20" rx="5" fill="#1A1A1A"/><path d="M60 24v12" stroke="#B22222" stroke-width="3" stroke-dasharray="4 4"/><rect x="8" y="40" width="104" height="104" rx="8" fill="#b88d5c"/><g fill="#c98a3c"><circle cx="36" cy="66" r="15"/><circle cx="84" cy="66" r="15"/><circle cx="36" cy="118" r="15"/><circle cx="84" cy="118" r="15"/></g><g fill="#e8c46a"><rect x="53" y="80" width="14" height="24" rx="3"/></g></svg>';
+  var TURMA = [
+    {t:'A turma no sofá', a:'por cima do ombro', l:'abajur + TV', fm:'9:16', ref:'ia-sofa-de-costas'},
+    {t:'Todo mundo pegando junto', a:'de cima, celular reto', l:'luz quente', fm:'4:5', ref:'ia-turma-maos'},
+    {t:'A primeira mordida de alguém', a:'de lado, altura do rosto', l:'janela na frente', fm:'9:16', ref:'r-mordido-na-mao'},
+    {t:'A resenha na varanda', a:'altura da mesa', l:'luz da noite', fm:'9:16', ref:'ia-varanda-rio'},
+    {t:'A sacola chegando', a:'POV, altura do peito', l:'luz da sala', fm:'9:16', ref:'ia-sacola-chegou'}
+  ];
+  var BURGER = [
+    {t:'De cima (flat lay)', a:'celular reto em cima', l:'janela de lado', fm:'4:5', svg:CIMA},
+    {t:'A mesa cheia de cima', a:'em pé, celular reto', l:'luz quente', fm:'4:5', svg:MESA},
+    {t:'O burger sozinho', a:'altura do burger', l:'luz quente', fm:'4:5', ref:'r-tabua-luzes'},
+    {t:'O burger aberto', a:'45°, a 30 cm', l:'janela de lado', fm:'4:5', ref:'r-abre-recheio'},
+    {t:'Close do recheio', a:'bem perto, sem zoom', l:'janela de lado', fm:'9:16', ref:'r-aperta-queijo'}
+  ];
   var REAIS = [
     {f:'r-abre-recheio', t:'A mão abre o burger', d:'Close do recheio com luz de lado.'},
-    {f:'r-aperta-queijo', t:'O queijo escorre', d:'O burger na mão, bem perto, a 45°.'},
+    {f:'r-aperta-queijo', t:'O queijo escorre', d:'Na mão, bem perto, a 45°.'},
     {f:'r-mordido-na-mao', t:'Depois da mordida', d:'A mão vira o burger mordido.'},
     {f:'r-maos-levantam', t:'As mãos levantam', d:'Altura da mesa, burger inteiro.'},
     {f:'r-close-mordido', t:'Close do mordido', d:'As duas mãos, o recheio aparecendo.'},
-    {f:'r-sacola-kit', t:'Sacola e kit', d:'O que chega: sacola, batata, nuggets.'},
-    {f:'r-tabua-luzes', t:'Burger na tábua', d:'Luz colorida no fundo, câmera parada.'}
+    {f:'r-sacola-kit', t:'Sacola e kit', d:'Sacola, batata e nuggets.'},
+    {f:'r-tabua-luzes', t:'Burger na tábua', d:'Luz colorida no fundo.'}
   ];
   var IA = [
     {f:'ia-sacola-chegou', t:'A sacola chegou', d:'POV: da porta até o sofá.'},
@@ -685,55 +684,44 @@
     {f:'ia-casa-natal', t:'Em casa, com luzinha', d:'Luz de Natal desfocada atrás.'}
   ];
   var EXT = [
-    {e:'Produto', t:'Top 3 burgers do ano', q:'Guia do Hambúrguer', u:'https://www.youtube.com/shorts/GSZHQKpl_CU', c:'Close do recheio e o burger aberto na mão antes da mordida.'},
-    {e:'Produto', t:'Queijo escorrendo', q:'Turco Hamburgueria', u:'https://www.youtube.com/shorts/7rADpzPRN6U', c:'Macro lento do queijo e do molho, burger no centro.'},
-    {e:'Produto', t:'Crosta da carne', q:'@bullguer', u:'https://www.instagram.com/bullguer/', c:'Close da carne na altura do olho.'},
-    {e:'Pedido chegando', t:'O delivery mandou bem?', q:'Guia do Hambúrguer', u:'https://www.youtube.com/shorts/9hdBlOKmmAg', c:'A porta, a embalagem abrindo e como o burger chegou.'},
-    {e:'Pedido chegando', t:'Chegou impecável em casa', q:'Guia do Hambúrguer', u:'https://www.youtube.com/shorts/aMrpZT2EnyE', c:'Unboxing em casa no clima de fim de ano.'},
-    {e:'Pedido chegando', t:'Pedido surpresa', q:'KarissaEats', u:'https://www.youtube.com/shorts/slsKhuHz1Xw', c:'As sacolas reveladas uma a uma, corte rápido.'},
-    {e:'Primeira mordida', t:'Sem roteiro', q:'Keith Lee', u:'https://www.instagram.com/keith_lee125/', c:'Reação honesta, câmera fixa, pedido na mão.'},
-    {e:'Primeira mordida', t:'Várias primeiras mordidas', q:'Omaha Steaks', u:'https://www.youtube.com/shorts/kvGAYRUggAM', c:'Pessoas reais reagindo, corte seco.'},
-    {e:'Primeira mordida', t:'Provando o top 3', q:'Ju Holliday', u:'https://www.youtube.com/shorts/stq8dH_H20k', c:'Ranking caseiro, em português natural.'},
     {e:'Com a turma', t:'Uma festa só com hambúrguer', q:'Guilherme Marques', u:'https://www.youtube.com/shorts/Y8WlUKWwIwA', c:'Burgers passando de mão em mão.'},
     {e:'Com a turma', t:'Mesa cheia com os amigos', q:'foodieholly', u:'https://www.youtube.com/shorts/5JEId00IGG0', c:'De cima da mesa, mãos entrando.'},
     {e:'Fim de ano', t:'Recebendo os amigos', q:'Madeline May', u:'https://www.youtube.com/shorts/aN3vmc5ilM8', c:'Luz quente, câmera na mão acompanhando a chegada.'},
     {e:'Fim de ano', t:'Ano Novo com comida de mão', q:'Nosso Lar · Isa Nicacio', u:'https://www.youtube.com/shorts/iLGMora8XFk', c:'A mesa vista de cima, em 17 segundos.'},
-    {e:'Dica de luz', t:'Apague a luz, use a janela', q:'grainsschool', u:'https://www.youtube.com/shorts/sGGsaUDi6Dg', c:'Luz de lado e um guardanapo branco rebatendo a sombra.'},
-    {e:'Dica de luz', t:'Foto de comida no celular', q:'Digital Photography School', u:'https://www.digital-photography-school.com/smartphone-food-photography-for-social-media/', c:'Janela de lado. Burger alto se fotografa mais de baixo.'},
-    {e:'Dica de luz', t:'10 dicas pra fotografar burger', q:'Expert Photography', u:'https://www.expertphotography.com/burger-photography', c:'Na altura do olho ele fica alto; a 45° aparece o recheio.'}
-  ];
-  var SHOTS = [
-    {t:'A sacola chegando', a:'POV, altura do peito', l:'luz da sala', fm:'9:16', ref:'ia-sacola-chegou'},
-    {t:'O burger aberto', a:'45°, a 30 cm', l:'janela de lado', fm:'4:5', ref:'r-abre-recheio'},
-    {t:'Abrindo a embalagem', a:'de cima, inclinado', l:'janela de lado', fm:'4:5', ref:'r-sacola-kit'},
-    {t:'Close do recheio', a:'bem perto, sem zoom', l:'janela de lado', fm:'4:5', ref:'r-aperta-queijo'},
-    {t:'Você comendo', a:'de lado, altura do rosto', l:'janela na frente', fm:'9:16', ref:'r-mordido-na-mao'},
-    {t:'O mordido na mão', a:'altura do peito', l:'luz quente', fm:'4:5', ref:'r-close-mordido'},
-    {t:'A turma no sofá', a:'por cima do ombro', l:'abajur + TV', fm:'9:16', ref:'ia-sofa-de-costas'},
-    {t:'A mesa de cima', a:'de cima, celular reto', l:'luz quente', fm:'4:5', ref:'ia-turma-maos'},
-    {t:'O brinde', a:'de lado', l:'luzinha ao fundo', fm:'9:16', ref:'ia-casa-natal'},
-    {t:'Tudo o que chegou', a:'altura da mesa', l:'luz quente', fm:'4:5', ref:'r-tabua-luzes'}
+    {e:'Produto', t:'Top 3 burgers do ano', q:'Guia do Hambúrguer', u:'https://www.youtube.com/shorts/GSZHQKpl_CU', c:'Close do recheio e o burger aberto na mão.'},
+    {e:'Produto', t:'Queijo escorrendo', q:'Turco Hamburgueria', u:'https://www.youtube.com/shorts/7rADpzPRN6U', c:'Macro lento do queijo, burger no centro.'},
+    {e:'Produto', t:'Crosta da carne', q:'@bullguer', u:'https://www.instagram.com/bullguer/', c:'Close da carne na altura do olho.'},
+    {e:'Pedido chegando', t:'O delivery mandou bem?', q:'Guia do Hambúrguer', u:'https://www.youtube.com/shorts/9hdBlOKmmAg', c:'A porta, a embalagem abrindo, como chegou.'},
+    {e:'Pedido chegando', t:'Chegou impecável em casa', q:'Guia do Hambúrguer', u:'https://www.youtube.com/shorts/aMrpZT2EnyE', c:'Unboxing em casa no clima de fim de ano.'},
+    {e:'Pedido chegando', t:'Pedido surpresa', q:'KarissaEats', u:'https://www.youtube.com/shorts/slsKhuHz1Xw', c:'As sacolas reveladas uma a uma.'},
+    {e:'Primeira mordida', t:'Sem roteiro', q:'Keith Lee', u:'https://www.instagram.com/keith_lee125/', c:'Reação honesta, câmera fixa.'},
+    {e:'Primeira mordida', t:'Várias primeiras mordidas', q:'Omaha Steaks', u:'https://www.youtube.com/shorts/kvGAYRUggAM', c:'Pessoas reais reagindo, corte seco.'},
+    {e:'Primeira mordida', t:'Provando o top 3', q:'Ju Holliday', u:'https://www.youtube.com/shorts/stq8dH_H20k', c:'Ranking caseiro, em português natural.'},
+    {e:'Dica de luz', t:'Apague a luz, use a janela', q:'grainsschool', u:'https://www.youtube.com/shorts/sGGsaUDi6Dg', c:'Luz de lado e guardanapo branco rebatendo.'},
+    {e:'Dica de luz', t:'Foto de comida no celular', q:'Digital Photography School', u:'https://www.digital-photography-school.com/smartphone-food-photography-for-social-media/', c:'Janela de lado; burger alto, mais de baixo.'},
+    {e:'Dica de luz', t:'10 dicas pra fotografar burger', q:'Expert Photography', u:'https://www.expertphotography.com/burger-photography', c:'Altura do olho deixa o burger alto.'}
   ];
   var TEMAS = [
-    {t:'Já deu por hoje', q:'Sexta', p:'O fim de uma semana pesada: o cansaço, o trânsito, a geladeira vazia. Depois, a sacola no sofá.', g:'a bolsa jogada no sofá', f:'a primeira mordida'},
-    {t:'Já deu por 2026', q:'Fim de dezembro', p:'O ano que cansou todo mundo. A turma fecha o ano em casa, sem cozinhar.', g:'a lista do que deu errado', f:'o brinde com os burgers'},
-    {t:'A ceia que ninguém quer cozinhar', q:'Natal', p:'A família discutindo quem cozinha. O Ogro chega e a discussão acaba.', g:'a pia cheia', f:'a mesa com os burgers'},
-    {t:'A dieta começa segunda', q:'Entre o Natal e o Ano Novo', p:'A promessa de sempre, adiada com honestidade.', g:'o tênis de corrida no canto', f:'a mordida, sem culpa'},
-    {t:'Janeiro sem fogão', q:'Janeiro', p:'Calor, férias e preguiça. Ninguém liga o fogão em janeiro no Rio.', g:'o ventilador e o fogão coberto', f:'o pedido chegando'},
-    {t:'Cara de casa', q:'Sábado', p:'Noite de série, a turma, o sofá: uma cena que todo mundo reconhece.', g:'"qual episódio a gente parou?"', f:'todo mundo pegando junto'},
-    {t:'POV: o pedido chegou', q:'Qualquer dia', p:'Do interfone até a primeira mordida, em primeira pessoa.', g:'a campainha', f:'o close do recheio'},
-    {t:'A primeira mordida', q:'Qualquer dia', p:'A reação honesta de quem nunca provou, sem roteiro.', g:'"nunca comi Ogro"', f:'a cara depois da mordida'},
-    {t:'Ogro Mordidão', q:'Com a turma', p:'Quem dá a maior mordida no McManis? A turma decide, e a regra aparece na hora.', g:'a regra na hora', f:'o burger depois das mordidas'},
-    {t:'Surpreende eu', q:'Com a turma', p:'A dor: "nunca sei o que pedir". O pedido chega com a escolha do Ogro.', g:'a turma discutindo o pedido', f:'a reação ao abrir a sacola'}
+    {t:'Já deu por hoje', q:'Sexta', p:'O fim de uma semana pesada. A turma se joga no sofá e o pedido chega.', g:'todo mundo largado no sofá', f:'a primeira mordida'},
+    {t:'Já deu por 2026', q:'Fim de dezembro', p:'O ano que cansou todo mundo. A galera fecha o ano em casa, sem cozinhar.', g:'a lista do que deu errado', f:'o brinde com os burgers'},
+    {t:'A ceia que ninguém quer cozinhar', q:'Natal', p:'Ninguém quer ir pro fogão. O Ogro chega e a discussão acaba.', g:'a pia cheia', f:'a mesa com os burgers'},
+    {t:'Cara de casa', q:'Sábado', p:'Noite de série com a turma: uma cena que todo mundo reconhece.', g:'"qual episódio a gente parou?"', f:'todo mundo pegando junto'},
+    {t:'A primeira mordida', q:'Qualquer dia', p:'A reação honesta de quem nunca provou. Vale filmar a turma inteira.', g:'"nunca comi Ogro"', f:'as caras depois da mordida'},
+    {t:'Ogro Mordidão', q:'Com a turma', p:'Quem da galera dá a maior mordida no McManis?', g:'a regra na hora', f:'o burger depois das mordidas'},
+    {t:'Surpreende eu', q:'Com a turma', p:'"Nunca sei o que pedir." O pedido chega e a turma descobre junto.', g:'a galera discutindo o pedido', f:'a reação ao abrir a sacola'},
+    {t:'Janeiro sem fogão', q:'Janeiro', p:'Calor, férias e preguiça. Ninguém liga o fogão em janeiro no Rio.', g:'o ventilador ligado', f:'o pedido chegando'}
   ];
   function esc(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/"/g,'&quot;');}
   function mini(f, label){
     var tg = f.indexOf('ia-')===0 ? '<span class="tag ia">ângulo · IA</span>' : '<span class="tag real">real do Ogro</span>';
     return '<div class="mini"><video muted loop playsinline preload="none" poster="'+V+f+'.jpg" aria-label="'+esc(label)+'"><source src="'+V+f+'.mp4" type="video/mp4"></video>'+tg+'</div>';
   }
-  document.getElementById('lista-shots').innerHTML = SHOTS.map(function(s,i){
-    return '<article class="shot">'+mini(s.ref, s.t)+'<div class="txt"><span class="num">'+String(i+1).padStart(2,'0')+'</span><h3>'+esc(s.t)+'</h3><div class="pills"><span><b>ângulo</b> '+esc(s.a)+'</span><span><b>luz</b> '+esc(s.l)+'</span><span><b>'+s.fm+'</b></span></div></div></article>';
-  }).join('');
+  function shot(s){
+    var m = s.svg ? '<div class="esboco">'+s.svg+'<span class="tag">esquema</span></div>' : mini(s.ref, s.t);
+    return '<article class="shot">'+m+'<div class="txt"><h3>'+esc(s.t)+'</h3><div class="pills"><span><b>ângulo</b> '+esc(s.a)+'</span><span><b>luz</b> '+esc(s.l)+'</span><span><b>'+s.fm+'</b></span></div></div></article>';
+  }
+  document.getElementById('shots-turma').innerHTML = TURMA.map(shot).join('');
+  document.getElementById('shots-burger').innerHTML = BURGER.map(shot).join('');
   document.getElementById('lista-temas').innerHTML = TEMAS.map(function(t){
     return '<article class="tema"><span class="quando">'+esc(t.q)+'</span><h3>'+esc(t.t)+'</h3><p>'+esc(t.p)+'</p><div class="gf"><b>Abre com</b> '+esc(t.g)+'. <b>Fecha com</b> '+esc(t.f)+'.</div></article>';
   }).join('');
@@ -749,9 +737,7 @@
   function toca(v){ var p = v.play(); if (p && p.catch) p.catch(function(){}); }
   if ('IntersectionObserver' in window && !calmo){
     var io = new IntersectionObserver(function(es){
-      es.forEach(function(e){
-        if (e.isIntersecting && !e.target.dataset.pausado) toca(e.target); else e.target.pause();
-      });
+      es.forEach(function(e){ if (e.isIntersecting && !e.target.dataset.pausado) toca(e.target); else e.target.pause(); });
     }, {threshold:.35});
     vids.forEach(function(v){ io.observe(v); });
   }
@@ -760,7 +746,7 @@
       if (v.paused){ delete v.dataset.pausado; toca(v); } else { v.dataset.pausado = '1'; v.pause(); }
     });
   });
-  if (calmo){ var h = document.querySelector('.hero video'); if (h){ h.removeAttribute('autoplay'); h.pause(); } }
+  if (calmo){ var h = document.querySelector('.midia video'); if (h){ h.removeAttribute('autoplay'); h.pause(); } }
 })();
 </script>
 </body>
