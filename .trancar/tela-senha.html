@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
 <title>Caderno · Acesso restrito</title>
-<script>window.OGRO_TEMA_V=2;try{var t=localStorage.getItem('ogro-tema');if(t==='claro'||t==='escuro')document.documentElement.setAttribute('data-tema',t)}catch(e){}</script>
+<script>window.OGRO_TEMA_V=3;try{var t=localStorage.getItem('ogro-tema');if(t==='claro'||t==='escuro')document.documentElement.setAttribute('data-tema',t)}catch(e){}</script>
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
 html,body{height:100%}
@@ -34,7 +34,7 @@ html[data-tema=claro] .err{color:#A3231F}
 #ogro-tema-btn svg{width:21px;height:21px;flex:none;display:block}
 #ogro-tema-btn .ot-tx{white-space:nowrap}
 html[data-tema=claro] #ogro-tema-btn{border-color:#1A1A1A;background:#8B1A1A;color:#FFF8EE}
-@media (max-width:600px){#ogro-tema-btn{width:50px;height:50px;padding:0}#ogro-tema-btn .ot-tx{display:none}#ogro-tema-btn svg{width:25px;height:25px}}
+@media (max-width:600px){#ogro-tema-btn{top:auto;bottom:var(--ot-bot,max(14px,calc(env(safe-area-inset-bottom) + 14px)));right:max(14px,env(safe-area-inset-right));width:48px;height:48px;min-width:48px;padding:0}#ogro-tema-btn .ot-tx{display:none}#ogro-tema-btn svg{width:24px;height:24px}#ogro-tema-btn.ot-oculto{transform:translateY(calc(100% + 40px));opacity:0;pointer-events:none}#ogro-tema-btn{transition:transform .25s,opacity .25s}}
 @media print{#ogro-tema-btn{display:none}}
 </style>
 </head>
