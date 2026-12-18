@@ -139,20 +139,57 @@
   .grupo{margin-top:22px}
   .grupo h3{font-family:"Anton",Impact,sans-serif;font-weight:400;text-transform:uppercase;font-size:22px;line-height:1.05;margin:0 0 4px}
   .grupo > p{margin:0 0 10px;color:var(--mute);font-size:15px}
-  .mb{columns:2;column-gap:10px}
-  .mb figure{break-inside:avoid;margin:0 0 10px;background:var(--card2);border:1px solid var(--line);border-radius:14px;overflow:hidden}
-  .mb img{width:100%;height:auto;background:#e9e0d2}
-  .mb figcaption{padding:7px 9px 9px;font-size:13px;line-height:1.35}
-  .mb figcaption b{display:block;font-size:13.5px;font-weight:600}
+  .grupo-cab{display:flex;align-items:baseline;justify-content:space-between;gap:10px}
+  .grupo-cab .conta{flex:none;font-size:12px;font-weight:700;color:var(--mute);white-space:nowrap}
+  .grupo > p{margin:0 0 8px;font-size:14px;line-height:1.4}
+  .mb{display:flex;gap:8px;overflow-x:auto;scroll-snap-type:x mandatory;padding:2px 2px 8px;margin:0 -2px;scrollbar-width:thin;overscroll-behavior-x:contain}
+  .mb figure{flex:0 0 148px;scroll-snap-align:start;margin:0;background:var(--card2);border:1px solid var(--line);border-radius:12px;overflow:hidden;display:flex;flex-direction:column}
+  .mb .abre{all:unset;display:block;cursor:zoom-in;position:relative}
+  .mb .abre:focus-visible{outline:3px solid #C4A46C;outline-offset:-3px}
+  .mb img{display:block;width:100%;aspect-ratio:4/5;height:auto;object-fit:cover;background:#e9e0d2}
+  .mb .abre::after{content:"⤢";position:absolute;right:6px;bottom:6px;width:22px;height:22px;border-radius:50%;background:rgba(0,0,0,.55);color:#fff;font-size:13px;line-height:22px;text-align:center}
+  .mb figcaption{padding:6px 8px 8px;font-size:12.5px;line-height:1.3}
+  .mb figcaption b{display:block;font-size:12.5px;font-weight:600}
+  .mb figcaption .cred{margin-top:2px;font-size:11px;line-height:1.25}
   .cred{display:block;margin-top:4px;font-size:11.5px;color:var(--mute)}
   .cred a{color:var(--mute)}
-  .ig-embeds{display:grid;grid-template-columns:1fr;gap:14px;margin-top:10px}
-  .ig-embeds .ig{min-width:0;background:var(--card2);border:1px solid var(--line);border-radius:14px;overflow:hidden;padding:10px}
-  .ig-embeds .ig > p{margin:0 0 8px;font-size:13px;line-height:1.35}
-  .ig-embeds .ig > p b{display:block;font-size:13.5px}
-  .ig-embeds .instagram-media,.ig-embeds iframe{min-width:0!important;max-width:100%!important;width:100%!important;margin:0!important;box-sizing:border-box}
-  .ig-embeds blockquote.instagram-media{background:#fff;border:1px solid #dbdbdb;border-radius:10px;padding:14px;font-size:13px}
-  .ig-embeds blockquote.instagram-media a{color:#8B1A1A;font-weight:600}
+  .arraste{font-size:12px;color:var(--mute);margin:0}
+  /* posts do Instagram: lista enxuta, embed só quando pedir */
+  .igs{display:grid;gap:8px;margin-top:6px}
+  .igc{background:var(--card2);border:1px solid var(--line);border-radius:12px;padding:9px 11px;font-size:13.5px;line-height:1.35;min-width:0}
+  .igc .topo{display:flex;align-items:baseline;justify-content:space-between;gap:8px}
+  .igc .marca{font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--kraft-tx)}
+  .igc b{display:block}
+  .igc .ver{flex:none;font-size:13px;font-weight:700;color:var(--ink)}
+  .igc span.o{color:var(--mute)}
+  .igc details{margin-top:6px}
+  .igc summary{display:inline;cursor:pointer;font-size:13px;font-weight:600;color:var(--mute);list-style:none}
+  .igc summary::-webkit-details-marker{display:none}
+  .igc .emb{margin-top:8px;max-width:400px}
+  .igc .instagram-media,.igc iframe{min-width:0!important;max-width:100%!important;width:100%!important;margin:0!important;box-sizing:border-box}
+  .igc blockquote.instagram-media{background:#fff;border:1px solid #dbdbdb;border-radius:10px;padding:12px;font-size:13px}
+  /* marcas compactas */
+  details.marcas-d{margin-top:22px}
+  .marcas{display:grid;gap:0;margin-top:4px}
+  .marcas h4{font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--kraft-tx);margin:10px 0 2px}
+  .marcas a{display:block;padding:6px 0;border-top:1px solid var(--line);text-decoration:none;color:var(--ink);font-size:13.5px;line-height:1.35}
+  .marcas a span{color:var(--mute)}
+  /* foto ampliada */
+  .lb{position:fixed;inset:0;z-index:50;background:rgba(10,8,6,.88);display:none;align-items:center;justify-content:center;padding:16px}
+  .lb.aberta{display:flex}
+  .lb .caixa{position:relative;background:var(--card);color:var(--ink);border-radius:16px;max-width:min(560px,100%);max-height:100%;overflow:auto;box-shadow:0 10px 40px rgba(0,0,0,.5)}
+  .lb img{display:block;width:100%;height:auto;max-height:70vh;object-fit:contain;background:#111}
+  .lb .info{padding:10px 14px 14px;font-size:14px;line-height:1.4}
+  .lb .info b{display:block;font-size:16px}
+  .lb .info .grupo-n{font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--mute)}
+  .lb .info .cred{font-size:12.5px;margin-top:6px}
+  .lb .info .cred a{color:var(--ink);font-weight:600}
+  .lb button{all:unset;cursor:pointer;position:absolute;width:40px;height:40px;border-radius:50%;background:rgba(0,0,0,.6);color:#fff;font-size:20px;line-height:40px;text-align:center}
+  .lb button:focus-visible{outline:3px solid #C4A46C}
+  .lb .fecha{top:8px;right:8px}
+  .lb .ant{left:8px;top:calc(35vh - 20px)}
+  .lb .prox{right:8px;top:calc(35vh - 20px)}
+  .lb .pos{font-size:12px;color:var(--mute);margin-top:4px}
   .shot .foto{background:#e9e0d2;overflow:hidden;position:relative}
   .shot .foto img{width:100%;height:auto}
   .shot .foto .tag{position:absolute;left:6px;bottom:6px}
@@ -178,8 +215,10 @@
     .dicas{grid-template-columns:1fr 1fr}
     .galeria{grid-template-columns:repeat(4,1fr)}
     .links{grid-template-columns:1fr 1fr}
-    .mb{columns:4}
-    .ig-embeds{grid-template-columns:repeat(2,minmax(0,1fr))}
+    .mb figure{flex-basis:196px}
+    .igs{grid-template-columns:1fr 1fr}
+    .marcas{grid-template-columns:1fr 1fr 1fr;column-gap:18px}
+    .marcas h4{grid-column:1/-1}
   }
   @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 </style>
@@ -622,16 +661,15 @@
   <div id="grupos-vibe"></div>
 
   <div class="grupo">
-    <h3>Posts de hamburguerias que deram certo</h3>
-    <p>Posts públicos, mostrados pelo próprio Instagram. Repare em quem aparece, onde a câmera está e como a luz bate. Se não carregar, toque no link.</p>
-    <div class="ig-embeds" id="ig-embeds"></div>
+    <div class="grupo-cab"><h3>Posts que deram certo</h3><span class="conta" id="ig-conta"></span></div>
+    <p>Posts públicos de hamburguerias. Repare em quem aparece, onde a câmera está e como a luz bate.</p>
+    <div class="igs" id="ig-embeds"></div>
   </div>
 
-  <div class="grupo">
-    <h3>Hamburguerias pra se inspirar</h3>
-    <p>Dá uma olhada no perfil delas antes de gravar. Pegue a ideia de luz, ângulo e atitude, nunca o conteúdo.</p>
-    <div class="links" id="marcas"></div>
-  </div>
+  <details class="camada marcas-d">
+    <summary><span class="ic">📍</span><span><b>Hamburguerias pra se inspirar</b><span>11 perfis. Pegue a ideia de luz, ângulo e atitude, nunca o conteúdo.</span></span><span class="seta">▾</span></summary>
+    <div class="dentro"><div class="marcas" id="marcas"></div></div>
+  </details>
 </section>
 
 <section id="detalhes">
@@ -713,6 +751,16 @@
   </div>
   <p class="letra">As fotos e os vídeos podem aparecer no perfil e nos anúncios do Ogro, sempre com o seu crédito. Se você não quiser algum uso, é só avisar antes. Se precisar, a gente vai pedir para você (e para quem aparecer com você) assinar o <a href="termo-autorizacao-imagem-ogro.pdf" target="_blank" rel="noopener">termo de autorização de uso de imagem (PDF)</a>. Em 24/12 só a unidade da Lapa abre e em 31/12 todas ficam fechadas.</p>
 </section>
+
+<div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Foto de referência ampliada" hidden>
+  <div class="caixa">
+    <img id="lb-img" alt="">
+    <button type="button" class="fecha" id="lb-fecha" aria-label="Fechar">✕</button>
+    <button type="button" class="ant" id="lb-ant" aria-label="Foto anterior">‹</button>
+    <button type="button" class="prox" id="lb-prox" aria-label="Próxima foto">›</button>
+    <div class="info" id="lb-info"></div>
+  </div>
+</div>
 
 <footer>De um ogro pra outro 🍔 · @ogro.steaks<br><span style="font-size:12px">Fotos de referência: posts públicos de outras marcas e autores, via Pinterest e Instagram. Os direitos são dos autores.</span></footer>
 </div>
@@ -859,11 +907,40 @@
     return '<a class="link" href="'+x.u+'" target="_blank" rel="noopener"><span class="eixo">'+esc(x.e)+'</span><b>'+esc(x.t)+'</b><span>'+esc(x.c)+' · '+esc(x.q)+' ↗</span></a>';
   }).join('');
 
-  document.getElementById('grupos-vibe').innerHTML = GRUPOS.map(function(g){
-    return '<div class="grupo"><h3>'+esc(g.t)+'</h3><p>'+esc(g.p)+'</p><div class="mb">'+g.ids.map(function(id){
-      var r = MB[id]; return '<figure>'+fotoMB(id)+'<figcaption><b>'+esc(r.t)+'</b>'+esc(r.d)+cred(r)+'</figcaption></figure>';
+  function credCurto(r){ return '<span class="cred">Ref.: '+(r.m?esc(r.m):'autor desconhecido')+' · via Pinterest</span>'; }
+  document.getElementById('grupos-vibe').innerHTML = GRUPOS.map(function(g, gi){
+    return '<div class="grupo"><div class="grupo-cab"><h3>'+esc(g.t)+'</h3><span class="conta">'+g.ids.length+(g.ids.length>1?' fotos':' foto')+(g.ids.length>2?' · arraste →':'')+'</span></div><p>'+esc(g.p)+'</p><div class="mb" role="list">'+g.ids.map(function(id, k){
+      var r = MB[id]; return '<figure role="listitem"><button type="button" class="abre" data-g="'+gi+'" data-k="'+k+'" aria-label="Ampliar: '+esc(r.t)+'">'+fotoMB(id)+'</button><figcaption><b>'+esc(r.t)+'</b>'+credCurto(r)+'</figcaption></figure>';
     }).join('')+'</div></div>';
   }).join('');
+  /* foto ampliada */
+  var lb = document.getElementById('lb'), lbImg = document.getElementById('lb-img'), lbInfo = document.getElementById('lb-info'), lbG = 0, lbK = 0, lbVolta = null;
+  function lbMostra(){
+    var g = GRUPOS[lbG], r = MB[g.ids[lbK]];
+    lbImg.src = V+r.f+'.jpg'; lbImg.alt = r.t;
+    lbInfo.innerHTML = '<span class="grupo-n">'+esc(g.t)+'</span><b>'+esc(r.t)+'</b>'+esc(r.d)+cred(r)+'<div class="pos">'+(lbK+1)+' de '+g.ids.length+'</div>';
+    var um = g.ids.length < 2; document.getElementById('lb-ant').hidden = um; document.getElementById('lb-prox').hidden = um;
+  }
+  function lbAbre(gi, k, btn){ lbG = gi; lbK = k; lbVolta = btn; lbMostra(); lb.hidden = false; lb.classList.add('aberta'); document.body.style.overflow = 'hidden'; document.getElementById('lb-fecha').focus(); }
+  function lbFecha(){ lb.classList.remove('aberta'); lb.hidden = true; document.body.style.overflow = ''; lbImg.removeAttribute('src'); if (lbVolta) lbVolta.focus(); }
+  function lbPassa(d){ var n = GRUPOS[lbG].ids.length; lbK = (lbK + d + n) % n; lbMostra(); }
+  document.getElementById('grupos-vibe').addEventListener('click', function(e){ var b = e.target.closest('.abre'); if (b) lbAbre(+b.dataset.g, +b.dataset.k, b); });
+  document.getElementById('lb-fecha').addEventListener('click', lbFecha);
+  document.getElementById('lb-ant').addEventListener('click', function(){ lbPassa(-1); });
+  document.getElementById('lb-prox').addEventListener('click', function(){ lbPassa(1); });
+  lb.addEventListener('click', function(e){ if (e.target === lb) lbFecha(); });
+  document.addEventListener('keydown', function(e){
+    if (lb.hidden) return;
+    if (e.key === 'Escape'){ e.preventDefault(); lbFecha(); }
+    else if (e.key === 'ArrowLeft') lbPassa(-1);
+    else if (e.key === 'ArrowRight') lbPassa(1);
+    else if (e.key === 'Tab'){
+      var fs = Array.prototype.filter.call(lb.querySelectorAll('button,a[href]'), function(x){ return !x.hidden; });
+      var i = fs.indexOf(document.activeElement);
+      if (e.shiftKey && i <= 0){ e.preventDefault(); fs[fs.length-1].focus(); }
+      else if (!e.shiftKey && i === fs.length-1){ e.preventDefault(); fs[0].focus(); }
+    }
+  });
   var IG = [
     {u:'https://www.instagram.com/reel/DhEDkMeh94j/', m:'Goiko', t:'Dois na mesa, burger no meio', c:'A dupla dividindo a mesa, câmera na altura deles.'},
     {u:'https://www.instagram.com/p/DgH6_q_EfZa/', m:'Goiko', t:'Burger na mão, perto da lente', c:'A mão entra no quadro e o recheio fica virado pra câmera.'},
@@ -871,17 +948,23 @@
     {u:'https://www.instagram.com/p/Dg-I80qB3dl/', m:'Holy Burger', t:'A dupla escolhendo', c:'É no salão, mas a ideia serve em casa: os dois lado a lado no sofá, escolhendo o pedido no celular.'}
   ];
   var igBox = document.getElementById('ig-embeds');
+  document.getElementById('ig-conta').textContent = IG.length+' posts';
   igBox.innerHTML = IG.map(function(x){
-    return '<div class="ig"><p><b>'+esc(x.t)+'</b>'+esc(x.c)+'<span class="cred">Post público de '+esc(x.m)+' no Instagram</span></p><blockquote class="instagram-media" data-instgrm-permalink="'+x.u+'" data-instgrm-version="14"><a href="'+x.u+'" target="_blank" rel="noopener">Ver o post de '+esc(x.m)+' no Instagram ↗</a></blockquote></div>';
+    var h = x.u.split('/');
+    return '<div class="igc"><div class="topo"><span class="marca">'+esc(x.m)+'</span><a class="ver" href="'+x.u+'" target="_blank" rel="noopener">ver post ↗</a></div><b>'+esc(x.t)+'</b><span class="o">'+esc(x.c)+'</span><details data-u="'+x.u+'"><summary>▸ ver aqui</summary><div class="emb"></div></details></div>';
   }).join('');
   function carregaIG(){
     if (window.instgrm){ window.instgrm.Embeds.process(); return; }
-    var sc = document.createElement('script'); sc.async = true; sc.src = 'https://www.instagram.com/embed.js'; document.body.appendChild(sc);
+    if (document.getElementById('ig-js')) return;
+    var sc = document.createElement('script'); sc.id = 'ig-js'; sc.async = true; sc.src = 'https://www.instagram.com/embed.js'; document.body.appendChild(sc);
   }
-  if ('IntersectionObserver' in window){
-    var ioIG = new IntersectionObserver(function(es){ if (es.some(function(e){return e.isIntersecting;})){ ioIG.disconnect(); carregaIG(); } }, {rootMargin:'400px'});
-    ioIG.observe(igBox);
-  } else carregaIG();
+  Array.prototype.forEach.call(igBox.querySelectorAll('details'), function(d){
+    d.addEventListener('toggle', function(){
+      if (!d.open || d.dataset.ok) return; d.dataset.ok = '1';
+      d.querySelector('.emb').innerHTML = '<blockquote class="instagram-media" data-instgrm-permalink="'+d.dataset.u+'" data-instgrm-version="14"><a href="'+d.dataset.u+'" target="_blank" rel="noopener">Abrir o post no Instagram ↗</a></blockquote>';
+      carregaIG();
+    });
+  });
 
   var MARCAS = [
     {e:'Os sócios do Ogro curtem', t:'Goiko (Espanha)', h:'goiko', c:'Uma das referências de comunicação de hamburgueria lá fora.'},
@@ -896,8 +979,10 @@
     {e:'Das fotos acima', t:'Minnie Bird', h:'eatminniebird', c:'A entrega pela janela do carro.'},
     {e:'Das fotos acima', t:"Christian's Tailgate", h:'christians_tailgate', c:'Mordida com atitude, de boné.'}
   ];
+  var ultE = '';
   document.getElementById('marcas').innerHTML = MARCAS.map(function(x){
-    return '<a class="link" href="https://www.instagram.com/'+x.h+'/" target="_blank" rel="noopener"><span class="eixo">'+esc(x.e)+'</span><b>'+esc(x.t)+'</b><span>'+esc(x.c)+' · @'+esc(x.h)+' ↗</span></a>';
+    var cab = x.e !== ultE ? '<h4>'+esc(x.e)+'</h4>' : ''; ultE = x.e;
+    return cab+'<a href="https://www.instagram.com/'+x.h+'/" target="_blank" rel="noopener"><b>'+esc(x.t)+'</b> <span>· @'+esc(x.h)+' ↗<br>'+esc(x.c)+'</span></a>';
   }).join('');
 
   var vids = Array.prototype.slice.call(document.querySelectorAll('.mini video'));
