@@ -8,3 +8,5 @@ dados/** filter=trancar diff=trancar
 olv-texas/** -filter -diff
 cardapio-digital/sw.js -filter -diff
 .trancar/** -filter -diff
+# guia para parceiros: público, sem senha (Victor, 18/12, grupo-rob/cs-ogro-steaks#85)
+guia-conteudo/** -filter -diff
