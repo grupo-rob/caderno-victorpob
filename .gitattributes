@@ -2,6 +2,8 @@
 *.html filter=trancar diff=trancar
 *.json filter=trancar diff=trancar
 *.js filter=trancar diff=trancar
+# base de dados compartilhada (vendas, reclamações etc.): tudo cifrado, inclusive o README
+dados/** filter=trancar diff=trancar
 # olv-texas já tem senha própria; o service worker precisa ser JS puro
 olv-texas/** -filter -diff
 cardapio-digital/sw.js -filter -diff
