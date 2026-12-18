@@ -94,9 +94,6 @@
   .mini{position:relative;overflow:hidden;background:#e9e0d2;aspect-ratio:9/16;cursor:pointer}
   .mini video{width:100%;height:100%;object-fit:cover}
   .mini .tag{position:absolute;left:6px;bottom:6px}
-  .esboco{aspect-ratio:9/16;background:#efe6d8;display:grid;place-items:center;padding:10px;position:relative}
-  .esboco svg{width:88%;height:auto}
-  .esboco .tag{position:absolute;left:6px;bottom:6px}
   .tag{display:inline-block;font-size:10px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;border-radius:6px;padding:2px 6px;background:rgba(255,255,255,.92);color:var(--ink)}
   .tag.ia{color:#7a4f0e}
   .tag.real{color:#2f6420}
@@ -137,6 +134,23 @@
   .link span{font-size:14px;color:var(--mute)}
   h4.bl{font-size:15px;margin:18px 0 8px}
 
+  /* a vibe (referências reais de outras marcas) */
+  .direitos{font-size:13px;color:var(--mute);background:var(--card);border:1px dashed var(--line);border-radius:10px;padding:8px 11px;margin:0 0 6px}
+  .grupo{margin-top:22px}
+  .grupo h3{font-family:"Anton",Impact,sans-serif;font-weight:400;text-transform:uppercase;font-size:22px;line-height:1.05;margin:0 0 4px}
+  .grupo > p{margin:0 0 10px;color:var(--mute);font-size:15px}
+  .mb{columns:2;column-gap:10px}
+  .mb figure{break-inside:avoid;margin:0 0 10px;background:var(--card2);border:1px solid var(--line);border-radius:14px;overflow:hidden}
+  .mb img{width:100%;height:auto;background:#e9e0d2}
+  .mb figcaption{padding:7px 9px 9px;font-size:13px;line-height:1.35}
+  .mb figcaption b{display:block;font-size:13.5px;font-weight:600}
+  .cred{display:block;margin-top:4px;font-size:11.5px;color:var(--mute)}
+  .cred a{color:var(--mute)}
+  .shot .foto{background:#e9e0d2;overflow:hidden;position:relative}
+  .shot .foto img{width:100%;height:auto}
+  .shot .foto .tag{position:absolute;left:6px;bottom:6px}
+  .shot .cred{padding:0 10px 10px;margin:0}
+
   .resumo{background:var(--card);border:2px solid var(--barra);border-radius:22px;padding:18px;box-shadow:var(--sombra)}
   .resumo ul{list-style:none;margin:10px 0 0;padding:0}
   .resumo li{padding:9px 0 9px 32px;position:relative;border-top:1px solid var(--line)}
@@ -157,6 +171,7 @@
     .dicas{grid-template-columns:1fr 1fr}
     .galeria{grid-template-columns:repeat(4,1fr)}
     .links{grid-template-columns:1fr 1fr}
+    .mb{columns:4}
   }
   @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 </style>
@@ -592,18 +607,31 @@
   </div>
 </section>
 
+<section id="vibe">
+  <h2>A vibe que a <em>gente quer</em></h2>
+  <p class="sub">Gente de verdade curtindo junto: a galera na mesa, a mordida com atitude, o flash da noite, o pedido chegando. Não precisa ser perfeito, precisa ter cara de momento real. Estas fotos já rodaram nas redes e mostram o clima que a gente quer ver no seu conteúdo.</p>
+  <p class="direitos">Fotos de outras marcas, só como referência de estilo. Os direitos são dos autores; se alguma for sua e quiser que a gente tire, fala com a gente no @ogro.steaks.</p>
+  <div id="grupos-vibe"></div>
+
+  <div class="grupo">
+    <h3>Hamburguerias pra se inspirar</h3>
+    <p>Dá uma olhada no perfil delas antes de gravar. Pegue a ideia de luz, ângulo e atitude, nunca o conteúdo.</p>
+    <div class="links" id="marcas"></div>
+  </div>
+</section>
+
 <section id="detalhes">
   <h2>Quer os <em>detalhes?</em></h2>
   <p class="sub">Abra só o que precisar. Tem exemplo em vídeo em cada um.</p>
 
   <details class="camada">
     <summary><span class="ic">👥</span><span><b>Fotos com quem está com você</b><span>Casal, amigos, família: sempre pelo menos dois</span></span><span class="seta">▾</span></summary>
-    <div class="dentro"><p class="sub">Nunca sozinho: a graça é dividir. Pode ser o casal no sofá, você e um amigo, pai ou mãe com o filho ou a filha, ou a turma toda. Sofá, mesa, varanda, todo mundo pegando ao mesmo tempo.</p><div class="shots" id="shots-turma"></div></div>
+    <div class="dentro"><p class="sub">Nunca sozinho: a graça é dividir. Pode ser o casal no sofá ou no carro, você e um amigo, pai ou mãe com o filho ou a filha, ou a turma toda. Mesa de casa, sofá, varanda, todo mundo pegando ao mesmo tempo.</p><div class="shots" id="shots-turma"></div></div>
   </details>
 
   <details class="camada">
-    <summary><span class="ic">🍔</span><span><b>Fotos só do burger</b><span>De cima, sozinho, a mesa cheia, o recheio</span></span><span class="seta">▾</span></summary>
-    <div class="dentro"><p class="sub">Antes de todo mundo atacar: o burger inteiro, bem montado, com luz de janela ou luz quente da sala. Sem flash.</p><div class="shots" id="shots-burger"></div></div>
+    <summary><span class="ic">🍔</span><span><b>Fotos só do burger</b><span>Na frente da lente, o recheio, a mesa de cima</span></span><span class="seta">▾</span></summary>
+    <div class="dentro"><p class="sub">Antes de todo mundo atacar: o burger inteiro, bem perto. Braço esticado com o burger na frente da lente, o close do recheio, a mesa vista de cima. De dia, luz de janela; à noite, flash ligado.</p><div class="shots" id="shots-burger"></div></div>
   </details>
 
   <details class="camada">
@@ -629,13 +657,16 @@
     <summary><span class="ic">✨</span><span><b>Dicas que fazem diferença</b><span>Luz, som, celular e o que vale evitar</span></span><span class="seta">▾</span></summary>
     <div class="dentro"><div class="dicas">
       <div class="boa"><h3>Fica lindo quando</h3><ul>
-        <li>O celular está na vertical, lente 1x e lente limpa.</li>
-        <li>A luz vem da janela de dia, ou de um abajur à noite.</li>
-        <li>O burger aparece inteiro antes da primeira mordida.</li>
+        <li>À noite, o flash do celular está ligado: luz direta, cara de foto de festa.</li>
+        <li>A câmera fica baixa, de baixo pra cima: o burger fica grande.</li>
+        <li>Na lente 0.5x (grande-angular), quem segura o celular fica na frente e o amigo mordendo atrás.</li>
+        <li>A mordida tem atitude: boné, óculos, cabeça baixa, boca cheia, sem pose.</li>
+        <li>A mão estica o burger bem perto da lente e o fundo fica desfocado.</li>
+        <li>De dia, a luz vem da janela. Celular na vertical e lente limpa.</li>
         <li>O som é o de verdade: a sacola, o papel, vocês rindo.</li>
       </ul></div>
       <div class="evita"><h3>Melhor evitar</h3><ul>
-        <li>Flash e luz branca de teto: deixam o burger sem graça.</li>
+        <li>Luz branca de teto sem flash: deixa o burger sem graça.</li>
         <li>Filtro, marca d'água ou texto na tela: a gente edita depois.</li>
         <li>Outra marca de comida ou bebida em destaque. O refri do combo pode ficar no canto, com o rótulo virado.</li>
         <li>Preço ou código na tela, e falar de comer "no restaurante": o Ogro é só delivery.</li>
@@ -644,11 +675,9 @@
   </details>
 
   <details class="camada">
-    <summary><span class="ic">▶️</span><span><b>Referências em vídeo</b><span>Takes reais do Ogro e de outros criadores</span></span><span class="seta">▾</span></summary>
+    <summary><span class="ic">▶️</span><span><b>Referências em vídeo</b><span>Ângulos em casa e vídeos de outros criadores</span></span><span class="seta">▾</span></summary>
     <div class="dentro">
-      <h4 class="bl">Takes reais do Ogro</h4>
-      <div class="galeria" id="refs-reais"></div>
-      <p class="aviso-ia"><b>Referência de ângulo (IA).</b> Estas cenas em casa foram geradas só para mostrar onde fica a câmera e o clima. O seu conteúdo é gravado de verdade.</p>
+      <p class="aviso-ia"><b>Referência de estilo (IA).</b> Estas cenas em casa foram geradas só para mostrar onde fica a câmera e o clima. O seu conteúdo é gravado de verdade.</p>
       <div class="galeria" id="refs-ia"></div>
       <h4 class="bl">De outras marcas e criadores</h4>
       <p class="sub" style="font-size:14px">Para ver o ritmo. Copie a ideia de câmera e de luz, nunca o conteúdo.</p>
@@ -671,36 +700,61 @@
   <p class="letra">As fotos e os vídeos podem aparecer no perfil e nos anúncios do Ogro, sempre com o seu crédito. Se você não quiser algum uso, é só avisar antes. Se precisar, a gente vai pedir para você (e para quem aparecer com você) assinar o <a href="termo-autorizacao-imagem-ogro.pdf" target="_blank" rel="noopener">termo de autorização de uso de imagem (PDF)</a>. Em 24/12 só a unidade da Lapa abre e em 31/12 todas ficam fechadas.</p>
 </section>
 
-<footer>De um ogro pra outro 🍔 · @ogro.steaks</footer>
+<footer>De um ogro pra outro 🍔 · @ogro.steaks<br><span style="font-size:12px">Fotos de referência: posts públicos de outras marcas, via Pinterest (moodboard da equipe). Os direitos são dos autores.</span></footer>
 </div>
 
 <script>
 (function(){
   var V = 'v/';
-  var CIMA = '<svg viewBox="0 0 120 150" aria-hidden="true"><rect x="38" y="4" width="44" height="22" rx="5" fill="#1A1A1A"/><path d="M60 28v18" stroke="#B22222" stroke-width="3" stroke-dasharray="4 4"/><rect x="18" y="52" width="84" height="84" rx="6" fill="#d9c29a"/><circle cx="60" cy="94" r="27" fill="#c98a3c"/><circle cx="60" cy="94" r="19" fill="#e0a855"/></svg>';
-  var MESA = '<svg viewBox="0 0 120 150" aria-hidden="true"><rect x="38" y="2" width="44" height="20" rx="5" fill="#1A1A1A"/><path d="M60 24v12" stroke="#B22222" stroke-width="3" stroke-dasharray="4 4"/><rect x="8" y="40" width="104" height="104" rx="8" fill="#b88d5c"/><g fill="#c98a3c"><circle cx="36" cy="66" r="15"/><circle cx="84" cy="66" r="15"/><circle cx="36" cy="118" r="15"/><circle cx="84" cy="118" r="15"/></g><g fill="#e8c46a"><rect x="53" y="80" width="14" height="24" rx="3"/></g></svg>';
+  function esc(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/"/g,'&quot;');}
+  var PIN = ' · via Pinterest (moodboard da equipe)';
+  /* referências reais de outras marcas (moodboard). m = marca visível na foto; u = perfil original, quando achado */
+  var MB = {
+    '15':{f:'mb-15-mesa-de-cima-vinho', t:'A mesa vista de cima', d:'Todo mundo pegando ao mesmo tempo, vinho na mesa.', m:''},
+    '16':{f:'mb-16-amigos-mesa-cerveja', t:'A turma na mesa', d:'Cerveja, burger na mão e flash direto.', m:''},
+    '12':{f:'mb-12-selfie-amigo-fundo', t:'Selfie 0.5x', d:'Quem filma na frente, o amigo mordendo atrás.', m:''},
+    '02':{f:'mb-02-mordida-bone', t:'Cabeça baixa, boca cheia', d:'Boné e mordida de verdade, sem pose.', m:''},
+    '03':{f:'mb-03-mordida-flash-noite', t:'Flash à noite', d:'Mordida grande, luz dura, fundo escuro.', m:''},
+    '04':{f:'mb-04-mordida-oculos-argola', t:'Antes da mordida', d:'Óculos, argola e a boca abrindo.', m:''},
+    '06':{f:'mb-06-mordida-bone-verde', t:'A mordida ocupa tudo', d:'Câmera de cima, bem perto.', m:"Christian's Tailgate", u:'https://www.instagram.com/christians_tailgate/'},
+    '09':{f:'mb-09-mordida-sacola', t:'Sacola na mão', d:'Óculos escuros e atitude na mordida.', m:'Bun Bae'},
+    '18':{f:'mb-18-mordida-celular', t:'A vida acontecendo', d:'No telefone e comendo ao mesmo tempo.', m:'The Smoke Meat'},
+    '21':{f:'mb-21-risada-com-burger', t:'Risada de verdade', d:'O burger perto da lente e a pessoa rindo atrás.', m:''},
+    '19':{f:'mb-19-burger-na-lente-cozinha', t:'Braço esticado', d:'Burger colado na lente, fundo desfocado.', m:''},
+    '20':{f:'mb-20-burger-na-lente-neon', t:'Na frente da luz', d:'Burger em foco, pessoa e luz colorida atrás.', m:''},
+    '08':{f:'mb-08-sacola-janela-carro', t:'Pela janela do carro', d:'A sacola entrando, o momento da entrega.', m:'Minnie Bird', u:'https://www.instagram.com/eatminniebird/'},
+    '11':{f:'mb-11-casal-no-carro', t:'Casal no carro', d:'Um burger em cada mão, pés no painel.', m:''},
+    '13':{f:'mb-13-sacolas-na-rua', t:'Abraçado com o pedido', d:'Sacolas na frente do rosto, na rua.', m:'One Burger'},
+    '14':{f:'mb-14-caixas-entrega', t:'O pedido chegou', d:'As caixas na mão, logo que chegam.', m:'Area 51'},
+    '05':{f:'mb-05-close-recheio-maos', t:'As duas mãos', d:'O queijo escorrendo, bem perto.', m:''},
+    '07':{f:'mb-07-close-recheio-boca', t:'Close da boca', d:'O recheio e a mordida no mesmo quadro.', m:'Crave'}
+  };
+  var GRUPOS = [
+    {t:'Galera na mesa', p:'A turma em volta da mesa de casa, cerveja ou vinho, todo mundo pegando junto.', ids:['15','16','12']},
+    {t:'Mordida com atitude', p:'Flash à noite, boné, óculos, boca cheia. A mordida é o momento.', ids:['03','04','02','06','09','18','21']},
+    {t:'Burger na frente da lente', p:'Braço esticado, burger em foco e quem está com você desfocado atrás.', ids:['19','20']},
+    {t:'Sacola, entrega e carro', p:'O pedido chegando: na porta, no portão, na janela do carro.', ids:['08','11','13','14']},
+    {t:'Close do recheio', p:'Bem perto, o queijo escorrendo, a primeira mordida.', ids:['05','07']}
+  ];
+  function cred(r){
+    var m = r.m ? esc(r.m) : 'autor desconhecido';
+    var l = r.u ? ' · <a href="'+r.u+'" target="_blank" rel="noopener">perfil original ↗</a>' : '';
+    return '<span class="cred">Referência: '+m+PIN+l+'</span>';
+  }
+  function fotoMB(id, alt){ var r = MB[id]; return '<img src="'+V+r.f+'.jpg" alt="'+esc(alt||r.t)+'" loading="lazy">'; }
   var TURMA = [
-    {t:'Vocês no sofá', a:'por cima do ombro', l:'abajur + TV', fm:'9:16', ref:'ia-sofa-de-costas'},
-    {t:'Todo mundo pegando junto', a:'de cima, celular reto', l:'luz quente', fm:'4:5', ref:'ia-turma-maos'},
-    {t:'A primeira mordida de alguém', a:'de lado, altura do rosto', l:'janela na frente', fm:'9:16', ref:'r-mordido-na-mao'},
-    {t:'A resenha na varanda', a:'altura da mesa', l:'luz da noite', fm:'9:16', ref:'ia-varanda-rio'},
-    {t:'A sacola chegando', a:'POV, altura do peito', l:'luz da sala', fm:'9:16', ref:'ia-sacola-chegou'}
+    {t:'A mesa de cima', a:'em pé, celular reto', l:'flash ou luz quente', fm:'4:5', mb:'15'},
+    {t:'A turma na mesa', a:'altura da mesa', l:'flash direto', fm:'4:5', mb:'16'},
+    {t:'Selfie com quem come atrás', a:'0.5x, braço esticado', l:'flash à noite', fm:'9:16', mb:'12'},
+    {t:'O casal no carro', a:'do banco de trás', l:'flash, fundo escuro', fm:'4:5', mb:'11'},
+    {t:'O pedido chegando', a:'altura da janela', l:'luz do dia', fm:'9:16', mb:'08'}
   ];
   var BURGER = [
-    {t:'De cima (flat lay)', a:'celular reto em cima', l:'janela de lado', fm:'4:5', svg:CIMA},
-    {t:'A mesa cheia de cima', a:'em pé, celular reto', l:'luz quente', fm:'4:5', svg:MESA},
-    {t:'O burger sozinho', a:'altura do burger', l:'luz quente', fm:'4:5', ref:'r-tabua-luzes'},
-    {t:'O burger aberto', a:'45°, a 30 cm', l:'janela de lado', fm:'4:5', ref:'r-abre-recheio'},
-    {t:'Close do recheio', a:'bem perto, sem zoom', l:'janela de lado', fm:'9:16', ref:'r-aperta-queijo'}
-  ];
-  var REAIS = [
-    {f:'r-abre-recheio', t:'A mão abre o burger', d:'Close do recheio com luz de lado.'},
-    {f:'r-aperta-queijo', t:'O queijo escorre', d:'Na mão, bem perto, a 45°.'},
-    {f:'r-mordido-na-mao', t:'Depois da mordida', d:'A mão vira o burger mordido.'},
-    {f:'r-maos-levantam', t:'As mãos levantam', d:'Altura da mesa, burger inteiro.'},
-    {f:'r-close-mordido', t:'Close do mordido', d:'As duas mãos, o recheio aparecendo.'},
-    {f:'r-sacola-kit', t:'Sacola e kit', d:'Sacola, batata e nuggets.'},
-    {f:'r-tabua-luzes', t:'Burger na tábua', d:'Luz colorida no fundo.'}
+    {t:'Burger na frente da lente', a:'braço esticado, câmera baixa', l:'flash ou janela', fm:'9:16', mb:'19'},
+    {t:'Em foco, gente atrás', a:'burger perto, fundo desfocado', l:'luz colorida da sala', fm:'4:5', mb:'20'},
+    {t:'Close do recheio', a:'bem perto, sem zoom', l:'janela de lado', fm:'4:5', mb:'05'},
+    {t:'A mordida no quadro', a:'rosto e burger juntos', l:'flash direto', fm:'4:5', mb:'07'},
+    {t:'A mesa de casa de cima', a:'em pé, celular reto', l:'luz quente', fm:'4:5', mb:'15'}
   ];
   var IA = [
     {f:'ia-sacola-chegou', t:'A sacola chegou', d:'POV: da porta até o sofá.'},
@@ -739,14 +793,13 @@
     {t:'Programa com o filho', q:'Fim de semana', p:'Pai ou mãe com o filho ou a filha: o dia de não cozinhar vira o programa dos dois.', g:'"hoje quem escolhe é você"', f:'os dois mordendo juntos'},
     {t:'Janeiro sem fogão', q:'Janeiro', p:'Calor, férias e preguiça. Ninguém liga o fogão em janeiro no Rio.', g:'o ventilador ligado', f:'o pedido chegando'}
   ];
-  function esc(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/"/g,'&quot;');}
   function mini(f, label){
     var tg = f.indexOf('ia-')===0 ? '<span class="tag ia">ângulo · IA</span>' : '<span class="tag real">real do Ogro</span>';
     return '<div class="mini"><video muted loop playsinline preload="none" poster="'+V+f+'.jpg" aria-label="'+esc(label)+'"><source src="'+V+f+'.mp4" type="video/mp4"></video>'+tg+'</div>';
   }
   function shot(s){
-    var m = s.svg ? '<div class="esboco">'+s.svg+'<span class="tag">esquema</span></div>' : mini(s.ref, s.t);
-    return '<article class="shot">'+m+'<div class="txt"><h3>'+esc(s.t)+'</h3><div class="pills"><span><b>ângulo</b> '+esc(s.a)+'</span><span><b>luz</b> '+esc(s.l)+'</span><span><b>'+s.fm+'</b></span></div></div></article>';
+    var m = '<div class="foto">'+fotoMB(s.mb, s.t)+'<span class="tag">referência</span></div>';
+    return '<article class="shot">'+m+'<div class="txt"><h3>'+esc(s.t)+'</h3><div class="pills"><span><b>ângulo</b> '+esc(s.a)+'</span><span><b>luz</b> '+esc(s.l)+'</span><span><b>'+s.fm+'</b></span></div></div>'+cred(MB[s.mb])+'</article>';
   }
   document.getElementById('shots-turma').innerHTML = TURMA.map(shot).join('');
   document.getElementById('shots-burger').innerHTML = BURGER.map(shot).join('');
@@ -754,10 +807,31 @@
     return '<article class="tema"><span class="quando">'+esc(t.q)+'</span><h3>'+esc(t.t)+'</h3><p>'+esc(t.p)+'</p><div class="gf"><b>Abre com</b> '+esc(t.g)+'. <b>Fecha com</b> '+esc(t.f)+'.</div></article>';
   }).join('');
   function cartao(r){ return '<figure class="ref">'+mini(r.f, r.t)+'<figcaption><b>'+esc(r.t)+'</b><span>'+esc(r.d)+'</span></figcaption></figure>'; }
-  document.getElementById('refs-reais').innerHTML = REAIS.map(cartao).join('');
   document.getElementById('refs-ia').innerHTML = IA.map(cartao).join('');
   document.getElementById('refs-ext').innerHTML = EXT.map(function(x){
     return '<a class="link" href="'+x.u+'" target="_blank" rel="noopener"><span class="eixo">'+esc(x.e)+'</span><b>'+esc(x.t)+'</b><span>'+esc(x.c)+' · '+esc(x.q)+' ↗</span></a>';
+  }).join('');
+
+  document.getElementById('grupos-vibe').innerHTML = GRUPOS.map(function(g){
+    return '<div class="grupo"><h3>'+esc(g.t)+'</h3><p>'+esc(g.p)+'</p><div class="mb">'+g.ids.map(function(id){
+      var r = MB[id]; return '<figure>'+fotoMB(id)+'<figcaption><b>'+esc(r.t)+'</b>'+esc(r.d)+cred(r)+'</figcaption></figure>';
+    }).join('')+'</div></div>';
+  }).join('');
+  var MARCAS = [
+    {e:'Os sócios do Ogro curtem', t:'Goiko (Espanha)', h:'goiko', c:'Uma das referências de comunicação de hamburgueria lá fora.'},
+    {e:'Os sócios do Ogro curtem', t:'Prefiro Alcides', h:'prefiroalcides', c:'Humor e irreverência sem perder o produto.'},
+    {e:'Os sócios do Ogro curtem', t:'Holy Burger', h:'holyburgersp', c:'Atitude e estética própria: boné, jaqueta, gente.'},
+    {e:'Os sócios do Ogro curtem', t:'Pão com Carne', h:'paocomcarne_hamburgueria', c:'Hamburgueria de SP que é referência de produto.'},
+    {e:'No Rio e no Brasil', t:'T.T. Burger', h:'t.t.burger', c:'O chef e o burger como prova de qualidade.'},
+    {e:'No Rio e no Brasil', t:'Bucaneiros', h:'bucaneirosburger', c:'Um quadro fixo com gente de verdade, toda semana.'},
+    {e:'No Rio e no Brasil', t:'Encarnado', h:'encarnadoburger', c:'O close do burger premiado.'},
+    {e:'No Rio e no Brasil', t:'Cabana Burger', h:'cabana.burger', c:'Cliente real virando conteúdo.'},
+    {e:'No Rio e no Brasil', t:'Sampa Burger', h:'sampaburgeroficial', c:'O mesmo burger herói repetido até virar memória.'},
+    {e:'Das fotos acima', t:'Minnie Bird', h:'eatminniebird', c:'A entrega pela janela do carro.'},
+    {e:'Das fotos acima', t:"Christian's Tailgate", h:'christians_tailgate', c:'Mordida com atitude, de boné.'}
+  ];
+  document.getElementById('marcas').innerHTML = MARCAS.map(function(x){
+    return '<a class="link" href="https://www.instagram.com/'+x.h+'/" target="_blank" rel="noopener"><span class="eixo">'+esc(x.e)+'</span><b>'+esc(x.t)+'</b><span>'+esc(x.c)+' · @'+esc(x.h)+' ↗</span></a>';
   }).join('');
 
   var vids = Array.prototype.slice.call(document.querySelectorAll('.mini video'));
