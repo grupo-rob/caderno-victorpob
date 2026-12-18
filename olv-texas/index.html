@@ -8,6 +8,9 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Baskervville:ital,wght@0,400..700;1,400..700&family=Geist:wght@300..700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<!-- ogro-tema-olv:head -->
+<script>try{var t=localStorage.getItem('ogro-tema');if(t==='claro'||t==='escuro')document.documentElement.setAttribute('data-tema',t)}catch(e){}</script>
+<!-- /ogro-tema-olv -->
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
 html,body{height:100%}
@@ -28,6 +31,21 @@ button:disabled{opacity:.6;cursor:wait}
 .sh{animation:sh .4s}
 @keyframes sh{25%{transform:translateX(-8px)}75%{transform:translateX(8px)}}
 small{color:#6B6B6B;font-size:.75rem}
+/* ogro-tema-olv:css */
+html[data-tema=claro] body{background:#F5F0E8;color:#141414}
+html[data-tema=claro] canvas{filter:invert(1);opacity:.45}
+html[data-tema=claro] .o{filter:invert(1)}
+html[data-tema=claro] .ey,html[data-tema=claro] small,html[data-tema=claro] .box p{color:#4F4F4F!important}
+html[data-tema=claro] input{background:#FFFFFF;border-color:#CFC8BD;color:#141414}
+html[data-tema=claro] input:focus{border-color:#141414}
+html[data-tema=claro] button#go{background:#141414;color:#F7F7F7}
+html[data-tema=claro] .err{color:#A3402A}
+html[data-tema=claro] .bar{background:#D9D2C7}html[data-tema=claro] .bar i{background:#141414}
+#tema{position:fixed;right:max(12px,env(safe-area-inset-right));bottom:max(12px,env(safe-area-inset-bottom));z-index:5;width:44px;height:44px;padding:0;border-radius:50%;border:1px solid rgba(200,192,184,.45);background:#111;color:#F7F7F7;display:grid;place-items:center;cursor:pointer}
+#tema:focus-visible{outline:3px solid #C4A46C;outline-offset:3px}
+#tema svg{width:22px;height:22px}
+html[data-tema=claro] #tema{background:#fff;color:#141414;border-color:#CFC8BD}
+/* /ogro-tema-olv */
 </style>
 </head>
 <body>
@@ -45,6 +63,367 @@ small{color:#6B6B6B;font-size:.75rem}
   </form>
   <small>Confidencial · Proposta conceitual</small>
 </div>
+<!-- ogro-tema-olv:btn -->
+<button id="tema" type="button"></button>
+<script>
+(()=>{const R=document.documentElement,b=document.getElementById('tema');
+const SOL='<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6"/></svg>',LUA='<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.5 14.5A8.5 8.5 0 0 1 9.5 3.5a8.5 8.5 0 1 0 11 11z"/></svg>';
+const pinta=()=>{const c=R.getAttribute('data-tema')==='claro',r=c?'Mudar para tema escuro':'Mudar para tema claro';b.innerHTML=c?LUA:SOL;b.setAttribute('aria-label',r);b.title=r};
+b.onclick=()=>{const t=R.getAttribute('data-tema')==='claro'?'escuro':'claro';R.setAttribute('data-tema',t);try{localStorage.setItem('ogro-tema',t)}catch(e){}pinta()};pinta();})();
+</script>
+<template id="ogro-tema-tpl"><!-- ogro-tema:inicio · botão claro/escuro (ogro-tema v1) -->
+<script>window.OGRO_TEMA={"nativo": "escuro"};</script>
+<style id="ogro-tema-extra">html[data-tema=claro] img[data-logo-branca]:not([data-tema-fixo] *){filter:invert(1)}</style>
+<script id="ogro-tema-js">
+/* ogro-tema v1 · botão de tema claro/escuro
+   - Escolha guardada em localStorage "ogro-tema" = "claro" | "escuro".
+   - Sem escolha salva, a página abre no tema dela (window.OGRO_TEMA.nativo).
+   - O tema oposto é gerado do CSS da própria página (neutros invertidos, cores da marca mantidas,
+     texto com contraste AA); blocos com fundo de cor ou foto ficam como foram desenhados. */
+(function () {
+  var C = window.OGRO_TEMA || {}, K = 'ogro-tema', D = document, R = D.documentElement;
+  var NAT = C.nativo || 'escuro';
+  if (NAT === 'auto') NAT = matchMedia('(prefers-color-scheme: light)').matches ? 'claro' : 'escuro';
+  var ALT = NAT === 'escuro' ? 'claro' : 'escuro', GER = C.gerar !== false;
+  var lido; try { lido = localStorage.getItem(K) } catch (e) {}
+  R.setAttribute('data-tema', lido === 'claro' || lido === 'escuro' ? lido : NAT);
+  R.setAttribute('data-tema-nativo', NAT);
+
+  /* ---------- cor ---------- */
+  var NOMES = { white: [255, 255, 255], black: [0, 0, 0] };
+  var RXS = 'rgba?\\(\\s*[\\d.]+[\\s,]+[\\d.]+[\\s,]+[\\d.]+\\s*\\/\\s*var\\([^()]*\\)\\s*\\)|#[0-9a-fA-F]{8}\\b|#[0-9a-fA-F]{6}\\b|#[0-9a-fA-F]{3,4}\\b|rgba?\\([^()]*\\)|hsla?\\([^()]*\\)|\\b(?:white|black)\\b';
+  var RX = new RegExp(RXS, 'g'), TEM = new RegExp(RXS);
+  function parse(s) {
+    var m, a = 1, r;
+    if (s[0] === '#') {
+      var h = s.slice(1);
+      if (h.length < 5) h = h.replace(/./g, '$&$&');
+      r = [parseInt(h.substr(0, 2), 16), parseInt(h.substr(2, 2), 16), parseInt(h.substr(4, 2), 16)];
+      if (h.length === 8) a = parseInt(h.substr(6, 2), 16) / 255;
+      return r.concat(a);
+    }
+    if (NOMES[s]) return NOMES[s].concat(1);
+    m = s.match(/\(([^)]*)\)/); if (!m) return null;
+    if (/var|calc|from/.test(m[1])) return null;
+    var p = m[1].replace(/\//, ' ').replace(/,/g, ' ').trim().split(/\s+/);
+    if (p.length < 3) return null;
+    var pct = function (v, max) { return /%$/.test(v) ? parseFloat(v) * max / 100 : parseFloat(v) };
+    if (p[3] !== undefined) a = pct(p[3], 1);
+    if (/^hsl/.test(s)) {
+      var H = parseFloat(p[0]) / 360, S = parseFloat(p[1]) / 100, L = parseFloat(p[2]) / 100;
+      var q = L < .5 ? L * (1 + S) : L + S - L * S, P = 2 * L - q;
+      var f = function (t) { t = (t + 1) % 1; return t < 1 / 6 ? P + (q - P) * 6 * t : t < .5 ? q : t < 2 / 3 ? P + (q - P) * (2 / 3 - t) * 6 : P };
+      r = [f(H + 1 / 3) * 255, f(H) * 255, f(H - 1 / 3) * 255, a];
+    } else r = [pct(p[0], 255), pct(p[1], 255), pct(p[2], 255), a];
+    return r.some(isNaN) ? null : r;
+  }
+  var lin = function (c) { c /= 255; return c <= .04045 ? c / 12.92 : Math.pow((c + .055) / 1.055, 2.4) };
+  var gam = function (c) { c = c <= .0031308 ? 12.92 * c : 1.055 * Math.pow(c, 1 / 2.4) - .055; return c * 255 };
+  function toLab(c) {
+    var r = lin(c[0]), g = lin(c[1]), b = lin(c[2]);
+    var l = Math.cbrt(.4122214708 * r + .5363325363 * g + .0514459929 * b), m = Math.cbrt(.2119034982 * r + .6806995451 * g + .1073969566 * b), s = Math.cbrt(.0883024619 * r + .2817188376 * g + .6299787005 * b);
+    var L = .2104542553 * l + .793617785 * m - .0040720468 * s, A = 1.9779984951 * l - 2.428592205 * m + .4505937099 * s, B = .0259040371 * l + .7827717662 * m - .808675766 * s;
+    return [L, Math.sqrt(A * A + B * B), Math.atan2(B, A)];
+  }
+  function fromLab(L, Cc, h) {
+    for (var k = 0; k < 40; k++) {
+      var A = Cc * Math.cos(h), B = Cc * Math.sin(h);
+      var l = Math.pow(L + .3963377774 * A + .2158037573 * B, 3), m = Math.pow(L - .1055613458 * A - .0638541728 * B, 3), s = Math.pow(L - .0894841775 * A - 1.291485548 * B, 3);
+      var r = 4.0767416621 * l - 3.3077115913 * m + .2309699292 * s, g = -1.2684380046 * l + 2.6097574011 * m - .3413193965 * s, b = -.0041960863 * l - .7034186147 * m + 1.707614701 * s;
+      if ((r >= -.001 && r <= 1.001 && g >= -.001 && g <= 1.001 && b >= -.001 && b <= 1.001) || Cc < .002 || k === 39)
+        return [gam(Math.min(1, Math.max(0, r))), gam(Math.min(1, Math.max(0, g))), gam(Math.min(1, Math.max(0, b)))];
+      Cc *= .9;
+    }
+  }
+  var lum = function (c) { return .2126 * lin(c[0]) + .7152 * lin(c[1]) + .0722 * lin(c[2]) };
+  var REF = ALT === 'claro' ? lum([240, 234, 227]) : lum([26, 23, 21]);
+  var cr = function (c) { var a = lum(c), hi = Math.max(a, REF), lo = Math.min(a, REF); return (hi + .05) / (lo + .05) };
+  var clamp = function (x) { return x < 0 ? 0 : x > 1 ? 1 : x };
+  function inv(L) {
+    return ALT === 'claro' ? .985 - .80 * Math.pow(clamp((L - .1) / .9), 1.3)
+                           : .16 + .84 * Math.pow(clamp((.985 - L) / .80), 1 / 1.3);
+  }
+  function fmt(c, a) {
+    var r = Math.round(c[0]), g = Math.round(c[1]), b = Math.round(c[2]);
+    if (a >= 1) return '#' + ((1 << 24) + (r << 16) + (g << 8) + b).toString(16).slice(1);
+    return 'rgba(' + r + ',' + g + ',' + b + ',' + (+a.toFixed(3)) + ')';
+  }
+  function neutraLab(l) { return l[1] < .045 || (l[0] < .32 && l[1] < .09) || (l[0] > .9 && l[1] < .07) }
+  /* kind: t = texto, f = fundo/borda/gráfico, s = sombra; min = contraste mínimo do texto */
+  function mapCor(c, kind, min) {
+    var a = c[3], lab = toLab(c), L = lab[0], Cc = lab[1], h = lab[2], out;
+    if (kind === 's') {
+      if (ALT === 'claro') return L < .5 ? fmt(c, a * .45) : fmt([60, 40, 30], a * .25);
+      return L < .5 ? fmt(c, Math.min(1, a * 1.4)) : fmt([0, 0, 0], a);
+    }
+    if (neutraLab(lab)) {
+      if (ALT === 'claro' && kind !== 't' && a < 1 && a >= .35 && L < .15) return null; // véu de modal: fica escuro
+      var L2 = inv(L), C2 = Cc * .6;
+      if (ALT === 'claro' && L2 > .8 && C2 < .006) { C2 = .006; h = 1.2 } // branco quente (creme)
+      out = fromLab(L2, C2, h);
+    } else out = fromLab(L, Cc, h);
+    if (min < 0) min = (!neutraLab(lab) || (ALT === 'claro' ? L > .4 : L < .6)) ? -min : 0; // var de texto e fundo: só tons de texto ganham contraste
+    if (kind === 't' && min) {
+      var lx = toLab(out), Lx = lx[0], Cx = lx[1] || Cc, passo = ALT === 'claro' ? -.02 : .02;
+      for (var i = 0; i < 45 && cr(out) < min; i++) { Lx = clamp(Lx + passo); out = fromLab(Lx, Cx, h) }
+    }
+    return fmt(out, a);
+  }
+  var TXT = /^(color|-webkit-text-fill-color|caret-color|text-decoration-color|-webkit-text-stroke-color|text-emphasis-color)$/;
+  var SOMBRA = /(^|-)shadow$|^filter$/;
+  function trocaCores(v, kind, min) {
+    if (/^\s*url\(/.test(v) && !/gradient/.test(v)) return v;
+    return v.replace(RX, function (s) {
+      var tw = s.match(/^rgba?\(\s*([\d.]+)[\s,]+([\d.]+)[\s,]+([\d.]+)\s*\/\s*(var\([^()]*\))\s*\)$/);
+      if (tw) { // Tailwind: rgb(r g b / var(--tw-bg-opacity))
+        var x = mapCor([+tw[1], +tw[2], +tw[3], 1], kind, min); if (x == null) return s;
+        var y = parse(x); return 'rgb(' + Math.round(y[0]) + ' ' + Math.round(y[1]) + ' ' + Math.round(y[2]) + ' / ' + tw[4] + ')';
+      }
+      var c = parse(s.toLowerCase()); if (!c) return s;
+      var r = mapCor(c, kind, min); return r == null ? s : r;
+    });
+  }
+
+  /* ---------- CSS ---------- */
+  function decls(t) { // divide "a:b; c:d" respeitando parênteses e aspas
+    var out = [], d = 0, q = '', ini = 0;
+    for (var i = 0; i < t.length; i++) {
+      var ch = t[i];
+      if (q) { if (ch === q && t[i - 1] !== '\\') q = ''; continue }
+      if (ch === '"' || ch === "'") q = ch; else if (ch === '(') d++; else if (ch === ')') d--;
+      else if (ch === ';' && !d) { out.push(t.slice(ini, i)); ini = i + 1 }
+    }
+    out.push(t.slice(ini));
+    return out.map(function (x) { var k = x.indexOf(':'); return k < 0 ? null : [x.slice(0, k).trim(), x.slice(k + 1).trim()] }).filter(function (x) { return x && x[0] });
+  }
+  var VARS = {}, USO = {};
+  function papel(p) { return TXT.test(p) ? 't' : SOMBRA.test(p) ? 's' : 'f' }
+  function coletar(rules) {
+    for (var i = 0; i < rules.length; i++) {
+      var r = rules[i];
+      if (r.style) decls(r.style.cssText).forEach(function (d) {
+        var cv = d[0].slice(0, 2) === '--';
+        if (cv && !(d[0] in VARS)) VARS[d[0]] = d[1];
+        var k = cv ? 'v:' + d[0] : papel(d[0]);
+        (d[1].match(/var\(\s*--[\w-]+/g) || []).forEach(function (m) { var n = m.replace(/var\(\s*/, ''); (USO[n] = USO[n] || {})[k] = 1 });
+      });
+      if (r.cssRules && r.type !== 7) coletar(r.cssRules);
+    }
+  }
+  function usoDe(n, seen) {
+    seen = seen || {}; if (seen[n]) return {}; seen[n] = 1;
+    var u = USO[n] || {}, o = {};
+    for (var k in u) { if (k.slice(0, 2) === 'v:') { var s = usoDe(k.slice(2), seen); for (var j in s) o[j] = 1 } else o[k] = 1 }
+    return o;
+  }
+  function resolve(v) { for (var i = 0; i < 6 && /var\(/.test(v); i++) v = v.replace(/var\(\s*(--[\w-]+)\s*(?:,([^()]*))?\)/g, function (_, k, fb) { return VARS[k] != null ? VARS[k] : (fb || '') }); return v }
+  function fundoColorido(ds) {
+    return ds.some(function (d) {
+      if (!/^background(-color|-image)?$/.test(d[0])) return false;
+      var v = resolve(d[1]);
+      if (/url\(/.test(v)) return true;
+      return (v.match(RX) || []).some(function (s) { var c = parse(s.toLowerCase()); return c && c[3] >= .85 && !neutraLab(toLab(c)) });
+    });
+  }
+  function mapDecls(ds, inteiro) {
+    var cor = fundoColorido(ds), out = [];
+    ds.forEach(function (d) {
+      var p = d[0], v = d[1], nv;
+      if (p === 'color-scheme') nv = ALT === 'claro' ? v.replace(/dark/g, 'light') : v.replace(/light/g, 'dark');
+      else if (!TEM.test(v)) nv = v;
+      else if (p.slice(0, 2) === '--') {
+        var u = usoDe(p);
+        nv = trocaCores(v, u.t ? 't' : (u.s && !u.f) ? 's' : 'f', u.t ? (u.f ? -4.8 : 4.8) : 0);
+      } else {
+        var k = papel(p);
+        nv = (k === 't' && cor) ? v : trocaCores(v, k, k === 't' ? 4.8 : 0);
+      }
+      if (nv !== v || inteiro) out.push(p + ':' + nv);
+    });
+    return out.join(';');
+  }
+  function gerarRegras(rules, out) {
+    for (var i = 0; i < rules.length; i++) {
+      var r = rules[i], inner;
+      if (r.type === 1) { var m = mapDecls(decls(r.style.cssText)); if (m) out.push(semFixo(r.selectorText) + '{' + m + '}') }
+      else if (r.type === 4 || r.type === 12) {
+        inner = []; gerarRegras(r.cssRules, inner);
+        if (inner.length) out.push((r.type === 4 ? '@media ' + r.media.mediaText : '@supports ' + r.conditionText) + '{' + inner.join('') + '}');
+      } else if (r.type === 7) {
+        var kf = [], mudou = false;
+        for (var j = 0; j < r.cssRules.length; j++) { var t = r.cssRules[j].style.cssText; if (mapDecls(decls(t))) mudou = true; kf.push(r.cssRules[j].keyText + '{' + mapDecls(decls(t), true) + '}') }
+        if (mudou) out.push('@keyframes ' + r.name + '{' + kf.join('') + '}');
+      }
+    }
+  }
+  /* marca os blocos com o CSS original ligado (o tema alternativo desligado um instante) */
+  var nt = D.createElement('style'); nt.id = 'ogro-tema-nt'; nt.textContent = '*,*::before,*::after{transition:none!important}';
+  function nativo(fn) { // lê o CSS original sem transição (senão o navegador devolve a cor no meio da animação)
+    (D.head || R).appendChild(nt); var med = st.media; st.media = 'not all';
+    var r = fn();
+    st.media = med; void getComputedStyle(D.body || R).color; void (D.body || R).offsetHeight; nt.remove();
+    return r;
+  }
+  function marcarNativo(lista) { nativo(function () { for (var i = 0; i < lista.length; i++) marcar(lista[i]) }) }
+  /* dentro de bloco com fundo de cor da marca ou foto ([data-tema-fixo]) vale o desenho original da página */
+  var NAO = ':not(:where([data-tema-fixo],[data-tema-fixo] *))';
+  function semFixo(sel) {
+    return sel.split(/,(?![^()]*\))/).map(function (p) {
+      p = p.trim(); if (/^(:root|html|body)$/i.test(p)) return p;
+      var m = p.match(/^(.*?)((?:::?(?:before|after|placeholder|marker|selection|first-line|first-letter|backdrop|-webkit-[\w-]+|-moz-[\w-]+)(?:\([^)]*\))?)+)$/i);
+      return m && m[1] ? m[1] + NAO + m[2] : p + NAO;
+    }).join(',');
+  }
+  function fixoEl(el) {
+    if (el === D.body || el === R || el.id === 'ogro-tema-btn') return false;
+    var cs = getComputedStyle(el), bi = cs.backgroundImage;
+    if (bi && bi !== 'none') {
+      if (/url\((?!["']?data:image\/svg)/.test(bi)) return true;
+      if ((bi.match(RX) || []).some(function (s) { var c = parse(s.toLowerCase()); return c && c[3] >= .85 && !neutraLab(toLab(c)) })) return true;
+    }
+    var c = parse(cs.backgroundColor);
+    if (!c || c[3] < .5) return false;
+    var l = toLab(c);
+    if (!neutraLab(l)) return c[3] >= .85; // cor translúcida: o texto segue o tema
+    if (ALT === 'claro' && c[3] < 1 && c[3] >= .35 && l[0] < .15) return true; // véu escuro (mantido escuro no claro)
+    // bloco que já está no tom do tema escolhido (claro num site escuro, escuro num site claro) fica como foi desenhado
+    return ALT === 'claro' ? l[0] > .86 : l[0] < .36;
+  }
+  function marcar(raiz) {
+    if (!raiz || raiz.nodeType !== 1) return;
+    var pai = raiz.parentElement && raiz.parentElement.closest('[data-tema-fixo]'); if (pai) return;
+    var l = [raiz].concat([].slice.call(raiz.querySelectorAll('*')));
+    for (var i = 0; i < l.length; i++) {
+      var el = l[i];
+      if (el.getAttribute('data-tema-fixo') === 'a') { el.removeAttribute('data-tema-fixo'); el.style.removeProperty('--ot-cor') } // marcado antes por outro estado
+      if (el.closest('[data-tema-fixo]')) continue;
+      if (fixoEl(el)) { el.style.setProperty('--ot-cor', getComputedStyle(el).color); el.setAttribute('data-tema-fixo', 'a') }
+    }
+  }
+  function folhas() {
+    var a = [];
+    for (var i = 0; i < D.styleSheets.length; i++) {
+      var sh = D.styleSheets[i], n = sh.ownerNode;
+      if (n && /^ogro-tema-(alt|extra|ui|nt)$/.test(n.id)) continue;
+      try { if (sh.cssRules) a.push(sh.cssRules) } catch (e) {}
+    }
+    return a;
+  }
+  function gerarCSS() {
+    VARS = {}; USO = {};
+    var fs = folhas(), out = [];
+    fs.forEach(coletar);
+    fs.forEach(function (rs) { gerarRegras(rs, out) });
+    out.unshift(':root{color-scheme:' + (ALT === 'claro' ? 'light' : 'dark') + '}');
+    // dentro de [data-tema-fixo]: variáveis e cor herdada voltam ao original da página
+    var vs = Object.keys(VARS).filter(function (k) { return TEM.test(VARS[k]) }).map(function (k) { return k + ':' + VARS[k] });
+    if (vs.length) out.push(':where([data-tema-fixo]){' + vs.join(';') + '}');
+    out.push('[data-tema-fixo]{color:var(--ot-cor)}'); // a cor de texto que o bloco tinha no tema original
+    return out.join('\n');
+  }
+
+  /* ---------- estilo inline e SVG (inclusive o que o JS da página desenha depois) ---------- */
+  var ORIG = new Map(), ATR = ['style', 'fill', 'stroke', 'stop-color'], ESTADO = ['class', 'aria-pressed', 'aria-selected', 'aria-current', 'aria-expanded', 'open'];
+  function mapAtr(el, a, v) {
+    if (!TEM.test(v)) return v;
+    if (a === 'style') {
+      var ds = decls(v), cor = fundoColorido(ds);
+      return ds.map(function (d) { var k = papel(d[0]); return d[0] + ':' + (d[0] === 'color-scheme' || (k === 't' && cor) ? d[1] : trocaCores(d[1], k, k === 't' ? 4.8 : 0)) }).join(';');
+    }
+    var txt = /^(text|tspan)$/i.test(el.tagName);
+    return trocaCores(v, txt && a === 'fill' ? 't' : 'f', txt ? 4.8 : 0);
+  }
+  function inline(el) {
+    if (!el.getAttribute || el.id === 'ogro-tema-btn' || (el.closest && el.closest('[data-tema-fixo]'))) return;
+    ATR.forEach(function (a) {
+      if (!el.hasAttribute(a)) return;
+      var v = el.getAttribute(a), o = ORIG.get(el) || {};
+      if (o[a] && o[a].m === v) return;
+      var m = mapAtr(el, a, v);
+      if (m === v) return;
+      o[a] = { o: v, m: m }; ORIG.set(el, o); el.setAttribute(a, m);
+    });
+  }
+  function varrer(raiz) {
+    if (!raiz || raiz.nodeType !== 1) return;
+    inline(raiz);
+    var l = raiz.querySelectorAll('[style],[fill],[stroke],[stop-color]');
+    for (var i = 0; i < l.length; i++) inline(l[i]);
+  }
+  function desfazer() {
+    ORIG.forEach(function (o, el) { for (var a in o) if (el.getAttribute(a) === o[a].m) el.setAttribute(a, o[a].o) });
+    ORIG = new Map();
+  }
+  var obs = window.MutationObserver && new MutationObserver(function (ms) {
+    if (!ligado()) return;
+    var novos = [], css = false;
+    ms.forEach(function (m) {
+      var t = m.target;
+      if (t.nodeName === 'STYLE' && !/^ogro-tema/.test(t.id)) { css = true; return }
+      if (m.type === 'attributes') { if (ESTADO.indexOf(m.attributeName) >= 0) { if (t.getAttribute('data-tema-fixo') !== '') novos.push(t) } else inline(t) }
+      else for (var i = 0; i < m.addedNodes.length; i++) { var n = m.addedNodes[i]; if (n.nodeName === 'STYLE' || n.nodeName === 'LINK') { if (!/^ogro-tema/.test(n.id)) css = true } else if (n.nodeType === 1) novos.push(n) }
+    });
+    if (novos.length) { marcarNativo(novos); novos.forEach(varrer) }
+    if (css) { clearTimeout(tCss); tCss = setTimeout(function () { feito = false; if (ligado()) { st.textContent = gerarCSS(); feito = true } }, 60) }
+  });
+
+  /* ---------- aplicar ---------- */
+  var st = D.createElement('style'); st.id = 'ogro-tema-alt'; st.media = 'not all';
+  (D.head || R).appendChild(st);
+  var feito = false, pronto = false, marcado = false, tCss;
+  function ligado() { return R.getAttribute('data-tema') !== NAT }
+  function aplicar() {
+    var on = ligado();
+    if (GER) {
+      if (on) { if (!feito) { st.textContent = gerarCSS(); feito = true } st.media = 'all'; if (pronto && !marcado) { marcarNativo([D.body]); marcado = true } st.media = 'all'; if (pronto) varrer(D.body) }
+      else { st.media = 'not all'; desfazer() }
+    }
+    var b = D.getElementById('ogro-tema-btn');
+    if (b) {
+      var claro = R.getAttribute('data-tema') === 'claro', rot = claro ? 'Mudar para tema escuro' : 'Mudar para tema claro';
+      b.setAttribute('aria-label', rot); b.title = rot;
+      b.innerHTML = claro
+        ? '<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.5 14.5A8.5 8.5 0 0 1 9.5 3.5a8.5 8.5 0 1 0 11 11z"/></svg>'
+        : '<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6"/></svg>';
+    }
+    try { window.dispatchEvent(new CustomEvent('ogro-tema', { detail: R.getAttribute('data-tema') })) } catch (e) {}
+  }
+  function trocar(t) {
+    R.setAttribute('data-tema', t);
+    try { localStorage.setItem(K, t) } catch (e) {}
+    if (C.recarregar && pronto) { location.reload(); return }
+    aplicar();
+  }
+  window.ogroTema = { trocar: trocar, nativo: NAT, gerarCSS: gerarCSS, fixoEl: fixoEl, marcar: marcarNativo };
+  aplicar();
+  function inicio() {
+    if (pronto) return; pronto = true;
+    if (GER) { // folhas que vêm no <body> entram, e o tema alternativo fica por último na ordem
+      D.body.appendChild(st); feito = false;
+      if (obs) obs.observe(R, { subtree: true, childList: true, attributes: true, attributeFilter: ATR.concat(ESTADO) });
+    }
+    var ui = D.createElement('style'); ui.id = 'ogro-tema-ui';
+    var pos = C.pos || 'right:max(12px,env(safe-area-inset-right));bottom:max(12px,env(safe-area-inset-bottom))';
+    ui.textContent = '#ogro-tema-btn{position:fixed;' + pos + ';z-index:2147483000;width:44px;height:44px;margin:0;padding:0;border-radius:50%;' +
+      'border:1px solid rgba(200,192,184,.45);background:#1d1916;color:#f3eee8;display:grid;place-items:center;cursor:pointer;' +
+      'box-shadow:0 4px 14px rgba(0,0,0,.28);-webkit-tap-highlight-color:transparent;opacity:.92;transition:opacity .2s,transform .2s}' +
+      '#ogro-tema-btn:hover{opacity:1;transform:scale(1.06)}#ogro-tema-btn:focus-visible{outline:3px solid #C4A46C;outline-offset:3px;opacity:1}' +
+      '#ogro-tema-btn svg{width:22px;height:22px;display:block}' +
+      'html[data-tema=claro] #ogro-tema-btn{background:#fffdfa;color:#1a1a1a;border-color:#c8c0b8;box-shadow:0 3px 10px rgba(60,40,30,.18)}' +
+      '@media print{#ogro-tema-btn{display:none}}';
+    D.head.appendChild(ui);
+    var b = D.createElement('button'); b.type = 'button'; b.id = 'ogro-tema-btn';
+    b.onclick = function () { trocar(R.getAttribute('data-tema') === 'claro' ? 'escuro' : 'claro') };
+    D.body.appendChild(b);
+    aplicar();
+  }
+  if (D.readyState === 'loading') D.addEventListener('DOMContentLoaded', inicio); else inicio();
+  addEventListener('storage', function (e) { if (e.key === K && (e.newValue === 'claro' || e.newValue === 'escuro')) { R.setAttribute('data-tema', e.newValue); if (C.recarregar) location.reload(); else aplicar() } });
+})();
+</script>
+<!-- ogro-tema:fim -->
+</template>
+<!-- /ogro-tema-olv -->
 <script>
 // ceu estrelado (elemento grafico oficial)
 (function(){var c=document.getElementById('sky'),g=c.getContext('2d'),s=[];function r(){c.width=innerWidth;c.height=innerHeight}r();addEventListener('resize',r);
@@ -71,7 +450,7 @@ async function open(key){
   const get=p=>{const f=data.files[p];if(!f)return Promise.resolve(p);const i=(f.length>2&&!jxl)?2:0;
     return cache[p]||(cache[p]=fetch('d/'+f[i]).then(r=>r.arrayBuffer()).then(b=>dec(key,new Uint8Array(b))).then(u=>URL.createObjectURL(new Blob([u],{type:f[i+1]}))));};
   window.__IMGP=get;
-  let html=data.html;
+  let html=data.html;html=html.replace(/<img\b([^>]*?)\ssrc="(img\/[A-Za-z0-9._-]+-white\.svg)"/g,'<img data-logo-branca$1 src="$2"');
   // fotos: a pagina abre na hora e cada uma carrega quando chega perto da tela (o app le data-esrc)
   html=html.replace(/(<img\b[^>]*?)\ssrc="(img\/[A-Za-z0-9._-]+\.(?:jpg|png|webp))"/g,'$1 src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" data-esrc="$2"');
   // so os logos (svg pequenos) entram antes de abrir
@@ -81,7 +460,7 @@ async function open(key){
   stat.forEach((p,i)=>{html=html.split(p).join(urls[i])});
   await Promise.race([FONTS,new Promise(r=>setTimeout(r,2000))]);
   window.__skyOff=true;
-  document.open();document.write(html);document.close();
+  {const tp=document.getElementById('ogro-tema-tpl');if(tp)html=html.replace('</head>',()=>tp.innerHTML+'</head>');}document.open();document.write(html);document.close();
 }
 async function tryKey(key){try{await open(key);return true}catch(e){return false}}
 (async()=>{const k=sessionStorage.getItem('olv-k');if(!k)return;
