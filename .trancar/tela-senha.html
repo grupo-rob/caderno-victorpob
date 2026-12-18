@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
 <title>Caderno · Acesso restrito</title>
-<script>try{var t=localStorage.getItem('ogro-tema');if(t==='claro'||t==='escuro')document.documentElement.setAttribute('data-tema',t)}catch(e){}</script>
+<script>window.OGRO_TEMA_V=2;try{var t=localStorage.getItem('ogro-tema');if(t==='claro'||t==='escuro')document.documentElement.setAttribute('data-tema',t)}catch(e){}</script>
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
 html,body{height:100%}
@@ -28,10 +28,14 @@ html[data-tema=claro] .ey,html[data-tema=claro] p{color:#5E554D}
 html[data-tema=claro] input{background:#FFFDFA;border-color:#C8C0B8;color:#1A1A1A}
 html[data-tema=claro] input:focus{border-color:#8B1A1A}
 html[data-tema=claro] .err{color:#A3231F}
-#tema{position:fixed;right:max(12px,env(safe-area-inset-right));bottom:max(12px,env(safe-area-inset-bottom));width:44px;height:44px;padding:0;border-radius:50%;border:1px solid rgba(200,192,184,.45);background:#1d1916;color:#f3eee8;display:grid;place-items:center;cursor:pointer}
-#tema:focus-visible{outline:3px solid #C4A46C;outline-offset:3px}
-#tema svg{width:22px;height:22px}
-html[data-tema=claro] #tema{background:#fffdfa;color:#1a1a1a;border-color:#c8c0b8}
+#ogro-tema-btn{position:fixed;top:var(--ot-top,12px);right:max(12px,env(safe-area-inset-right));z-index:2147483646;box-sizing:border-box;height:46px;min-width:46px;margin:0;padding:0 18px 0 14px;border-radius:999px;border:2px solid #F3E9D2;background:#B22222;color:#FFF8EE;display:inline-flex;align-items:center;justify-content:center;gap:8px;font:800 15px/1 system-ui,-apple-system,'Segoe UI',Roboto,Arial,sans-serif;letter-spacing:.02em;text-transform:none;cursor:pointer;box-shadow:0 8px 22px rgba(0,0,0,.38),0 0 0 1px rgba(0,0,0,.3);-webkit-tap-highlight-color:transparent;transition:transform .15s,box-shadow .15s,top .15s}
+#ogro-tema-btn:hover{transform:translateY(-1px);box-shadow:0 10px 26px rgba(0,0,0,.45),0 0 0 1px rgba(0,0,0,.3)}
+#ogro-tema-btn:focus-visible{outline:3px solid #C4A46C;outline-offset:3px}
+#ogro-tema-btn svg{width:21px;height:21px;flex:none;display:block}
+#ogro-tema-btn .ot-tx{white-space:nowrap}
+html[data-tema=claro] #ogro-tema-btn{border-color:#1A1A1A;background:#8B1A1A;color:#FFF8EE}
+@media (max-width:600px){#ogro-tema-btn{width:50px;height:50px;padding:0}#ogro-tema-btn .ot-tx{display:none}#ogro-tema-btn svg{width:25px;height:25px}}
+@media print{#ogro-tema-btn{display:none}}
 </style>
 </head>
 <body>
@@ -45,11 +49,11 @@ html[data-tema=claro] #tema{background:#fffdfa;color:#1a1a1a;border-color:#c8c0b
     <p class="err" id="err" role="alert"></p>
   </form>
 </div>
-<button id="tema" type="button"></button>
+<button id="ogro-tema-btn" type="button"></button>
 <script>
-(()=>{const R=document.documentElement,b=document.getElementById('tema');
+(()=>{const R=document.documentElement,b=document.getElementById('ogro-tema-btn');
 const SOL='<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6"/></svg>',LUA='<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.5 14.5A8.5 8.5 0 0 1 9.5 3.5a8.5 8.5 0 1 0 11 11z"/></svg>';
-const pinta=()=>{const c=R.getAttribute('data-tema')==='claro',r=c?'Mudar para tema escuro':'Mudar para tema claro';b.innerHTML=c?LUA:SOL;b.setAttribute('aria-label',r);b.title=r};
+const pinta=()=>{const c=R.getAttribute('data-tema')==='claro',r=c?'Mudar para tema escuro':'Mudar para tema claro';b.innerHTML=(c?LUA:SOL)+'<span class="ot-tx">'+(c?'Escuro':'Claro')+'</span>';b.setAttribute('aria-label',r);b.title=r};
 b.onclick=()=>{const t=R.getAttribute('data-tema')==='claro'?'escuro':'claro';R.setAttribute('data-tema',t);try{localStorage.setItem('ogro-tema',t)}catch(e){}pinta()};pinta();})();
 </script>
 <script>
